@@ -8,6 +8,8 @@
     "start": "node src/start.js",
     "dev": "node --watch src/start.js",
     "build": "node src/app.js",
+    "otp:diagnose": "node scripts/diagnose-otp.js",
+    "quotations:worker": "node scripts/run-local-quotation-worker.js",
     "db:seed": "node scripts/seed.js",
     "db:check": "node scripts/inspect.js",
     "db:seed:pricing": "node scripts/catalogue-pricing.js"
@@ -21,6 +23,8 @@
     "node": "24.x"
   },
   "dependencies": {
+    "@fontsource/cormorant": "^5.3.0",
+    "@fontsource/noto-sans": "^5.3.0",
     "@supabase/supabase-js": "2.120.0",
     "ajv": "8.20.0",
     "ajv-formats": "3.0.1",
@@ -29,6 +33,7 @@
     "dotenv": "18.0.10",
     "express": "5.3.0",
     "helmet": "8.3.0",
+    "pdfkit": "^0.21.0",
     "pg": "8.23.1",
     "zod": "4.6.7"
   },

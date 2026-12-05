@@ -115,7 +115,7 @@ function PackageFields({ record, services, change }) {
     <LineList label="Inclusions (one per line)" value={record.inclusions} onChange={inclusions => change({ inclusions })} />
     <fieldset className="admin-fieldset">
       <legend>Service offer overrides</legend>
-      <p className="admin-field-help">Use a compatible selling offer ID from Materials and services. The server validates every mapping before publication.</p>
+      <p className="admin-field-help">Enter an existing selling offer ID compatible with this service. The server validates every mapping before publication.</p>
       {Object.entries(record.offers).map(([key, binding]) => <section key={key} className="admin-card admin-compact-card" aria-label={displayId(key)}>
         <div className="admin-card-heading">
           <h3>{services[key]?.name ?? displayId(key)}</h3>

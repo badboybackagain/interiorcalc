@@ -3,6 +3,7 @@ import { audit } from "./admin-audit.js";
 import { databaseConfigured } from "./config.js";
 import { database, query, transaction } from "./db.js";
 import { httpError } from "./repository.js";
+import { insertCustomerQuotation } from "./quotation-repository.js";
 
 const leads = 'interior_calculator."Enquiry"';
 const deliveries = 'interior_calculator."EnquiryDelivery"';
@@ -32,10 +33,10 @@ export function enquiryRepository(cfg, getDb = database) {
         const { id, key, requestHash, contact, consentVersion, source, snapshot, notificationStatus, verification } = entry;
         let otpStatus;
         if (verification) {
-          const { rows: [otp] } = await tx.query(`SELECT status,"requestHash","phoneHash",coalesce("expiresAt">clock_timestamp(),false) AS unexpired FROM interior_calculator."WhatsAppOtpSession"
+          const { rows: [otp] } = await tx.query(`SELECT status,"requestHash","phoneHash" FROM interior_calculator."WhatsAppOtpSession"
             WHERE "sessionHash"=$1 AND "idempotencyKey"=$2 FOR UPDATE`, [verification.sessionHash, verification.idempotencyKey]);
           if (!otp || !["approved","consumed"].includes(otp.status) || otp.requestHash !== requestHash ||
-              otp.phoneHash !== verification.phoneHash || (otp.status !== "consumed" && !otp.unexpired)) {
+              otp.phoneHash !== verification.phoneHash) {
             throw httpError(403, "Verify this WhatsApp number before requesting the estimate");
           }
           otpStatus = otp.status;
@@ -54,6 +55,9 @@ export function enquiryRepository(cfg, getDb = database) {
         if (created) {
           await tx.query(`INSERT INTO ${deliveries} ("enquiryId",status,"nextAttemptAt")
             VALUES ($1,$2,CASE WHEN $2='pending' THEN now() ELSE NULL END)`, [id, notificationStatus]);
+          if (otpStatus === "approved") await insertCustomerQuotation(tx, {
+            id, demo: snapshot.result.demo, allowLocalDemoTest: cfg.localApi && !cfg.deployment,
+          });
         }
         const { rows: [row] } = await tx.query(submissionLookup, [key]);
         if (!row) throw new Error("Enquiry is missing its persisted notification record");

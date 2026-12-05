@@ -8,7 +8,19 @@ export function otpAction(verification, expired) {
 }
 export const otpInput = value => String(value).replace(/\D/g, "").slice(0, 10);
 export const canResendOtp = (verification, seconds, expired) => Boolean(verification?.status === "pending" && !expired && seconds === 0);
+export function providerRetryAt(retryAfter, now = Date.now()) {
+  if (!retryAfter) return 0;
+  const next = /^\d+$/.test(retryAfter) ? now + Number(retryAfter) * 1000 : Date.parse(retryAfter);
+  return Number.isFinite(next) && next > now ? next : 0;
+}
 export function estimatorSubmissionProblem(error) {
+  if (error.status === 422 && error.message === "An estimate is unavailable for these selections") {
+    return "Pricing is unavailable for this selection. Choose a different scope, package or location.";
+  }
+  if (error.code === "verification_binding_changed") return "Your verification session changed. Request a new code to continue.";
+  if (error.scope === "max_sends") return "The provider has reached its resend limit. Use the last code or request a new one.";
+  if (error.scope === "call_in_progress") return "Wait for the verification call to finish before requesting another code.";
+  if (error.status === 429 && error.code) return "The verification provider has limited this request. Please wait before trying again.";
   if (error.code === "validation_failed") {
     if (error.fields?.includes("channels")) return "WASMSNext rejected the requested WhatsApp OTP channel. Check that the managed WhatsApp channel and sender are enabled in its workspace settings.";
     if (error.fields?.some(field => ["to", "phone"].includes(field))) return "WASMSNext rejected the recipient number. The app sent it in international format; confirm that the number and country are allowed for OTP.";
@@ -28,7 +40,6 @@ export function estimatorSubmissionProblem(error) {
     "WASMSNext has no active WhatsApp OTP channel or sender in this workspace": "The number passed validation, but WASMSNext reports that no WhatsApp OTP channel or sender is active. Enable managed WhatsApp OTP and its sender in WASMSNext workspace settings. The dashboard device ID is not used for customer OTP.",
     "WASMSNext rejected the WhatsApp recipient": "WASMSNext rejected the recipient. Confirm the country code and that this number is allowed for WhatsApp OTP in your workspace.",
     "WASMSNext OTP service is temporarily unavailable": "WASMSNext is temporarily unavailable. Please try again later.",
-    "Verification limit reached for this phone or network. Wait up to one hour before retrying.": "The security limit for this phone number or network has been reached. Wait up to one hour before trying again; repeated clicks will not send a code.",
     "WhatsApp verification is temporarily rate-limited. Try again later.": "WASMSNext is rate-limiting OTP delivery. Wait before trying again.",
   };
   if (gatewayMessages[error.message]) return gatewayMessages[error.message];
@@ -60,7 +71,9 @@ export function resolveSelections(options, selection) {
   const rooms = scope?.requiresRoomSelection ? property.rooms.filter(room => requested.has(room.id)) : [];
   const tier = options.packages?.find(item => item.id === selection.packageId);
   const location = options.locations?.find(item => item.id === selection.locationId);
-  return { property, scope, rooms, tier, location };
+  const coverage = property?.priceCoverage?.[location?.id]?.[tier?.id]?.[scope?.id];
+  const priceAvailable = Array.isArray(coverage) ? rooms.length > 0 && rooms.every(room => coverage.includes(room.id)) : coverage;
+  return { property, scope, rooms, tier, location, priceAvailable };
 }
 
 export function reconcileSelection(options, selection) {
@@ -84,7 +97,7 @@ export function canContinue(step, model) {
       scopeGaps(model).length) return false;
   if (step === 2) return true;
   if (!model.tier) return false;
-  return step === 3 || Boolean(model.location);
+  return step === 3 || (Boolean(model.location) && model.priceAvailable !== false);
 }
 
 const normalizeText = value => value.normalize("NFC").trim().replace(/\s+/gu, " ");

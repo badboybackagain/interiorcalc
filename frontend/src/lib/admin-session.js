@@ -38,7 +38,23 @@ const endpoints = {
 };
 const paging = ["limit", "offset"];
 const fixedManagement = {
+  "quotation/settings": ["GET", "PUT"],
+  "quotation/logo": ["PUT"],
+  "quotation/preview": ["GET", "POST"],
+  "website/content": ["GET", "PUT"],
+  "website/favicon": ["PUT"],
+  "website/logo": ["PUT"],
+  "estimator/contact": ["GET", "PUT"],
+  "estimator/reference-prices": ["GET", "PUT"],
   "estimator/configuration": ["GET", "PUT"],
+  "estimator/preview": ["POST"],
+  "estimator/price-book": ["GET", "POST"],
+  "estimator/price-book/preview": ["POST"],
+  "estimator/price-book/measurements": ["PUT"],
+  "estimator/price-book/activate": ["PUT"],
+  "estimator/fixed-prices": ["GET", "PUT"],
+  "estimator/fixed-prices/activate": ["PUT"],
+  "estimator/fixed-prices/preview": ["POST"],
   enquiries: ["GET"],
   rates: ["GET", "POST"],
   recipes: ["GET", "POST"],
@@ -52,6 +68,7 @@ function managementRoute(action, method) {
   const [area, id, operation, variant] = parts;
   if (Object.hasOwn(fixedManagement, action) && fixedManagement[action].includes(method)) {
     const query = action === "enquiries" ? [...paging, "status", "deliveryStatus"] :
+      action === "quotation/preview" && method === "GET" ? ["template"] :
       ["rates", "recipes", "audit"].includes(action) && method === "GET" ? paging : [];
     return { path: "/admin/" + action, query };
   }
@@ -61,8 +78,13 @@ function managementRoute(action, method) {
   if (area === "catalogue" && catalogueResources.has(id)) {
     matched = (parts.length === 2 && (read || method === "POST")) || (parts.length === 3 && validId.test(operation) && method === "PATCH");
     if (read) query = paging;
-  } else if (area === "enquiries" && parts.length === 2 && uuid.test(id ?? "")) {
-    matched = read || method === "PATCH";
+  } else if (area === "enquiries" && uuid.test(id ?? "")) {
+    matched = (parts.length === 2 && (read || method === "PATCH")) ||
+      (parts.length === 3 && operation === "quotation-test" && method === "POST") ||
+      (parts.length === 3 && operation === "quotation-editor" && (read || method === "PUT")) ||
+      (parts.length === 4 && operation === "quotation-editor" &&
+        ((variant === "preview" && method === "POST") || (variant === "pdf" && read)));
+    if (parts.length === 4 && operation === "quotation-editor" && variant === "pdf" && read) query = ["revision"];
   } else if (area === "rates" && parts.length === 3 && validId.test(id ?? "")) {
     matched = (operation === "revisions" && (read || method === "POST")) ||
       (operation === "affected" && read) || (["publish", "retire"].includes(operation) && method === "POST");

@@ -111,6 +111,22 @@ test("management requests accept only named paths and forward supported filters"
   assert.equal(calls.length, 1);
 });
 
+test("the quotation price book forwards authenticated rate edits and both preview modes", async () => {
+  const calls = [];
+  const handler = createAdminHandler({ upstream: async (path, options) => {
+    calls.push([path, options.method, options.token]);
+    return api({});
+  } });
+  const actions = ["estimator/price-book", "estimator/preview", "estimator/price-book/preview"];
+  for (const action of actions) {
+    const send = (cookie, origin) => handler(request(action, { method: "POST", cookie, origin, body: {} }), action);
+    assert.equal((await send(undefined, site)).status, 401);
+    assert.equal((await send(session, "https://untrusted.example")).status, 403);
+    assert.equal((await send(session, site)).status, 200);
+  }
+  assert.deepEqual(calls, actions.map(action => ["/admin/" + action, "POST", token]));
+});
+
 test("only authorized dashboard origins can update catalogue records", async () => {
   const calls = [];
   const handler = createAdminHandler({ upstream: async (path, options) => {
@@ -123,6 +139,41 @@ test("only authorized dashboard origins can update catalogue records", async () 
   assert.equal((await send("https://untrusted.example", session)).status, 403);
   assert.equal((await send(site, session)).status, 200);
   assert.deepEqual(calls, [["/admin/catalogue/services/example%3Aservice", "PATCH", { name: "Updated item" }]]);
+});
+
+test("the local quotation test forwards only from an authenticated admin origin", async () => {
+  const calls = [];
+  const handler = createAdminHandler({ upstream: async (path, options) => {
+    calls.push([path, options.method, JSON.parse(options.body)]);
+    return api({ status: "pending_upload" }, 202);
+  } });
+  const action = "enquiries/e8140735-4d7b-4d29-840b-c77ee8311545/quotation-test";
+  const body = { authorized: true, phone: "+12025550123" };
+  const send = (origin, cookie) => handler(request(action, { method: "POST", origin, cookie, body }), action);
+  assert.equal((await send(site, undefined)).status, 401);
+  assert.equal((await send("https://untrusted.example", session)).status, 403);
+  assert.equal((await send(site, session)).status, 202);
+  assert.deepEqual(calls, [["/admin/" + action, "POST", body]]);
+});
+
+test("quotation editing, template previews and downloads are allowlisted behind the admin session", async () => {
+  const calls = [];
+  const handler = createAdminHandler({ upstream: async (path, options) => {
+    calls.push([path, options.method, options.token]);
+    return api({});
+  } });
+  const editor = "enquiries/e8140735-4d7b-4d29-840b-c77ee8311545/quotation-editor";
+  const send = (action, method = "GET", cookie = session, origin = site) =>
+    handler(request(action, { method, cookie, origin, ...(method !== "GET" && { body: {} }) }), action.split("?")[0]);
+  assert.equal((await send(editor, "GET", "")).status, 401);
+  assert.equal((await send(editor, "PUT", session, "https://untrusted.example")).status, 403);
+  assert.equal((await send(editor + "/pdf?unexpected=1")).status, 400);
+  assert.equal((await send(editor + "/pdf", "PUT")).status, 404);
+  for (const [path, method] of [["quotation/preview", "GET"], ["quotation/preview", "POST"], [editor, "GET"], [editor, "PUT"],
+    [editor + "/preview", "POST"], [editor + "/pdf?revision=0", "GET"]]) {
+    assert.equal((await send(path, method)).status, 200);
+    assert.deepEqual(calls.at(-1), ["/admin/" + path, method, token]);
+  }
 });
 
 test("management writes allow the backend request size and cap oversized bodies before forwarding", async () => {

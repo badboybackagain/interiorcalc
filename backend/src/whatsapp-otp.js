@@ -9,10 +9,12 @@ const providerStatuses = new Set(["pending", "approved", "expired", "canceled", 
 const hash = value => createHash("sha256").update(value).digest("hex");
 const phoneMask = phone => phone.slice(0, 3) + "••••••" + phone.slice(-3);
 const withProviderDiagnostics = (error, status, message) => Object.assign(httpError(status, message), {
-  providerCode: error.providerCode, providerFields: error.providerFields,
+  providerCode: error.providerCode, providerFields: error.providerFields, providerScope: error.providerScope, retryAfter: error.retryAfter,
 });
+const remaining = value => Number.isSafeInteger(value) && value >= 0 ? value : null;
+const timestamp = value => value && Number.isFinite(Date.parse(value)) ? new Date(value).toISOString() : null;
 
-export function createWhatsAppOtp({ repository, settings, encryptionKey, now = () => new Date(), fetchImpl = fetch }) {
+export function createWhatsAppOtp({ repository, settings, encryptionKey, fetchImpl = fetch }) {
   const secret = encryptionKey ? Buffer.from(encryptionKey, /^[a-f0-9]{64}$/i.test(encryptionKey) ? "hex" : "base64") : null;
   const privateHash = value => {
     if (!secret || secret.length !== 32) throw httpError(503, "WhatsApp verification is not configured");
@@ -29,10 +31,11 @@ export function createWhatsAppOtp({ repository, settings, encryptionKey, now = (
   }
   function publicSession(row, phone) {
     return { verificationId: row.id, status: row.status, ...(phone ? { whatsappNumber: phoneMask(phone) } : {}),
-      expiresAt: row.expiresAt, nextResendAt: row.nextResendAt, attempts: row.attempts, resends: row.resends };
+      expiresAt: row.expiresAt, nextResendAt: row.nextResendAt };
   }
+  const exclusive = (id, work) => repository.exclusive ? repository.exclusive(id, work) : work();
   return Object.freeze({
-    async start({ body, idempotencyKey, sessionToken, ip }) {
+    async start({ body, idempotencyKey, sessionToken }) {
       const input = parseEnquirySubmission(body);
       const key = z.uuidv4().parse(idempotencyKey).toLowerCase();
       if (!sessionToken || typeof sessionToken !== "string") throw httpError(400, "Verification session is required");
@@ -40,13 +43,17 @@ export function createWhatsAppOtp({ repository, settings, encryptionKey, now = (
       const sessionHash = hash(sessionToken);
       const phoneHash = privateHash(input.contact.whatsappNumber);
       const gateway = await provider();
-      const reserved = await repository.reserve({ id: randomUUID(), idempotencyKey: key, sessionHash, phoneHash, requestHash,
-        ipHash: privateHash(ip || "unknown") });
+      const reserved = await repository.reserve({ id: randomUUID(), idempotencyKey: key, sessionHash, phoneHash, requestHash });
       if (reserved.status && reserved.status !== "starting") return publicSession(reserved, input.contact.whatsappNumber);
+      return exclusive(sessionHash, async () => {
+      if (repository.exclusive) {
+        const current = await repository.byId(reserved.id, sessionHash);
+        if (current.status !== "starting") return publicSession(current, input.contact.whatsappNumber);
+      }
       let result;
       try { result = await gateway.start(input.contact.whatsappNumber, reserved.id); }
       catch (error) {
-        if (error.status === 429) throw httpError(429, "WhatsApp verification is temporarily rate-limited. Try again later.");
+        if (error.status === 429) throw withProviderDiagnostics(error, 429, "WhatsApp verification is temporarily rate-limited. Try again later.");
         if (error.status === 401) throw withProviderDiagnostics(error, 503, "WASMSNext rejected the saved access token");
         if (error.status === 403) throw withProviderDiagnostics(error, 503, "WASMSNext OTP access is not enabled for this workspace");
         if (error.status === 402 || error.providerCode === "insufficient_credits") {
@@ -75,50 +82,53 @@ export function createWhatsAppOtp({ repository, settings, encryptionKey, now = (
           !/^[A-Za-z0-9_-]{1,40}$/.test(result.reference ?? "") || !result.expires_at) {
         throw httpError(502, "WhatsApp gateway could not start verification");
       }
-      const expiry = new Date(result.expires_at);
-      if (!Number.isFinite(expiry.getTime()) || expiry <= now()) throw httpError(502, "WhatsApp gateway returned an invalid expiry");
-      const row = await repository.setStarted(reserved.id, result.reference, expiry.toISOString(), new Date(now().getTime() + 60000).toISOString());
+      const expiry = timestamp(result.expires_at);
+      if (!expiry) throw httpError(502, "WhatsApp gateway returned an invalid expiry");
+      const row = await repository.setStarted(reserved.id, result.reference, expiry, null);
       return publicSession(row, input.contact.whatsappNumber);
+      });
     },
     async check({ id, code, sessionToken }) {
       const parsedCode = codeSchema.parse(code);
       const sessionHash = hash(sessionToken || "");
-      const row = await repository.byId(z.uuid().parse(id), sessionHash);
+      const uuid = z.uuid().parse(id);
+      const initial = await repository.byId(uuid, sessionHash);
+      if (["approved", "consumed"].includes(initial.status)) return publicSession({ ...initial, status: "approved" });
+      const gateway = await provider();
+      return exclusive(uuid, async () => {
+      const row = await repository.byId(uuid, sessionHash);
       if (row.status === "approved" || row.status === "consumed") return publicSession({ ...row, status: "approved" }, "");
       if (row.status !== "pending") throw httpError(409, "Verification is no longer pending");
-      if (!row.expiresAt || new Date(row.expiresAt) <= now()) {
-        await repository.syncStatus(row.id, "expired");
-        throw httpError(410, "Verification code expired. Request a new code.");
-      }
-      if (row.attempts >= 5) throw httpError(429, "Verification attempt limit reached. Request a new code.");
-      const gateway = await provider();
-      const attempt = await repository.reserveCheck(row.id);
-      if (!attempt) throw httpError(409, "Verification changed. Please try again.");
       let result;
       try { result = await gateway.check(row.providerReference, parsedCode, privateHash(row.id + "|check|" + parsedCode)); }
       catch (error) {
         if (error.status === 410) { await repository.syncStatus(row.id, "expired"); throw httpError(410, "Verification code expired. Request a new code."); }
-        if (error.status === 429) throw httpError(429, "WhatsApp verification is temporarily rate-limited. Try again later.");
+        if (error.status === 429) throw withProviderDiagnostics(error, 429, "WhatsApp verification is temporarily rate-limited. Try again later.");
+        if (error.status === 503) throw withProviderDiagnostics(error, 503, "WASMSNext OTP service is temporarily unavailable");
         if (error.status !== 409) throw httpError(502, "Could not verify the WhatsApp code");
         result = await gateway.status(row.providerReference);
       }
       if (result?.reference !== row.providerReference) throw httpError(502, "WhatsApp gateway returned an invalid verification response");
       const status = verifyProviderStatus(result?.status);
-      const next = status === "pending" && attempt === 5 ? "locked" : status === "approved" ? "approved" : status === "expired" ? "expired" :
-        status === "canceled" ? "canceled" : status === "max_attempts_reached" ? "locked" : status === "failed" ? "failed" : "pending";
+      const next = status === "max_attempts_reached" ? "locked" : status;
       const updated = await repository.updateCheck(row.id, next);
-      return publicSession(updated);
+      return { ...publicSession(updated), attemptsRemaining: remaining(result.attempts_remaining) };
+      });
     },
-    async resend({ id, sessionToken }) {
-      const row = await repository.byId(z.uuid().parse(id), hash(sessionToken || ""));
+    async resend({ id, sessionToken, idempotencyKey }) {
+      const uuid = z.uuid().parse(id);
+      const sessionHash = hash(sessionToken || "");
+      const key = z.uuidv4().parse(idempotencyKey);
+      await repository.byId(uuid, sessionHash);
+      const gateway = await provider();
+      return exclusive(uuid, async () => {
+      const row = await repository.byId(uuid, sessionHash);
       if (row.status !== "pending") throw httpError(409, "Verification is no longer pending");
-      if (!row.expiresAt || new Date(row.expiresAt) <= now()) throw httpError(410, "Verification code expired. Send a new code.");
-      if (row.resends >= 3 || !row.nextResendAt || new Date(row.nextResendAt) > now()) throw httpError(429, "Please wait before requesting another code");
       let result;
-      try { result = await (await provider()).resend(row.providerReference, privateHash(row.id + "|resend|" + (row.resends + 1))); }
+      try { result = await gateway.resend(row.providerReference, privateHash(row.id + "|resend|" + key)); }
       catch (error) {
         if (error.status === 410) { await repository.syncStatus(row.id, "expired"); throw httpError(410, "Verification code expired. Send a new code."); }
-        if ([409, 429].includes(error.status)) throw error;
+        if ([409, 429, 503].includes(error.status)) throw error;
         throw httpError(502, "Could not resend the WhatsApp code");
       }
       const status = verifyProviderStatus(result?.status);
@@ -127,17 +137,19 @@ export function createWhatsAppOtp({ repository, settings, encryptionKey, now = (
       const expiry = new Date(result.expires_at);
       const next = result.next_resend_at ? new Date(result.next_resend_at) : null;
       if (!Number.isFinite(expiry.getTime()) || (next && !Number.isFinite(next.getTime()))) throw httpError(502, "WhatsApp gateway returned invalid resend timing");
-      const updated = await repository.updateResend(row.id, new Date(Math.min(expiry.getTime(), Date.parse(row.expiresAt))).toISOString(),
-        result.sends_remaining > 0 && next ? next.toISOString() : null, row.resends);
-      return publicSession(updated, "");
+      const updated = await repository.updateResend(row.id, expiry.toISOString(), next?.toISOString() ?? null);
+      return { ...publicSession(updated), sendsRemaining: remaining(result.sends_remaining) };
+      });
     },
     async status({ id, sessionToken }) {
       const row = await repository.byId(z.uuid().parse(id), hash(sessionToken || ""));
       if (row.status !== "pending") return publicSession(row, "");
-      if (!row.expiresAt || new Date(row.expiresAt) <= now()) return publicSession(await repository.syncStatus(row.id, "expired"), "");
       let result;
       try { result = await (await provider()).status(row.providerReference); }
-      catch { throw httpError(502, "Could not retrieve WhatsApp verification status"); }
+      catch (error) {
+        if ([429, 503].includes(error.status)) throw error;
+        throw httpError(502, "Could not retrieve WhatsApp verification status");
+      }
       if (result?.reference !== row.providerReference || result.mode !== "send") throw httpError(502, "WhatsApp gateway returned an invalid verification response");
       const status = verifyProviderStatus(result?.status);
       if (status !== "pending") return publicSession(await repository.syncStatus(row.id,

@@ -45,3 +45,19 @@ Development defaults use location factors of **1.00 Pune**, **1.08 Mumbai** and 
 The customer-facing estimate now unlocks through the enquiry endpoint after PostgreSQL commits the saved estimate. An unavailable or incomplete estimate stays locked. Delivery remains independent and defaults to `not_configured`. The additive SQL awaits approval before applying it to shared Supabase. [Enquiry API and deployment boundary](enquiry-api.md)
 
 [Combination coverage](estimator-coverage.md)
+
+## Quotation price book
+
+The **Quotation pricing** screen now manages fixed INR amounts for the five-step estimator. Select a property, finish package and location, then enter a price for each room's services. The package is the quality level. A blank amount is unpriced, while an explicit zero means the item is included at no extra charge. Office and Retail show required price fields for the commercial work that was outside the earlier calculation coverage.
+
+Save with an approval note, use **Preview saved prices** to check the result for a full scope or selected rooms, and activate fixed prices when ready. The customer total is the sum of the configured line amounts. Location selects a separate price list. The entered values already include any applicable charges the business has chosen to quote. The estimator does not apply a measurement, location multiplier, tax calculation or range factor in fixed mode.
+
+The configuration uses the existing `AppSetting` and audit tables. The guide remains independently curated. Customers can see availability before giving contact details and receive exact totals and item prices only after the verified enquiry is stored. Older estimates and PDFs keep their original snapshots.
+
+### Legacy method and pricing endpoints
+
+Earlier price-book endpoints remain available for legacy rate management. Method A rates are approved INR selling prices per compatible unit, shared by the same service and package across property layouts. The selected location adjusts the measured subtotal through its configured multiplier.
+
+Publish a service rate with its unit, effective date and approval note. The server creates a separate client offer for that package and service, then saves its rate revision and estimator binding together. Published catalogue offers and pricing recipes remain available. A separate rate first takes effect on its publication date. Later revisions can be scheduled.
+
+The legacy unit-rate workflow retains its original measurement and publication rules. **Reference prices** continue to edit the public planning guide.

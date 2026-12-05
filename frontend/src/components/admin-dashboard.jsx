@@ -3,18 +3,26 @@ import { EstimatorIcon } from "@/components/estimator-icon";
 import { adminNavigation, whatsappPage } from "@/lib/admin-navigation";
 import { AdminLogout } from "@/components/admin-login";
 
+const navigationGroups = Map.groupBy(adminNavigation, item => item.group);
+
 function Navigation({ path }) {
-  return <nav aria-label="Dashboard navigation">
-    <ul className="admin-menu">
-      {adminNavigation.map(({ href, label }) => {
-        const active = path === href || (href === "/admin/settings/integrations" && path === whatsappPage);
-        return <li key={href}><Link href={href} prefetch={false} aria-current={active ? "page" : undefined}>{label}</Link></li>;
-      })}
-    </ul>
+  return <nav className="admin-navigation" aria-label="Dashboard navigation">
+    {[...navigationGroups].map(([group, items]) => <div className="admin-navigation-group" key={group}>
+      <p className="admin-navigation-label">{group}</p>
+      <ul className="admin-menu" aria-label={group}>
+        {items.map(({ href, label, icon }) => {
+          const active = path === href || (href === "/admin/settings/integrations" && path === whatsappPage);
+          return <li key={href}><Link href={href} prefetch={false} aria-current={active ? "page" : undefined}>
+            <EstimatorIcon name={icon} size={18} /><span>{label}</span>
+          </Link></li>;
+        })}
+      </ul>
+    </div>)}
   </nav>;
 }
 
 export function AdminFrame({ path, children }) {
+  const activePage = adminNavigation.find(item => item.href === path);
   return <div className="admin-frame">
     <a className="admin-skip" href="#admin-content">Skip to main content</a>
     <aside className="admin-sidebar">
@@ -27,8 +35,8 @@ export function AdminFrame({ path, children }) {
     </aside>
     <div className="admin-workspace">
       <header className="admin-header">
-        <div className="admin-header-location"><span>Workspace</span><strong>{adminNavigation.find(item => item.href === path)?.label ?? "WhatsApp"}</strong></div>
-        <div><Link href="/calculator">View estimator</Link><AdminLogout /></div>
+        <div className="admin-header-location"><span>{activePage?.group ?? "Integrations"}</span><strong>{activePage?.label ?? "WhatsApp"}</strong></div>
+        <div className="admin-header-actions"><Link href="/calculator">View estimator <EstimatorIcon name="right" size={15} /></Link><AdminLogout /></div>
       </header>
       <main id="admin-content" tabIndex={-1} className="admin-content">{children}</main>
     </div>

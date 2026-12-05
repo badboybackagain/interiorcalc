@@ -46,10 +46,10 @@ async function manualBinding(tx, id, unit, cfg) {
   return row;
 }
 
-export function pricingService(cfg, getDb = database) {
+export function pricingService(cfg, getDb = database, existingTransaction) {
   function transact(work) {
     if (!databaseConfigured(cfg.databaseUrl)) throw httpError(503, "Database configuration is required");
-    return transaction(getDb(), work, "serializable");
+    return existingTransaction ? work(existingTransaction) : transaction(getDb(), work, "serializable");
   }
   return {
     affected(rateId, today) {

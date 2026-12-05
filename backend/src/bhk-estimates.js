@@ -44,7 +44,7 @@ export const bhkOverrideSchema = z.strictObject({
 });
 export const bhkSettingsKey = id => "bhk-template:" + id;
 
-export function resolveBhkTemplate(propertyTypeId, overrides = {}) {
+export function resolveBhkTemplate(propertyTypeId, overrides = {}, { validateInputs = true } = {}) {
   const property = definitions.properties[propertyTypeId];
   const roomIds = overrides.rooms ?? property.rooms;
   const bedrooms = propertyTypes.find(type => type.id === propertyTypeId).bedroomCount;
@@ -58,7 +58,7 @@ export function resolveBhkTemplate(propertyTypeId, overrides = {}) {
     const id = room.id + ":" + scope;
     const service = services.get(key);
     const dimensions = overrides.measurements?.[id] ?? service.inputs;
-    validateMeasurements(service.formula, dimensions);
+    if (validateInputs) validateMeasurements(service.formula, dimensions);
     return { id, scope, roomId: room.id, serviceKey: key, overridden: Object.hasOwn(overrides.measurements ?? {}, id),
       service: { ...service, inputs: dimensions, clientOfferId: overrides.clientOffers?.[id] ?? service.clientOfferId } };
   }));

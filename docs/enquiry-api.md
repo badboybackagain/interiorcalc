@@ -61,6 +61,31 @@ The worker commits a lease before sending and checks the claim token when record
 
 ## Reviewed SQL and verification boundary
 
+### Customer quotation
+
+After WASMSNext approval, the enquiry transaction consumes verification and, when the quotation table is present, creates one quotation job with the captured branding. Retries reuse the frozen enquiry. The PDF uses public room subtotals and service descriptions from that snapshot. Quantities, units and selling rates are omitted when the public snapshot does not supply them. The PDF generator and WhatsApp worker run separately from the save.
+
+| Endpoint | Authorization and response |
+| --- | --- |
+| `GET /api/v1/enquiries/:id/quotation` | Original signed estimator cookie with consumed verification. Returns the reference, readiness, and delivery state. |
+| `GET /api/v1/admin/enquiries/:id/quotation/pdf` | Verified Super Admin. Returns the same frozen document. |
+| `GET, PUT /api/v1/admin/enquiries/:id/quotation-editor` | Verified Super Admin. Read the document fields and current revision or save a new revision. Saves require the loaded revision number and reject stale writes. The original PDF must be ready. |
+| `POST /api/v1/admin/enquiries/:id/quotation-editor/preview` | Verified Super Admin. Renders the proposed revision and returns the PDF in JSON without saving. |
+| `GET /api/v1/admin/enquiries/:id/quotation-editor/pdf?revision=0` | Verified Super Admin. Returns the original PDF or the numbered revision as base64 in JSON. |
+| `GET, PUT /api/v1/admin/quotation/settings` | Verified Super Admin. Read or save quotation branding, content and the default template for new enquiries. |
+| `PUT /api/v1/admin/quotation/logo` | Verified Super Admin. Sets or replaces a validated PNG. |
+| `GET /api/v1/admin/quotation/preview` | Verified Super Admin. Returns the illustrative one-page PDF as base64 in JSON. |
+| `POST /api/v1/admin/quotation/preview` | Verified Super Admin. Previews the unsaved default fields with sample enquiry details and the saved logo. |
+| `POST /api/v1/internal/customer-quotations/run` | Separate worker bearer secret. Scheduled Vercel GET uses `CRON_SECRET`. |
+
+Customers can check delivery status after verification. They receive the PDF through WhatsApp when eligible. During local development, the automatic delivery setting also applies to newly verified sample enquiries, whose WhatsApp messages carry a development test label. Existing enquiries are not backfilled. The former customer PDF URL returns 404, and authorized admin PDF access remains available.
+
+The owner session has a 30-minute signed lifetime, refreshed on session setup while still valid. Super Admin access remains available after customer access expires. Browser datastore roles have no quotation table access. The [additive quotation SQL](../backend/sql/stage-5a5f-customer-quotation.sql) must be approved before applying it to a shared database.
+
+In **Enquiries**, open a record and choose **Edit quotation PDF**. Edit the title, displayed customer details, room and service wording, notes and terms. Each save keeps a numbered PDF and an audit event in the existing private database schema. The editor leaves the original PDF, verified recipient, frozen prices and existing delivery job intact. A revision is available for manual download and sharing.
+
+To change the PDF that future customers receive, select **Quotation template** in the admin sidebar or **Edit default PDF** in the enquiry inbox. Preview the text, then select **Save default quotation**. A new successfully verified and stored enquiry captures those settings when its quotation job is created. The worker uses the captured settings to generate the PDF it uploads for WhatsApp delivery. The one-page PDF summarizes longer scopes while keeping the total intact. The enquiry retains the full breakdown. Previously generated PDFs retain their original layout. Delivery still requires an eligible estimate, saved opt-in, a configured gateway and a running worker.
+
 The additive [enquiry schema SQL](../backend/sql/stage-5a5b-enquiries.sql) creates two tables in `interior_calculator`, enables RLS, and protects the immutable contact and estimate data. It was applied transactionally to the authorized Supabase development project on 2026-12-04 and verified with a labeled synthetic enquiry. Other shared environments require separate operator approval. There is no startup DDL.
 
 A separate [runtime policy SQL](../backend/sql/stage-5a5b-enquiry-runtime-role.sql) grants scoped access when the operator provisions the planned non-owner runtime login. Review the role name and execute the file as one transaction during authorized provisioning. Current development uses the existing owner connection. Browser roles receive no policy.

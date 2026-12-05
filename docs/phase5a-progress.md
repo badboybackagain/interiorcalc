@@ -169,3 +169,70 @@
 - Compared the exact adapter request with `POST /api/v1/otp/verifications` in the checked-in provider YAML: `mode: "send"`, E.164 `to`, and `channels: ["wa"]` are all valid; optional `locale` defaults to English. The contract describes HTTP 422 as either `validation_failed` (which may include `details.fields`) or a channel refusal. Updated the error response to pass only allowlisted provider codes and field names, and the UI now differentiates `to`/`phone` from `channels` validation failures. Backend suite: 254 passed, 0 failed, 21 skipped (275 total); frontend suite: 34 passed; lint/builds passed. The previous 422 body is not available to inspect and no live request was made in this pass.
 - The screenshot still showed the generic message because the provider may use an additional refusal code not enumerated in the YAML. The contract explicitly allows provider-defined codes, so the adapter now retains any code matching a bounded lowercase identifier format and still discards provider message/details. Unknown safe codes are shown to the user for support; malformed values are dropped. Backend suite: 256 passed, 0 failed, 21 skipped (277 total); frontend: 34 passed; frontend lint/build and backend build passed. The local calculator and API/database health returned 200 after restarting both services. No OTP was sent.
 - The later HTTP 429 screenshot is the app's own hourly abuse guard, triggered by repeated OTP starts. It permits up to five starts per phone and ten per IP per hour; retries after a refusal count toward these thresholds. Updated customer copy to distinguish the local hourly cap from a WASMS-side rate limit and explain the wait. Frontend suite: 34 passed, lint/build passed; backend build passed. Services were restarted. The secure limits were not cleared or weakened, and no OTP was sent.
+
+## Stage 5A.5F — Signed estimator sessions, provider-managed OTP and customer quotations
+
+Implementation and local PDF generation are verified against Supabase development. WASMSNext confirmed delivery of one explicitly authorized local test PDF. Automatic customer delivery remains an integration milestone.
+
+- Superseded the Stage 5A.5E application-defined phone, IP, attempt, expiry and resend rules. WASMSNext supplies OTP usage policy and `Retry-After`. Signed HttpOnly browser sessions, honeypot validation, in-flight PostgreSQL locking, submission replay, and atomic consumption still enforce the application security boundary. The old database counters remain in place and are no longer used.
+- Added six-digit automatic verification, full-code paste, alternate-length entry, retry and change-number actions, and provider-driven resend guidance. The estimate stays locked until the verified enquiry is stored.
+- Added A4 PDF generation from the public portion of the immutable enquiry snapshot and captured branding, private owner and Super Admin downloads, and a protected settings editor and sample preview. Public snapshot data currently supplies room subtotals and service descriptions. Missing quantities, selling rates and taxes are omitted.
+- Added the separate customer document worker, with private persisted PDFs, WASMS upload/send/status, durable leases, stable idempotency keys and provider-aware retries. The worker does not send historical or synthetic quotations. Designer n8n remains disabled. Use the protected scheduled worker described in [the WhatsApp setup guide](whatsapp-otp.md).
+- Read-only live checks confirmed that the linked account is connected and the key has `otp.send`, `wa.send` and `wa.read`. WASMSNext only lists `sms` for managed OTP. The checked-in public API does not expose managed OTP code length or message format, and workspace controls have not been verified. No live OTP or PDF message was sent.
+- Reviewed [additive SQL](../backend/sql/stage-5a5f-customer-quotation.sql) creates a private quotation job table and due index, with no backfill. Applied to Supabase development on 2026-12-05 after operator approval, in one transaction over the session pooler. Certificate-verified TLS 1.3 was confirmed at both pooler connections. Row fingerprints matched for all 36 existing tables, including 125 rate revisions and eight existing enquiries with frozen snapshots. Existing counts of 103 constraints, 63 indexes and six user-defined triggers matched. RLS is enabled, and public and browser roles have no quotation table grants.
+- Browser evidence uses a mocked provider. Desktop typed all six digits, recovered from a temporary error and downloaded the result. Mobile pasted the complete code and downloaded the result. Both verified the estimate lock before approval and the queued status after persistence. [Desktop quotation](phase5a5f-samples/desktop-quotation.png) · [Mobile OTP](phase5a5f-samples/mobile-otp.png)
+- Visually checked the branded A4 samples, including rupee glyphs, Indian grouping, table headings and page numbering. [One-page quotation](phase5a5f-samples/quotation-standard.pdf) · [Three-page quotation](phase5a5f-samples/quotation-multipage.pdf)
+- Backend on disposable PostgreSQL 16: 293 passed, 0 failed, 0 skipped, including the 188 research regressions. Frontend: 35 passed, 0 failed, 0 skipped. ESLint and both production builds passed. Restarted local services. Calculator, API health and Supabase database health returned 200; the quotation settings page redirected unsigned visitors to login; the worker rejected an unauthenticated request. Live quotation sign-in and delivery remain pending.
+
+### Implementation files
+
+- Express routes and policy: `backend/src/app.js`, `admin-routes.js`, `config.js`, `estimator-session.js`, `whatsapp-otp.js`, `whatsapp-otp-repository.js`, `wasmsnext.js` and `enquiry-repository.js` under `backend/src`.
+- Quotation modules: `backend/src/customer-quotation.js`, `quotation-sample.js`, `quotation-settings.js`, `quotation-repository.js` and `quotation-delivery.js` under `backend/src`, plus its additive SQL and PDFKit/font dependencies.
+- Frontend: the estimator, provider error helpers and result download card, the protected quotation settings page and admin API allowlist, and the corresponding estimator and dashboard styles.
+- Verification: backend Stage 5A.5F API, PDF, delivery and disposable PostgreSQL tests, existing OTP test updates, frontend estimator workflow tests, and the read-only `otp:diagnose` script.
+
+### Supabase PDF and local worker verification
+
+- Started the Windows development worker through the protected loopback endpoint. One labeled synthetic enquiry used a mocked OTP provider and the live runtime transaction pooler. The unverified submission returned 403. Verified submission and replay returned 201 and 200 for the same enquiry.
+- The worker rendered one A4 PDF with the saved branding and frozen ₹2,68,074–₹3,27,646 estimate. The original browser session downloaded exactly the stored bytes. Anonymous access returned 403 and a different session received 404. The fixture remains in development for inspection. Customer and designer delivery stayed `not_configured`, with no provider media handle or message ID.
+- Reran the full suite after setup. Backend on disposable PostgreSQL: 293 passed. Frontend: 35 passed. Both had zero failures and skips. ESLint and both builds passed. The calculator and database health endpoints returned HTTP 200. [Local worker instructions](local-development.md#local-quotation-worker)
+
+### Authorized local WASMSNext PDF test — 2026-12-05
+
+- Added an explicit one-time **Send test PDF** action to the local Super Admin enquiry detail. It requires the stored verified recipient and an existing PDF, records an audit event and leaves all other quotations outside the test. The existing worker handles upload, idempotent send and status checks. Deployed environments reject the test endpoint.
+- With recipient authorization, the worker uploaded and sent one labeled development quotation to the verified test number. The WASMSNext message API confirmed delivery. The site-wide automatic delivery setting and the designer n8n webhook remain disabled.
+- Backend on disposable PostgreSQL: 295 passed. Frontend: 36 passed. Both had zero failures and skips. ESLint and both builds passed.
+
+### Admin quotation price book — 2026-12-05
+
+- Added **Admin → Quotation pricing** for approved INR selling rates. All nine property types, three packages, applicable scopes and rooms, and three location rules appear. The development configuration has 33 service/package price entries. A single rate serves the same package and service in every applicable property layout. Locations retain their existing price adjustments.
+- Super Admin can publish client-only rate revisions with approval evidence, preview their effect before activation, review standard measurements and explicitly switch the estimator to approved pricing. Publication reuses the existing offer, rate and audit tables. Incomplete selections stay unavailable and enquiry snapshots are unchanged.
+- Verified effective and scheduled rates, independent package pricing, activation gates and frozen enquiry preservation on disposable PostgreSQL. Backend 297 passed, including the original research checks. Frontend 37 passed. Zero failures or skips. Lint, both builds and desktop/mobile Chromium checks passed. The restarted local site reached the development database, which remains in development pricing mode with zero published client rates.
+
+### Fixed room and service pricing — 2026-12-05
+
+- Replaced the five-step admin price editor with a fixed INR price book for each property, finish package and location. Each room groups its configured services. Previously uncovered Office and Retail work can be priced as an explicit additional service. An empty price is unavailable and a saved zero is included at no extra charge.
+- Admin can preview the exact saved prices for a whole property, kitchen and wardrobes, or selected rooms and then explicitly activate the book. Fixed quotations sum selected line amounts without measurements, multipliers, tax calculations or estimated ranges. Legacy Method A rates and existing quotation snapshots remain available through their existing workflows.
+- Verified that public options expose availability without the private fixed prices, verified enquiry replay retains frozen line amounts, and the renderer produces a single-total PDF and caption. Backend: 301 passed on disposable PostgreSQL, including the original research regressions. Frontend: 38 passed. Both builds, lint and desktop/mobile admin browser tests passed. The local services were restarted, and no fixed prices were published or activated in the shared development database.
+
+### Super Admin quotation PDF editor — 2026-12-05
+
+- Added **Enquiries → Edit quotation PDF** with per-enquiry text editing, a preview and numbered PDF revisions. The Standard and Detailed templates are selectable per revision and as the default for new enquiries under **Settings → Quotation**.
+- Reused the existing private settings and audit storage. Revisions preserve the original PDF, frozen prices, verified WhatsApp number and delivery state. There is no shared schema change. Revisions can be downloaded for manual sharing.
+- Backend: 303 passed on disposable PostgreSQL. Frontend: 39 passed. Zero failures or skips. Lint and both builds passed. Chromium verified preview, save and both downloads against disposable data and checked the mobile layout. Both PDF templates were rendered and inspected in A4.
+
+### Default PDF for future verified enquiries — 2026-12-05
+
+- Added **Quotation templates** and an **Edit default PDF** shortcut in Enquiries. The default editor supports both layouts plus title, introduction, greeting, closing, assumptions, terms, branding and WhatsApp caption. Preview uses sample details and the unsaved edits. Saving applies the default to the next verified and stored enquiry.
+- Verified that a newly captured default reaches the generated PDF and mocked WhatsApp upload, while previously queued and stored enquiries retain their captured settings. No shared schema change. Automatic WhatsApp delivery remains off in the local settings, and development quotations stay excluded from automatic delivery.
+- Backend: 305 passed on disposable PostgreSQL. Frontend: 39 passed. Lint and both builds passed. Chromium verified the shortcut, preview before saving, persistence after reload and mobile layout. The restarted local application on port 3000 passed API and database readiness checks.
+
+### Single-page quotation template — 2026-12-05
+
+- Removed the Detailed template choice. New previews, revisions and customer PDFs use one A4 page. Longer scopes show a summary and retain the exact stored total. The full breakdown stays in the enquiry, and stored PDFs remain available in their original format.
+- Checked typical, long and 35-room layouts in Poppler. Chromium verified one-page preview and default settings persistence. All 305 backend and 39 frontend tests passed, along with lint and both builds.
+
+### Local WhatsApp PDF testing with sample prices
+
+- New OTP-verified enquiries can receive a labeled sample PDF when automatic WhatsApp delivery is enabled in the local admin. Historical enquiries are excluded from backfill, deployed sample sends remain disabled, and n8n stays separate.
+- The isolated integration test verified enquiry submission, PDF generation, mocked upload and delivery to the verified number. All 306 backend and 39 frontend tests passed.

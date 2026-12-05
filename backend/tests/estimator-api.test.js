@@ -4,6 +4,8 @@ import { createApp } from "../src/app.js";
 import defaults from "../src/data/estimator-defaults.json" with { type: "json" };
 import { estimatorKey, validateConfiguration } from "../src/estimator-config.js";
 import { httpError } from "../src/repository.js";
+import { publicContactKey } from "../src/public-contact.js";
+import { referencePricesKey } from "../src/reference-prices.js";
 
 const actor = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
 const cfg = { superAdminUserId: actor, allowDemo: true, localApi: true, allowedOrigins: [] };
@@ -13,6 +15,75 @@ const identity = async req => {
   throw httpError(401, "Authentication is required");
 };
 const selected = { propertyTypeId: "1-bhk", scopeId: "kitchen-wardrobes", packageId: "essential", locationId: "pune" };
+
+test("public reference prices use only admin-published amounts, independent of calculated estimates", async () => {
+  let stored;
+  const query = vi.fn(async (sql, [key, value]) => {
+    if (sql.startsWith("SELECT")) return { rows: stored ? [{ value: stored }] : [] };
+    if (key === referencePricesKey) stored = value;
+    return { rows: [] };
+  });
+  const estimatePricing = vi.fn();
+  const app = createApp({ cfg, logger, identity, repo: { settings: async () => ({ [referencePricesKey]: stored }), estimatePricing },
+    management: { read: async () => ({ rows: stored ? [{ key: referencePricesKey, value: stored }] : [] }), change: run => run({ query }) } });
+  const api = request(app);
+  const path = "/api/v1/admin/estimator/reference-prices";
+  const options = "/api/v1/estimates/options";
+  const put = body => api.put(path).set("Authorization", "Bearer admin-test").send(body);
+  const row = { propertyTypeId: "2-bhk", locationId: "mumbai", packageId: "premium", minimum: "325000", maximum: "411000.5" };
+
+  await api.get(path).expect(401);
+  await api.put(path).send({ expectedRevision: 0, ranges: [row] }).expect(401);
+  const initial = await api.get(path).set("Authorization", "Bearer admin-test").expect(200);
+  expect(initial.body.data).toMatchObject({ revision: 0, ranges: [] });
+  expect(initial.body.data.properties).toHaveLength(9);
+  expect((await api.get(options).expect(200)).body.data.referencePrices).toEqual([]);
+  for (const ranges of [[row, row], [{ ...row, minimum: "500000" }], [{ ...row, minimum: "invalid" }], [{ ...row, locationId: "unknown" }]]) {
+    await put({ expectedRevision: 0, ranges }).expect(400);
+  }
+  expect(query).not.toHaveBeenCalled();
+  await put({ expectedRevision: 0, ranges: [row] }).expect(200);
+  const published = await api.get(options).expect(200).expect("Cache-Control", "no-store");
+  expect(published.body.data.referencePrices).toEqual([{ ...row, minimum: "325000.00", maximum: "411000.50" }]);
+  await put({ expectedRevision: 0, ranges: [] }).expect(409);
+  await put({ expectedRevision: 1, ranges: [] }).expect(200);
+  expect((await api.get(options).expect(200)).body.data.referencePrices).toEqual([]);
+  expect(estimatePricing).not.toHaveBeenCalled();
+});
+
+test("only Super Admin can change public contact links, and saved changes reach the calculator", async () => {
+  let stored;
+  const query = vi.fn(async (_sql, [key, value]) => { if (key === publicContactKey) stored = value; });
+  const management = {
+    read: async () => ({ rows: stored ? [{ value: stored }] : [] }),
+    change: run => run({ query }),
+  };
+  const repo = { settings: async keys => keys.includes(publicContactKey) ? { [publicContactKey]: stored } : {} };
+  const app = createApp({ cfg, logger, identity, management, repo });
+  const api = request(app);
+  const path = "/api/v1/admin/estimator/contact";
+  const publicOptions = "/api/v1/estimates/options";
+  const admin = call => call.set("Authorization", "Bearer admin-test");
+  const form = { whatsappNumber: "+91 98765 43210", consultationUrl: "https://example.test/book" };
+
+  await api.get(path).expect(401);
+  await api.put(path).send(form).expect(401);
+  await admin(api.put(path)).send({ ...form, consultationUrl: "javascript:alert(1)" }).expect(400);
+  await admin(api.put(path)).send({ ...form, whatsappNumber: "98765 43210" }).expect(400);
+  expect(query).not.toHaveBeenCalled();
+  const initial = await api.get(publicOptions).expect(200);
+  expect(initial.body.data.contactLinks).toEqual({ whatsappUrl: null, consultationUrl: null });
+
+  await admin(api.put(path)).send(form).expect(200);
+  expect((await admin(api.get(path)).expect(200)).body.data).toEqual({ ...form, whatsappNumber: "+919876543210" });
+  const published = await api.get(publicOptions).expect(200).expect("Cache-Control", "no-store");
+  expect(published.body.data.contactLinks).toEqual({ whatsappUrl: "https://wa.me/919876543210", consultationUrl: form.consultationUrl });
+  expect(query.mock.calls.some(([, params]) => params[2] === "PUBLIC_CONTACT_UPDATED")).toBe(true);
+
+  await admin(api.put(path)).send({ whatsappNumber: "", consultationUrl: "" }).expect(200);
+  const cleared = await api.get(publicOptions).expect(200);
+  expect(cleared.body.data.contactLinks).toEqual({ whatsappUrl: null, consultationUrl: null });
+});
 
 test("public options describe all nine properties, packages and locations without pricing or private configuration", async () => {
   const price = vi.fn();

@@ -59,15 +59,15 @@ const kitchenWork = /^kitchen\./;
 const wardrobeWork = /^wardrobe\./;
 const hasKitchenAndWardrobe = codes => [kitchenWork, wardrobeWork].every(kind => codes.some(code => kind.test(code)));
 
-export function configuredService(configuration, key) {
+export function configuredService(configuration, key, { validateInputs = true } = {}) {
   if (!Object.hasOwn(configuration.services, key)) return findBhkService(key);
   const spec = configuration.services[key];
-  return { ...spec, offerId: spec.demoOfferId, dimension: validateMeasurements(spec.formula, spec.inputs) };
+  return { ...spec, offerId: spec.demoOfferId, ...(validateInputs && { dimension: validateMeasurements(spec.formula, spec.inputs) }) };
 }
 
-export function resolveEstimatorLayout(configuration, propertyId) {
+export function resolveEstimatorLayout(configuration, propertyId, { validateInputs = true } = {}) {
   const property = configuration.properties[propertyId];
-  const legacy = property.baseBhk && resolveBhkTemplate(property.baseBhk);
+  const legacy = property.baseBhk && resolveBhkTemplate(property.baseBhk, {}, { validateInputs });
   const rooms = (legacy?.rooms ?? []).map(({ id, name }) => ({ id, name }));
   const scopes = [...(legacy?.scopes ?? [])];
   for (const roomId of property.areas) {
@@ -75,28 +75,48 @@ export function resolveEstimatorLayout(configuration, propertyId) {
     if (!room || rooms.some(({ id }) => id === roomId)) throw new RangeError("Invalid or duplicate property area: " + roomId);
     rooms.push({ id: roomId, name: room.name, coverageGap: room.coverageGap });
     for (const extra of room.scopes) {
-      const service = configuredService(configuration, extra.service);
+      const service = configuredService(configuration, extra.service, { validateInputs });
       if (!service) throw new RangeError("Unknown area service: " + extra.service);
       scopes.push({ id: roomId + ":" + extra.id, roomId, scope: extra.id, serviceKey: extra.service, packages: extra.packages,
         service: { ...service, inputs: extra.inputs ?? service.inputs } });
     }
   }
+  if (!validateInputs) return { property, rooms, scopes };
   const selected = new Set();
   const measured = scopes.map(scope => {
     if (selected.has(scope.id)) throw new RangeError("Duplicate scope: " + scope.id);
     selected.add(scope.id);
     const explicit = property.measurements?.[scope.id];
     const fromLegacy = legacy?.scopes.some(base => base.id === scope.id);
-    if (configuration.origin === "CLIENT" && syntheticLegacyDefaults.has(scope.serviceKey) && !explicit &&
-        (fromLegacy || scope.service.inputs === findBhkService(scope.serviceKey)?.inputs)) {
+    const requiresMeasurementReview = syntheticLegacyDefaults.has(scope.serviceKey) &&
+      Boolean(fromLegacy || scope.service.inputs === findBhkService(scope.serviceKey)?.inputs);
+    if (configuration.origin === "CLIENT" && requiresMeasurementReview && !explicit) {
       throw new RangeError("Approved measurements are required for " + propertyId + "/" + scope.id);
     }
     const inputs = explicit ?? scope.service.inputs;
-    return { ...scope, service: { ...scope.service, inputs, dimension: validateMeasurements(scope.service.formula, inputs) } };
+    return { ...scope, requiresMeasurementReview, service: { ...scope.service, inputs, dimension: validateMeasurements(scope.service.formula, inputs) } };
   });
   if (Object.keys(property.measurements ?? {}).some(key => !selected.has(key))) throw new RangeError("Unknown property measurement scope");
   const tax = Object.hasOwn(property, "tax") ? property.tax : legacy?.tax;
   return { property, rooms, scopes: measured, tax };
+}
+
+export function estimatorScopeSelection(configuration, selection, layout) {
+  const { scopeId, packageId, roomIds } = selection;
+  const rule = configuration.scopes[scopeId];
+  if (rule.sector !== layout.property.sector) throw new RangeError("Scope does not apply to the selected property type");
+  if (rule.pick === "specific") {
+    const available = new Set(layout.rooms.filter(room => room.id !== "whole-property").map(room => room.id));
+    if (!roomIds || new Set(roomIds).size !== roomIds.length || roomIds.some(id => !available.has(id))) {
+      throw new RangeError("Select distinct rooms or areas available for this property");
+    }
+  } else if (roomIds) throw new RangeError("Room selection applies only to specific rooms or areas");
+  return layout.scopes.filter(scope => {
+    if (scope.packages && !scope.packages.includes(packageId)) return false;
+    if (rule.pick === "specific") return roomIds.includes(scope.roomId);
+    if (rule.pick === "work") return scope.roomId !== "whole-property" && rule.workCodes.includes(scope.service.workCode);
+    return true;
+  });
 }
 
 export function validateConfiguration(configuration) {

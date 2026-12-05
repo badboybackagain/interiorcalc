@@ -5,6 +5,18 @@ function response(status, body) {
   return { ok: status >= 200 && status < 300, status, json: async () => body };
 }
 
+test("diagnostic account and channel checks use only documented read requests", async () => {
+  const fetchImpl = vi.fn(async () => response(200, { data: {} }));
+  const gateway = createWasmsNext({ accessToken: "private-token", fetchImpl });
+  await gateway.account();
+  await gateway.availableChannels();
+  await gateway.whatsappAccount(4);
+  expect(fetchImpl.mock.calls.map(([url, options]) => [new URL(url).pathname, options.method, options.body])).toEqual([
+    ["/api/v1/me", "GET", undefined], ["/api/v1/channels/available", "GET", undefined], ["/api/v1/whatsapp/accounts/4", "GET", undefined],
+  ]);
+  expect(() => gateway.whatsappAccount("../4")).toThrow("Invalid WhatsApp account ID");
+});
+
 test("starts WhatsApp send-mode OTP with the documented request and accepts 202 pending", async () => {
   const fetchImpl = vi.fn(async () => response(202, { reference: "otp-123", status: "pending", mode: "send", channel: "wa", expires_at: "2026-12-04T12:00:00Z" }));
   const gateway = createWasmsNext({ accessToken: "private-token", fetchImpl });

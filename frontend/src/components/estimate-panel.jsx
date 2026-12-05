@@ -3,11 +3,24 @@ import { formatEstimateAmount } from "@/lib/estimator-workflow";
 
 export function EstimateRange({ estimate }) {
   const format = value => formatEstimateAmount(value, estimate.currency);
-  return <span className="estimate-range">{format(estimate.minimum)}<span className="range-divider">–</span>{format(estimate.maximum)}</span>;
+  return <span className="estimate-range">{format(estimate.minimum)}{estimate.minimum !== estimate.maximum &&
+    <><span className="range-divider">–</span>{format(estimate.maximum)}</>}</span>;
 }
 
 function RangeCaption({ estimate }) {
-  return <p className="estimate-caption">Indicative range{estimate.demo ? " · Development estimate" : ""}</p>;
+  return <p className="estimate-caption">{estimate.pricingMode === "fixed" ? "Total for the selected scope" : "Indicative range"}
+    {estimate.demo ? " · Development estimate" : ""}</p>;
+}
+
+export function ResultRange({ estimate }) {
+  return <section className="estimate-panel-top result-investment" aria-labelledby="result-investment-title">
+    <div className="estimate-kicker">
+      <h3 id="result-investment-title">Your estimated investment</h3>
+      <EstimatorIcon name="check" size={18} />
+    </div>
+    <p className="estimate-value"><EstimateRange estimate={estimate} /></p>
+    <RangeCaption estimate={estimate} />
+  </section>;
 }
 
 export function EstimatePanel({ model, estimate }) {
@@ -23,19 +36,14 @@ export function EstimatePanel({ model, estimate }) {
   ];
   return <aside className={"estimate-panel" + (estimate ? " estimate-unlocked" : "")} id="estimate-summary"
     aria-labelledby={estimate ? "estimate-selections-title" : "estimate-title"}>
-    <div className="estimate-panel-top">
+    {!estimate && <div className="estimate-panel-top">
       <div className="estimate-kicker">
         <span id="estimate-title">Your estimate</span>
-        <EstimatorIcon name={estimate ? "check" : "lock"} size={18} />
+        <EstimatorIcon name="lock" size={18} />
       </div>
-      {estimate ? <>
-        <p className="estimate-value" aria-live="polite"><EstimateRange estimate={estimate} /></p>
-        <RangeCaption estimate={estimate} />
-      </> : <>
-        <p className="estimate-value">Estimate locked</p>
-        <p className="estimate-caption">Submit your contact details to see your price range.</p>
-      </>}
-    </div>
+      <p className="estimate-value">Estimate locked</p>
+      <p className="estimate-caption">Submit your contact details to see your price range.</p>
+    </div>}
     <div className="estimate-panel-body">
       <h3 id="estimate-selections-title">Your selections</h3>
       <dl className="estimate-selections">
@@ -52,7 +60,6 @@ export function EstimatePanel({ model, estimate }) {
 export function EstimateBreakdown({ estimate }) {
   const included = estimate.requirements.package.inclusions;
   return <>
-    <div className="mobile-result-range"><EstimateRange estimate={estimate} /><RangeCaption estimate={estimate} /></div>
     {included.length > 0 && <section className="result-section" aria-labelledby="package-includes">
       <h3 id="package-includes">Package inclusions</h3>
       <ul className="result-inclusions">
@@ -69,7 +76,7 @@ export function EstimateBreakdown({ estimate }) {
           </summary>
           <ul className="room-services">
             {room.services.map((service, index) => <li key={index}>
-              <span>{service.name}</span>
+              <span>{service.name}{service.amount != null && <strong className="room-service-amount">{formatEstimateAmount(service.amount, estimate.currency)}</strong>}</span>
               {(service.material || service.finish) && <small>{[service.material, service.finish].filter(Boolean).join(" · ")}</small>}
             </li>)}
           </ul>

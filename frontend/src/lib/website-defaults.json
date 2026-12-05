@@ -1,0 +1,147 @@
+{
+  "brand": {
+    "name": "InteriorCalculator",
+    "tagline": "Interior cost estimator",
+    "pageTitle": "InteriorCalculator | Interior Cost Estimator",
+    "pageDescription": "Build an indicative interior estimate by property, scope, finish package and location."
+  },
+  "hero": {
+    "eyebrow": "Interior cost estimator",
+    "title": "Considered interiors, clearly costed.",
+    "description": "Get an indicative estimate based on your space, project scope and finish preferences.",
+    "imageUrl": "",
+    "imageAlt": "A light-filled living room with linen seating and warm walnut joinery"
+  },
+  "guide": {
+    "eyebrow": "How it works",
+    "title": "Five steps to your interior estimate",
+    "description": "Start with what you know about your space. You can get an indicative range without taking measurements or creating an account.",
+    "note": "A designer can confirm the scope and final cost after a site review.",
+    "steps": [
+      {
+        "title": "Choose your property",
+        "description": "Pick the property type that fits your project. The estimator uses a typical layout as a starting point."
+      },
+      {
+        "title": "Define the scope",
+        "description": "Choose how much of the property to include. For a room-by-room project, select the spaces you want to design."
+      },
+      {
+        "title": "Pick a finish package",
+        "description": "Compare Essential, Premium and Luxury to find the finish level that suits your plans."
+      },
+      {
+        "title": "Set your location",
+        "description": "Choose the project location so the estimator can apply the relevant pricing."
+      },
+      {
+        "title": "Reveal your estimate",
+        "description": "Enter your contact details, give consent, and verify your WhatsApp number to reveal your price range."
+      }
+    ]
+  },
+  "sections": {
+    "services": {
+      "eyebrow": "Interior services",
+      "title": "A considered scope for every kind of space",
+      "description": "Start with the areas you want to transform. Choose a complete property estimate or focus on selected rooms and work areas."
+    },
+    "pricing": {
+      "eyebrow": "Interior cost guide",
+      "title": "Understand the range before you begin",
+      "description": "Compare full-property reference ranges by property type and finish package. Your tailored estimate uses the selections in the calculator and stays locked until your enquiry is saved."
+    },
+    "packages": {
+      "eyebrow": "Compare finish packages",
+      "title": "What changes between packages?",
+      "description": ""
+    },
+    "rooms": {
+      "eyebrow": "Room-by-room guidance",
+      "title": "See what contributes to the range",
+      "description": "These are full-home reference-layout contributions. Your selected scope and room subtotals appear in the tailored estimate after your enquiry is saved."
+    },
+    "faq": {
+      "eyebrow": "Cost FAQ",
+      "title": "Common questions",
+      "description": ""
+    }
+  },
+  "faq": [
+    {
+      "question": "How is the estimate calculated?",
+      "answer": "The estimator uses the property, scope, package and location you choose with the measurements and effective selling rates configured on the server. It shows an indicative range, not a final quotation."
+    },
+    {
+      "question": "What does each package include?",
+      "answer": "Package descriptions and inclusions below come from the current estimator configuration. The estimate breakdown shows the services covered by your selected package and scope."
+    },
+    {
+      "question": "Can I estimate only selected rooms?",
+      "answer": "Yes. Choose Specific rooms or areas in the scope step, then select the rooms or areas available for your property. The unlocked estimate shows a separate subtotal for each priced room."
+    },
+    {
+      "question": "Why is a property or package marked not yet priced?",
+      "answer": "A compatible selling rate is not currently published for every required part of that combination. The calculator leaves incomplete combinations unavailable instead of guessing a price."
+    },
+    {
+      "question": "Is the estimate the final project price?",
+      "answer": "No. It is an indicative range based on the configured reference layout and current pricing. Site measurements and the confirmed design scope are needed for a final quotation."
+    },
+    {
+      "question": "Why do I need to submit my contact details?",
+      "answer": "Submitting the form stores your enquiry and a snapshot of the selections and estimate. The tailored estimate is shown after that submission succeeds."
+    }
+  ],
+  "reviews": {
+    "title": "A clearer start for every home",
+    "description": "",
+    "items": [
+      {
+        "name": "Ananya M.",
+        "project": "2 BHK · Pune",
+        "quote": "Comparing the finish packages helped us see where we wanted to spend more. We went into our first design conversation with a clearer budget in mind.",
+        "rating": 5,
+        "sample": true
+      },
+      {
+        "name": "Rohan D.",
+        "project": "Selected rooms · Mumbai",
+        "quote": "We were only planning the living room and kitchen. Being able to select those spaces made the estimate feel relevant to the work we actually wanted.",
+        "rating": 5,
+        "sample": true
+      },
+      {
+        "name": "Meera S.",
+        "project": "Kitchen and wardrobes · Pune",
+        "quote": "I could get a starting range before taking measurements. It gave us something concrete to talk through while we were still deciding on the scope.",
+        "rating": 5,
+        "sample": true
+      }
+    ]
+  },
+  "footer": {
+    "title": "Start with a clearer view of your project.",
+    "description": "Explore an indicative range, compare finish packages and see what shapes your estimate.",
+    "note": "Indicative ranges only. Final pricing depends on confirmed scope and site measurements.",
+    "findUs": {
+      "title": "Find us",
+      "phone": "+91 94206 58698",
+      "email": "3delevate.interior@gmail.com",
+      "address": "Near Ideal Colony Metro Station, Paud Phata, Kothrud, Pune – 411038",
+      "mapUrl": ""
+    },
+    "navigation": {
+      "cta": "Build your estimate",
+      "explore": "Explore",
+      "estimate": "Cost estimator",
+      "services": "Services",
+      "pricing": "Price guide",
+      "faq": "Common questions",
+      "planning": "Plan with clarity",
+      "guide": "How estimates work",
+      "packages": "Finish packages",
+      "scope": "Choose your scope"
+    }
+  }
+}

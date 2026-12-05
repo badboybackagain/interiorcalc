@@ -7,7 +7,6 @@ export function config(env = process.env) {
     (env.NODE_ENV !== "production" || env.VERCEL_ENV === "preview");
   return {
     allowDemo, deployment, localApi,
-    otpStartRateLimitEnabled: !localApi || env.OTP_START_RATE_LIMIT_ENABLED !== "false",
     port: Number(env.PORT || 5000),
     trustProxyHops: env.TRUST_PROXY_HOPS === "1" ? 1 : 0,
     allowedOrigins: (env.FRONTEND_URL || "http://localhost:3000").split(",").map(origin => origin.trim()).filter(Boolean),
@@ -23,6 +22,8 @@ export function config(env = process.env) {
       authHeader: env.N8N_WEBHOOK_AUTH_HEADER, timeoutMs: env.N8N_WEBHOOK_TIMEOUT_MS,
     },
     deliveryWorkerSecret: env.N8N_DELIVERY_WORKER_SECRET,
+    quotationWorkerSecret: env.QUOTATION_WORKER_SECRET,
+    cronSecret: env.CRON_SECRET,
   };
 }
 

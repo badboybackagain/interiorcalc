@@ -2,8 +2,7 @@ import { notFound } from "next/navigation";
 import { AdminFrame, AdminHeading } from "@/components/admin-dashboard";
 import { AdminEstimatorConfig } from "@/components/admin-estimator-config";
 import { AdminEnquiries } from "@/components/admin-operations";
-import { AdminPricing } from "@/components/admin-pricing";
-import { AdminCatalogue } from "@/components/admin-catalogue";
+import { AdminFixedPrices } from "@/components/admin-fixed-prices";
 import { requireAdminPage } from "@/lib/admin-page-session";
 
 const modules = {
@@ -11,9 +10,8 @@ const modules = {
   "property-types": ["Property types", "Manage property descriptions, layouts and estimate assumptions.", AdminEstimatorConfig, "properties"],
   "project-scopes": ["Project scopes", "Manage the work customers can include in an estimate.", AdminEstimatorConfig, "scopes"],
   packages: ["Packages", "Manage finish packages, inclusions and offer bindings.", AdminEstimatorConfig, "packages"],
-  pricing: ["Pricing", "Manage selling rates, effective dates, revisions and component recipes.", AdminPricing],
   locations: ["Locations", "Manage the location options and their pricing adjustments.", AdminEstimatorConfig, "locations"],
-  "materials-and-services": ["Materials and services", "Maintain the catalogue that supports the estimator.", AdminCatalogue],
+  "quotation-pricing": ["Quotation pricing", "Set fixed prices by property, finish package, location and room.", AdminFixedPrices],
 };
 
 export default async function AdminModulePage({ params }) {

@@ -1,5 +1,6 @@
 "use client";
 
+import { AdminQuotationEditor } from "./admin-quotation-editor";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { adminRequest } from "@/lib/admin-client";
@@ -65,7 +66,54 @@ function EnquiryTable({ records, select, selected }) {
 
 const amount = (value, currency = "INR") => value == null ? "—" : formatEstimateAmount(value, currency);
 
-function EnquiryDetail({ lead, onSave, close }) {
+const quotationTestStatus = {
+  pending_upload: "Preparing the test PDF for WhatsApp",
+  uploaded: "PDF uploaded to WASMSNext",
+  pending_delivery: "Waiting for WASMSNext to accept the message",
+  accepted: "Accepted by WASMSNext. Delivery confirmation is pending.",
+  delivered: "Delivered to WhatsApp",
+  failed: "WASMSNext could not send the test",
+  unknown: "Delivery could not be confirmed",
+  not_configured: "Check the WhatsApp integration settings",
+};
+
+function LocalQuotationTest({ lead, onRefresh }) {
+  const [authorized, setAuthorized] = useState(false);
+  const [queued, setQueued] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  const { requested, status } = lead.quotationTest;
+  async function send(event) {
+    event.preventDefault();
+    if (!authorized || busy) return;
+    setBusy(true);
+    setProblem("");
+    try {
+      setQueued(await adminRequest("enquiries/" + encodeURIComponent(lead.id) + "/quotation-test",
+        { method: "POST", body: { phone: lead.whatsappNumber, authorized } }));
+    } catch (error) {
+      setProblem(error.message);
+    } finally {
+      setBusy(false);
+    }
+  }
+  return <section className="admin-snapshot">
+    <h3>WhatsApp quotation test</h3>
+    {requested || queued ? <>
+      <p role="status">{quotationTestStatus[queued?.status ?? status] ?? "Test requested"}</p>
+      <button type="button" className="admin-button admin-secondary" onClick={onRefresh}>Refresh WhatsApp status</button>
+    </> : <form className="admin-form" onSubmit={send}>
+      <p>Sends the saved PDF with a development test label.</p>
+      <label><input type="checkbox" checked={authorized} onChange={event => setAuthorized(event.target.checked)} />{" "}
+        I authorize one test to {lead.whatsappNumber}.
+      </label>
+      <button className="admin-button" type="submit" disabled={!authorized || busy}>{busy ? "Queueing…" : "Send test PDF"}</button>
+    </form>}
+    {problem && <p className="admin-notice admin-error" role="alert">{problem}</p>}
+  </section>;
+}
+
+function EnquiryDetail({ lead, onSave, onRefresh, close }) {
   const [status, setStatus] = useState(lead.status);
   const [savedStatus, setSavedStatus] = useState(lead.status);
   const [saving, setSaving] = useState(false);
@@ -107,6 +155,8 @@ function EnquiryDetail({ lead, onSave, close }) {
         <dl className="admin-facts">{estimate.rooms.map(room => <div key={room.id}><dt>{room.name}</dt><dd>{amount(room.subtotal, estimate.currency)}</dd></div>)}</dl>
       </details>}
     </section>}
+    {estimate && <AdminQuotationEditor key={lead.id} id={lead.id} />}
+    {lead.quotationTest && <LocalQuotationTest lead={lead} onRefresh={onRefresh} />}
     <form className="admin-inline-form" onSubmit={save}>
       <label>Follow-up status<select value={status} onChange={event => { setStatus(event.target.value); setNotice(""); }}>
         {Object.entries(stages).map(([value, label]) => <option value={value} key={value}>{label}</option>)}
@@ -131,7 +181,11 @@ export function AdminEnquiries() {
   return <div className={selected ? "admin-record-layout" : "admin-record-layout admin-record-single"}>
     <section className="admin-card admin-directory" aria-labelledby="enquiry-directory">
       <div className="admin-card-heading"><h2 id="enquiry-directory">Enquiry inbox</h2>
-        <button type="button" className="admin-button admin-secondary" onClick={list.reload} disabled={list.waiting}>Refresh</button></div>
+        <div className="admin-actions">
+          <Link href="/admin/settings/quotation" className="admin-button admin-secondary">Edit default PDF</Link>
+          <button type="button" className="admin-button admin-secondary" onClick={list.reload} disabled={list.waiting}>Refresh</button>
+        </div>
+      </div>
       <div className="admin-inline-form">
         <label>Follow-up<select value={stage} onChange={event => { setStage(event.target.value); setOffset(0); setSelected(""); }}>
           <option value="">All statuses</option>{Object.entries(stages).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -147,7 +201,7 @@ export function AdminEnquiries() {
       </>}
     </section>
     {selected && (detail.data
-      ? <EnquiryDetail key={selected} lead={detail.data} close={() => {
+      ? <EnquiryDetail key={selected} lead={detail.data} onRefresh={detail.reload} close={() => {
         setSelected("");
         requestAnimationFrame(() => document.getElementById("enquiry-row-" + selected)?.focus());
       }} onSave={list.reload} />
@@ -169,6 +223,9 @@ export function AdminOverviewContent() {
         <span>Estimator configuration</span>
         <strong>{revision.data ? "Revision " + revision.data.revision : revision.waiting ? "Loading…" : "Unavailable"}</strong>
         <small>Manage property, scope, package and location options</small>
+      </Link>
+      <Link className="admin-card admin-quick-link" href="/admin/settings/website" prefetch={false}>
+        <span>Public website</span><strong>Website content</strong><small>Edit branding, reviews and page content</small>
       </Link>
       <Link className="admin-card admin-quick-link" href={whatsappPage} prefetch={false}>
         <span>WhatsApp Gateway</span><strong>{gateway.data ? gateway.data.configured ? "Configured" : "Not configured" : gateway.waiting ? "Loading…" : "Unavailable"}</strong>
@@ -259,4 +316,54 @@ export function AdminEstimatorPolicy() {
   const resource = useAdminData("estimator/configuration");
   return resource.data ? <PolicyForm initial={resource.data} reload={resource.reload} /> :
     <section className="admin-card"><h2>Estimator policy</h2><LoadState resource={resource} label="estimator policy" /></section>;
+}
+
+function PublicContactForm({ initial }) {
+  const [saved, setSaved] = useState(initial);
+  const [fields, setFields] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [feedback, setFeedback] = useState(null);
+  const changed = fields.whatsappNumber !== saved.whatsappNumber || fields.consultationUrl !== saved.consultationUrl;
+
+  async function save(event) {
+    event.preventDefault();
+    setBusy(true);
+    setFeedback(null);
+    try {
+      const result = await adminRequest("estimator/contact", { method: "PUT", body: fields });
+      setSaved(result);
+      setFields(result);
+      setFeedback({ text: "Contact links saved. Refresh the calculator to see the update." });
+    } catch (error) {
+      setFeedback({ failed: true, text: error.message });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return <form className="admin-form" onSubmit={save} aria-busy={busy}>
+    <div className="admin-inline-form">
+      <label>Business WhatsApp number
+        <input type="tel" maxLength={32} value={fields.whatsappNumber} autoComplete="off" disabled={busy}
+          onChange={event => setFields(previous => ({ ...previous, whatsappNumber: event.target.value }))} />
+        <small className="admin-field-help">Include + and the country code. Customers will message this number.</small>
+      </label>
+      <label>Consultation booking URL
+        <input type="url" maxLength={2048} value={fields.consultationUrl} autoComplete="off" disabled={busy}
+          onChange={event => setFields(previous => ({ ...previous, consultationUrl: event.target.value }))} />
+        <small className="admin-field-help">Use the public HTTPS link where customers can book.</small>
+      </label>
+    </div>
+    {feedback && <p className={"admin-notice" + (feedback.failed ? " admin-error" : "")} role={feedback.failed ? "alert" : "status"}>{feedback.text}</p>}
+    <div className="admin-actions"><button type="submit" className="admin-button" disabled={busy || !changed}>{busy ? "Saving…" : "Save contact links"}</button></div>
+  </form>;
+}
+
+export function AdminPublicContact() {
+  const resource = useAdminData("estimator/contact");
+  return <section className="admin-card admin-policy" aria-labelledby="public-contact-heading">
+    <h2 id="public-contact-heading">Website contact links</h2>
+    <p className="admin-field-help">Manage the WhatsApp and consultation buttons below How It Works. Save an empty field to disable its button.</p>
+    {resource.data ? <PublicContactForm initial={resource.data} /> : <LoadState resource={resource} label="contact links" />}
+  </section>;
 }

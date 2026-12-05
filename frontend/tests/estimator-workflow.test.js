@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { canContinue, changeSelection, estimateForm, formatEstimateAmount, reconcileSelection, resolveSelections,
   migrateEstimatorDraft, otpAction, otpInput, canResendOtp, scopeGaps, submissionIntent, transitionDirection, validateContact,
-  estimatorSubmissionProblem } from "../src/lib/estimator-workflow.js";
+  estimatorSubmissionProblem, providerRetryAt } from "../src/lib/estimator-workflow.js";
 
 const options = {
   properties: [
@@ -107,7 +107,26 @@ test("contact step gives safe, useful guidance for WASMS OTP errors", () => {
   assert.match(estimatorSubmissionProblem({ status: 422, code: "validation_failed", fields: ["phone"] }), /rejected the recipient number.*international format/i);
   assert.match(estimatorSubmissionProblem({ status: 422, code: "otp_channel_not_enabled_by_admin" }), /provider code: otp_channel_not_enabled_by_admin/i);
   assert.match(estimatorSubmissionProblem({ status: 422 }), /HTTP 422 without a safe diagnostic code/i);
-  assert.match(estimatorSubmissionProblem({ status: 429, message: "Verification limit reached for this phone or network. Wait up to one hour before retrying." }), /up to one hour.*repeated clicks will not send a code/i);
+  assert.match(estimatorSubmissionProblem({ status: 429, code: "rate_limited", scope: "max_sends" }), /use the last code or request a new one/i);
+  assert.match(estimatorSubmissionProblem({ status: 429, code: "rate_limited", scope: "call_in_progress" }), /wait for the verification call/i);
   assert.match(estimatorSubmissionProblem({ status: 429, message: "WhatsApp verification is temporarily rate-limited. Try again later." }), /WASMSNext is rate-limiting/i);
   assert.doesNotMatch(estimatorSubmissionProblem({ status: 503, message: "WASMSNext rejected the saved access token" }), /token value/i);
+});
+
+test("OTP delay comes from the provider's relative or absolute Retry-After value", () => {
+  const now = Date.parse("2026-12-05T12:00:00Z");
+  assert.equal(providerRetryAt("137", now), now + 137000);
+  assert.equal(providerRetryAt("Sat, 05 Dec 2026 12:02:00 GMT", now), now + 120000);
+  assert.equal(providerRetryAt(null, now), 0);
+  assert.equal(providerRetryAt("Fri, 04 Dec 2026 12:00:00 GMT", now), 0);
+});
+
+test("fixed-price coverage prevents advancing to contact for unpriced combinations", () => {
+  const fixed = structuredClone(options);
+  fixed.properties[0].priceCoverage = { pune: { essential: { "specific-rooms": ["living"], "full-home": false } } };
+  const selection = { propertyTypeId: "2-bhk", scopeId: "specific-rooms", packageId: "essential", locationId: "pune" };
+  assert.equal(canContinue(4, resolveSelections(fixed, { ...selection, roomIds: ["living"] })), true);
+  assert.equal(canContinue(3, resolveSelections(fixed, { ...selection, roomIds: ["primary"] })), true);
+  assert.equal(canContinue(4, resolveSelections(fixed, { ...selection, roomIds: ["living", "primary"] })), false);
+  assert.equal(canContinue(4, resolveSelections(fixed, { ...selection, scopeId: "full-home" })), false);
 });

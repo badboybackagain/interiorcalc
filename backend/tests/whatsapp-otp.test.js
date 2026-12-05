@@ -31,7 +31,7 @@ test("sends a WhatsApp verification and binds it to a random browser session and
   const result = await otp.start({ body, idempotencyKey: key, sessionToken, ip: "127.0.0.1" });
   expect(result).toMatchObject({ verificationId: sessionId, status: "pending", whatsappNumber: "+91••••••234" });
   expect(repository.reserve.mock.calls[0][0]).toMatchObject({ idempotencyKey: key, requestHash: expect.any(String),
-    phoneHash: expect.any(String), sessionHash: otp.sessionHash(sessionToken), ipHash: expect.any(String) });
+    phoneHash: expect.any(String), sessionHash: otp.sessionHash(sessionToken) });
   expect(fetchImpl).toHaveBeenCalledOnce();
   expect(JSON.stringify(result)).not.toContain("provider-secret");
 });
@@ -80,25 +80,27 @@ test("turns provider configuration and channel refusals into safe, actionable er
       providerCode: "validation_failed", providerFields: ["channels", "phone"] });
 });
 
-test("expired codes are persisted as expired and cannot reach the provider", async () => {
+test("provider expiry is persisted after calling WASMS", async () => {
   const { otp, repository, fetchImpl } = rig("pending");
   repository.byId.mockResolvedValue({ id: sessionId, providerReference: "wasms-ref", status: "pending", expiresAt: new Date(0), attempts: 0 });
+  fetchImpl.mockResolvedValueOnce(new Response('{}', { status: 410 }));
   await expect(otp.check({ id: sessionId, code: "123456", sessionToken })).rejects.toMatchObject({ status: 410 });
   expect(repository.syncStatus).toHaveBeenCalledWith(sessionId, "expired");
-  expect(fetchImpl).not.toHaveBeenCalled();
+  expect(fetchImpl).toHaveBeenCalledOnce();
 });
 
-test("local attempt limits block an additional provider check", async () => {
+test("legacy local attempt counts do not block provider checks", async () => {
   const { otp, repository, fetchImpl } = rig("pending");
   repository.byId.mockResolvedValue({ id: sessionId, providerReference: "wasms-ref", status: "pending",
     expiresAt: new Date(Date.now() + 300000), attempts: 5 });
-  await expect(otp.check({ id: sessionId, code: "123456", sessionToken })).rejects.toMatchObject({ status: 429 });
-  expect(fetchImpl).not.toHaveBeenCalled();
+  await expect(otp.check({ id: sessionId, code: "123456", sessionToken })).resolves.toMatchObject({ status: "pending" });
+  expect(fetchImpl).toHaveBeenCalledOnce();
 });
 
-test("resend cooldown blocks an early provider resend", async () => {
+test("the provider decides whether resend is too early and supplies Retry-After", async () => {
   const { otp, repository, fetchImpl } = rig("pending");
-  await expect(otp.resend({ id: sessionId, sessionToken })).rejects.toMatchObject({ status: 429 });
+  fetchImpl.mockResolvedValueOnce(new Response('{"error":{"code":"rate_limited"}}', { status: 429, headers: { "Retry-After": "27" } }));
+  await expect(otp.resend({ id: sessionId, sessionToken, idempotencyKey: key })).rejects.toMatchObject({ status: 429, retryAfter: "27" });
   expect(repository.updateResend).not.toHaveBeenCalled();
-  expect(fetchImpl).not.toHaveBeenCalled();
+  expect(fetchImpl).toHaveBeenCalledOnce();
 });

@@ -1,35 +1,50 @@
 import { audit } from "./admin-audit.js";
 import { matchesEstimateOffer, priceTemplate } from "./bhk-estimates.js";
-import { configuredService, estimatorKey, estimatorSelection, estimatorSettingKeys, estimatorSettings,
+import { configuredService, estimatorKey, estimatorScopeSelection, estimatorSelection, estimatorSettingKeys, estimatorSettings,
   resolveEstimatorLayout, validateConfiguration } from "./estimator-config.js";
+import { calculateFixedEstimate, fixedPriceCoverage, fixedPriceSettings, fixedPricesKey } from "./fixed-estimator-prices.js";
 import { D, money } from "./engine/measurement.js";
 import { httpError } from "./repository.js";
+import { publicContactKey, publicContactLinks } from "./public-contact.js";
+import { publicReferencePrices, referencePricesKey } from "./reference-prices.js";
 
 const labels = values => Object.entries(values).map(([id, { name, description }]) => ({ id, name, description }));
 const settingsSql = 'SELECT value FROM interior_calculator."AppSetting" WHERE key=$1';
+const pricingKeys = [...estimatorSettingKeys, fixedPricesKey];
 
 export async function publicEstimatorOptions(repo) {
-  const settings = await repo.settings(estimatorSettingKeys);
+  const settings = await repo.settings([...pricingKeys, publicContactKey, referencePricesKey]);
   const { configuration } = estimatorSettings(settings[estimatorKey]);
+  const fixed = fixedPriceSettings(settings[fixedPricesKey]);
   return {
     estimateLocked: true,
+    contactLinks: publicContactLinks(settings[publicContactKey]),
+    referencePrices: publicReferencePrices(settings[referencePricesKey]),
     properties: Object.entries(configuration.properties).map(([id, property]) => {
-      const { rooms } = resolveEstimatorLayout(configuration, id);
-      return { id, name: property.name, sector: property.sector, assumptions: property.assumptions ?? [],
-        rooms: rooms.filter(room => room.id !== "whole-property").map(({ id, name, coverageGap }) => ({ id, name, coverageGap })),
+      const { rooms } = resolveEstimatorLayout(configuration, id, { validateInputs: !fixed.active });
+      return { id, name: property.name, sector: property.sector, assumptions: fixed.active ? [] : property.assumptions ?? [],
+        ...(fixed.active && { priceCoverage: fixedPriceCoverage(configuration, fixed, id) }),
+        rooms: rooms.filter(room => room.id !== "whole-property").map(({ id, name, coverageGap }) =>
+          ({ id, name, ...(fixed.active ? {} : { coverageGap }) })),
         scopes: Object.entries(configuration.scopes).filter(([, rule]) => rule.sector === property.sector)
           .map(([id, rule]) => ({ id, name: rule.name, requiresRoomSelection: rule.pick === "specific" })),
       };
     }),
     packages: labels(configuration.packages).map(tier => ({ ...tier, inclusions: configuration.packages[tier.id].inclusions })),
-    locations: labels(configuration.locations),
+    locations: fixed.active ? labels(configuration.locations).map(({ id, name }) => ({ id, name })) : labels(configuration.locations),
   };
 }
 
 export async function publicEstimatorGuide(repo, options) {
   let guide;
-  const { offers, rates } = await repo.estimatePricing(estimatorSettingKeys, options.date, settings => {
+  let fixedGuide;
+  const { offers, rates } = await repo.estimatePricing(pricingKeys, options.date, settings => {
     const { configuration } = estimatorSettings(settings[estimatorKey]);
+    const fixed = fixedPriceSettings(settings[fixedPricesKey]);
+    if (fixed.active) {
+      fixedGuide = { demo: false, pricingMode: "fixed", properties: [] };
+      return { rooms: [], scopes: [], tax: null };
+    }
     const blocked = configuration.origin === "DEMO" && !options.allowDemo;
     const scenarios = [];
     for (const [propertyTypeId, property] of Object.entries(configuration.properties)) {
@@ -44,6 +59,7 @@ export async function publicEstimatorGuide(repo, options) {
     guide = { demo: configuration.origin === "DEMO", blocked, range: configuration.range, scenarios };
     return { rooms: [], scopes: blocked ? [] : scenarios.flatMap(scenario => scenario.layout.scopes), tax: null };
   });
+  if (fixedGuide) return fixedGuide;
 
   const properties = new Map();
   for (const scenario of guide.scenarios) {
@@ -85,7 +101,7 @@ export async function publicEstimatorGuide(repo, options) {
   return { demo: guide.demo, properties: [...properties.values()] };
 }
 
-function mappedOffer(tier, scope, origin) {
+export function mappedOffer(tier, scope, origin) {
   const key = origin === "DEMO" ? "demo" : "client";
   const binding = tier.offers[scope.serviceKey];
   if (binding && Object.hasOwn(binding, key)) return binding[key];
@@ -93,24 +109,10 @@ function mappedOffer(tier, scope, origin) {
 }
 
 function selectedTemplate(configuration, selection) {
-  const { propertyTypeId, scopeId, packageId, roomIds } = selection;
+  const { propertyTypeId, packageId } = selection;
   const layout = resolveEstimatorLayout(configuration, propertyTypeId);
-  const rule = configuration.scopes[scopeId];
-  if (rule.sector !== layout.property.sector) throw new RangeError("Scope does not apply to the selected property type");
-  if (rule.pick === "specific") {
-    const available = new Set(layout.rooms.filter(room => room.id !== "whole-property").map(room => room.id));
-    if (!roomIds || new Set(roomIds).size !== roomIds.length || roomIds.some(id => !available.has(id))) {
-      throw new RangeError("Select distinct rooms or areas available for this property");
-    }
-  } else if (roomIds) throw new RangeError("Room selection applies only to specific rooms or areas");
-
   const tier = configuration.packages[packageId];
-  const scopes = layout.scopes.filter(scope => {
-    if (scope.packages && !scope.packages.includes(packageId)) return false;
-    if (rule.pick === "specific") return roomIds.includes(scope.roomId);
-    if (rule.pick === "work") return scope.roomId !== "whole-property" && rule.workCodes.includes(scope.service.workCode);
-    return true;
-  }).map(scope => {
+  const scopes = estimatorScopeSelection(configuration, selection, layout).map(scope => {
     const binding = mappedOffer(tier, scope, configuration.origin);
     return { ...scope, offerId: binding ?? "!unpriced:" + scope.id, unmapped: !binding };
   });
@@ -122,14 +124,24 @@ function selectedTemplate(configuration, selection) {
 export async function calculateInteriorEstimate(rawSelection, repo, options) {
   const selection = estimatorSelection.parse(rawSelection);
   let selected;
-  const { template, offers, rates } = await repo.estimatePricing(estimatorSettingKeys, options.date, settings => {
-    const { configuration, revision } = estimatorSettings(settings[estimatorKey]);
+  let fixedEstimate;
+  const { template, offers, rates } = await repo.estimatePricing(pricingKeys, options.date, settings => {
+    const { configuration: active, revision } = estimatorSettings(settings[estimatorKey]);
+    const fixed = fixedPriceSettings(settings[fixedPricesKey]);
+    if (options.previewFixedPrices || (fixed.active && !options.previewClientRates)) {
+      const result = calculateFixedEstimate(active, fixed, selection);
+      fixedEstimate = { result, snapshot: { configurationRevision: revision, fixedPriceRevision: fixed.revision,
+        date: options.date, selection, pricingPolicy: { mode: "fixed" }, quote: null, result } };
+      return { rooms: [], scopes: [], tax: null };
+    }
+    const configuration = options.previewClientRates ? { ...active, origin: "CLIENT" } : active;
     const layout = selectedTemplate(configuration, selection);
     const syntheticBlocked = configuration.origin === "DEMO" && !options.allowDemo;
     selected = { configuration, revision, layout, syntheticBlocked };
     // Location is applied to tax-exclusive rooms before calculating tax on the adjusted subtotal.
     return { rooms: layout.rooms, scopes: syntheticBlocked ? [] : layout.scopes, tax: null };
   });
+  if (fixedEstimate) return fixedEstimate;
   const { configuration, revision, layout, syntheticBlocked } = selected;
   const { propertyTypeId, scopeId, packageId, locationId } = selection;
   const location = configuration.locations[locationId];

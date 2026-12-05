@@ -17,6 +17,9 @@ import { createLeadWebhook } from "../src/lead-webhook.js";
 import { enquirySubmissionHash, parseEnquirySubmission } from "../src/enquiries.js";
 import { whatsappOtpRepository } from "../src/whatsapp-otp-repository.js";
 import { createWhatsAppOtp } from "../src/whatsapp-otp.js";
+import { issueEstimatorSession } from "../src/estimator-session.js";
+import { quotationRepository } from "../src/quotation-repository.js";
+import { runCustomerQuotations } from "../src/quotation-delivery.js";
 import bhkTemplates from "../src/data/bhk-templates.json" with { type: "json" };
 
 const url = process.env.INTERIOR_TEST_DATABASE_URL;
@@ -41,8 +44,8 @@ const enquiryInput = {
   selection: { propertyTypeId: "1-bhk", scopeId: "specific-rooms", roomIds: ["kitchen"], packageId: "essential", locationId: "pune" },
   contact: { name: "Enquiry test fixture", whatsappNumber: "+12025550123", locality: "Example", consent: true },
 };
-const otpSessionToken = "a".repeat(43);
-const otpCookie = "ic_otp_session=" + otpSessionToken;
+const otpEncryptionKey = Buffer.alloc(32, 9).toString("base64");
+const otpCookie = "ic_otp_session=" + issueEstimatorSession(otpEncryptionKey);
 const testOtp = getDb => ({
   sessionHash: token => createHash("sha256").update(token || "").digest("hex"),
   async start({ body, idempotencyKey, sessionToken }) {
@@ -117,12 +120,13 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
   let app;
   let project;
   let counts;
-  const cfg = { superAdminUserId: actor, databaseUrl: url, allowDemo: true, allowedOrigins: [], localApi: true };
+  const cfg = { superAdminUserId: actor, databaseUrl: url, allowDemo: true, allowedOrigins: [], localApi: true, whatsappSettingsEncryptionKey: otpEncryptionKey };
   const now = () => date("2026-12-02");
   beforeAll(async () => {
     db = createDatabase(url);
     db.options.options = "-c DateStyle=SQL,DMY";
     await db.query(readFileSync(new URL("../sql/stage-5a5e-whatsapp-otp.sql", import.meta.url), "utf8"));
+    await db.query(readFileSync(new URL("../sql/stage-5a5f-customer-quotation.sql", import.meta.url), "utf8"));
     await seed(db);
     counts = await totals(db);
     await seed(db);
@@ -131,7 +135,7 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     await db.query('INSERT INTO interior_calculator."AppSetting" (key,value) VALUES ($1,$2)', ['component-publication-policy', { id: "test-review", authorized_reviewers: [actor] }]);
     const getDb = () => db;
     app = createApp({ cfg, now, logger, repo: postgresRepository(cfg, getDb), pricing: pricingService(cfg, getDb),
-      management: adminManagement(cfg, getDb), enquiries: enquiryRepository(cfg, getDb),
+      management: adminManagement(cfg, getDb), enquiries: enquiryRepository(cfg, getDb), quotations: quotationRepository(getDb),
       identity: async (req, required) => {
         const id = req.get("authorization")?.replace(/^Bearer /, "");
         if (valid.has(id)) return id;
@@ -141,6 +145,117 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     project = (await request(app).get("/api/v1/projects/demo.project.apartment").set("Authorization", "Bearer " + actor).expect(200)).body.data;
   }, 60000);
   afterAll(async () => db?.end());
+
+  test("verified enquiries enqueue one private quotation and retain frozen branding", async () => {
+    const key = randomUUID();
+    await sendEnquiry(app, key).expect(403);
+    const { body: { data } } = await submit(app, key).then(response => {
+      expect(response.status).toBe(201);
+      return response;
+    });
+    await sendEnquiry(app, key).expect(200);
+    const path = `/api/v1/enquiries/${data.enquiryId}/quotation`;
+    await request(app).get(path).set("Cookie", otpCookie).expect(200).expect(({ body }) => {
+      expect(body.data).toMatchObject({ status: "pending_generation", ready: false });
+    });
+    const jobs = quotationRepository(() => db);
+    const fakeGateway = vi.fn();
+    await runCustomerQuotations({ jobs, settings: { credentials: fakeGateway }, loadBranding: async () => ({ deliveryEnabled: false }) });
+    expect(fakeGateway).not.toHaveBeenCalled();
+    await request(app).get(path + "/pdf").set("Cookie", otpCookie).expect(404);
+    const pdf = await request(app).get(`/api/v1/admin/enquiries/${data.enquiryId}/quotation/pdf`)
+      .set("Authorization", "Bearer " + actor).expect(200).expect("Content-Type", /application\/pdf/);
+    expect(Number(pdf.headers["content-length"])).toBeGreaterThan(1000);
+    const stranger = "ic_otp_session=" + issueEstimatorSession(otpEncryptionKey);
+    await request(app).get(path).set("Cookie", stranger).expect(404);
+    const { rows } = await db.query('SELECT branding, status FROM interior_calculator."CustomerQuotation" WHERE "enquiryId"=$1', [data.enquiryId]);
+    expect(rows).toEqual([{ branding: expect.objectContaining({ companyName: "InteriorCalculator" }), status: "not_configured" }]);
+    expect(await jobs.queueLocalTest(data.enquiryId, "+12025550124", actor)).toBeUndefined();
+    expect(await jobs.queueLocalTest(data.enquiryId, enquiryInput.contact.whatsappNumber, actor)).toEqual({ status: "pending_upload" });
+    expect(await jobs.queueLocalTest(data.enquiryId, enquiryInput.contact.whatsappNumber, actor)).toBeUndefined();
+  });
+
+  test("the Super Admin previews and saves PDF revisions without changing the original or scheduling delivery", async () => {
+    const { body: { data } } = await submit(app, randomUUID()).then(response => {
+      expect(response.status).toBe(201);
+      return response;
+    });
+    const id = data.enquiryId;
+    await runCustomerQuotations({ jobs: quotationRepository(() => db),
+      settings: { credentials: vi.fn() }, loadBranding: async () => ({ deliveryEnabled: false }) });
+    const base = `/api/v1/admin/enquiries/${id}/quotation-editor`;
+    const get = route => request(app).get(base + route).set("Authorization", "Bearer " + actor);
+    const snapshot = () => db.query(`SELECT q.pdf,q.status,q."deliveryEnabled",q."nextAttemptAt",e.snapshot FROM interior_calculator."CustomerQuotation" q
+      JOIN interior_calculator."Enquiry" e ON e.id=q."enquiryId" WHERE e.id=$1`, [id]).then(result => result.rows[0]);
+    const before = await snapshot();
+    await request(app).get(base).expect(401);
+    await request(app).get(base + "/pdf?revision=0").set("Authorization", "Bearer " + owner).expect(403);
+    const original = (await get("/pdf?revision=0").expect(200)).body.data;
+    const { revision, document } = (await get("").expect(200)).body.data;
+    expect(revision).toBe(0);
+    expect(document.template).toBe("standard");
+    const edit = { revision, document: { ...document, title: "Revised quotation" } };
+    const put = payload => request(app).put(base).set("Authorization", "Bearer " + actor).send(payload);
+    await put({ ...edit, document: { ...edit.document, rooms: [] } }).expect(400);
+    await put({ ...edit, document: { ...edit.document, total: "1.00" } }).expect(400);
+    const preview = await request(app).post(base + "/preview").set("Authorization", "Bearer " + actor).send(edit).expect(200);
+    expect(Buffer.from(preview.body.data.pdf, "base64").toString("latin1").match(/\/Type \/Page\b/g)).toHaveLength(1);
+    await get("/pdf?revision=1").expect(404);
+    const saves = await Promise.all([put(edit), put(edit)]);
+    expect(saves.map(response => response.status).sort()).toEqual([201, 409]);
+    await put({ revision: 1, document: { ...edit.document, title: "Second revision", template: "standard" } }).expect(201);
+    expect((await get("").expect(200)).body.data).toMatchObject({ revision: 2, document: { title: "Second revision", template: "standard" } });
+    const first = (await get("/pdf?revision=1").expect(200)).body.data;
+    expect(first.reference).toMatch(/-R1$/);
+    expect(first.pdf).not.toBe(original.pdf);
+    expect((await get("/pdf?revision=0").expect(200)).body.data).toEqual(original);
+    expect(await snapshot()).toEqual(before);
+  });
+
+  test("new verified local sample enquiries send the captured PDF without requeuing earlier enquiries", async () => {
+    const verify = async () => (await submit(app, randomUUID()).then(response => {
+      expect(response.status).toBe(201);
+      return response;
+    })).body.data.enquiryId;
+    const settings = "/api/v1/admin/quotation/settings";
+    const authorization = "Bearer " + actor;
+    const { body: { data: { hasLogo, ...before } } } = await request(app).get(settings).set("Authorization", authorization).expect(200);
+    const earlier = await verify();
+    const pdfTitle = "Next customer design proposal";
+    const pdfIntroduction = "We prepared this design budget for your selections.";
+    const write = record => request(app).put(settings).set("Authorization", authorization).send(record).expect(200);
+    try {
+      await write({ ...before, template: "standard", pdfTitle, pdfIntroduction, deliveryEnabled: true });
+      await sendEnquiry(app, randomUUID()).expect(403);
+      const next = await verify();
+      await write({ ...before, deliveryEnabled: true });
+      const fetchImpl = vi.fn(async target => target.endsWith("/whatsapp/media")
+        ? Response.json({ media_path: "files/development-test.pdf", mime_type: "application/pdf" }, { status: 201 })
+        : Response.json({ data: { id: 17, reference: `${before.prefix}-${next}`, status: "delivered", delivered_at: new Date().toISOString() } }));
+      await runCustomerQuotations({
+        jobs: quotationRepository(() => db),
+        settings: { credentials: async () => ({ gatewayUrl: "https://wasmsnext.nirosha.org", token: "fixture", waAccountId: 16 }) },
+        loadBranding: async () => ({ deliveryEnabled: true }), allowLocalDemoTest: true, fetchImpl,
+      });
+      const read = async id => (await db.query('SELECT branding,pdf,status,"deliveryEnabled" FROM interior_calculator."CustomerQuotation" WHERE "enquiryId"=$1', [id])).rows[0];
+      const fresh = await read(next);
+      const original = await read(earlier);
+      expect(fresh.branding).toMatchObject({ template: "standard", pdfTitle, pdfIntroduction, localDemoAuto: true });
+      expect(fresh.pdf.toString("latin1")).toContain(pdfTitle);
+      expect(fresh.pdf.toString("latin1").match(/\/Type \/Page\b/g)).toHaveLength(1);
+      expect(original.branding).toMatchObject({ template: before.template, pdfTitle: before.pdfTitle });
+      expect(original.pdf.toString("latin1")).not.toContain(pdfTitle);
+      expect(original.deliveryEnabled).toBe(false);
+      expect(fresh).toMatchObject({ deliveryEnabled: true, status: "delivered" });
+      expect(fetchImpl).toHaveBeenCalledTimes(2);
+      expect(JSON.parse(fetchImpl.mock.calls[1][1].body)).toMatchObject({
+        to: enquiryInput.contact.whatsappNumber, body: expect.stringMatching(/^DEVELOPMENT TEST/),
+        media_path: "files/development-test.pdf",
+      });
+    } finally {
+      await write(before);
+    }
+  });
 
   test("rolls back writes, preserves numeric precision and releases the connection", async () => {
     await expect(transaction(db, async tx => {
@@ -573,10 +688,9 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     expect((await start().expect(202)).body.data.verificationId).toBe(pending.verificationId);
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     const path = "/api/v1/otp/" + pending.verificationId;
-    await request(verifiedApp).post(path + "/check").send({ code: "234567" }).expect(404);
-    await browser.post(path + "/resend").send({}).expect(429);
-    await db.query('UPDATE interior_calculator."WhatsAppOtpSession" SET "nextResendAt"=now() WHERE id=$1', [pending.verificationId]);
-    expect((await browser.post(path + "/resend").send({}).expect(200)).body.data.resends).toBe(1);
+    await request(verifiedApp).post(path + "/check").send({ code: "234567" }).expect(403);
+    await browser.post(path + "/resend").set("Idempotency-Key", randomUUID()).send({ website: "filled" }).expect(400);
+    expect((await browser.post(path + "/resend").set("Idempotency-Key", randomUUID()).send({}).expect(200)).body.data.sendsRemaining).toBe(0);
     expect((await browser.post(path + "/check").send({ code: "123456" }).expect(200)).body.data.status).toBe("pending");
     await submit().expect(403);
     await browser.post(path + "/check").send({ code: "234567" }).expect(200);
@@ -587,19 +701,21 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     expect(results[0].body.data).toMatchObject({ estimate: { minimum: "84240.00", maximum: "102960.00" },
       notificationStatus: "not_configured" });
     const { rows: [state] } = await db.query('SELECT status,attempts,resends FROM interior_calculator."WhatsAppOtpSession" WHERE id=$1', [pending.verificationId]);
-    expect(state).toEqual({ status: "consumed", attempts: 2, resends: 1 });
+    expect(state).toEqual({ status: "consumed", attempts: 0, resends: 0 });
   });
 
-  test("OTP start limits persist across repository instances for phone and IP", async () => {
+  test("OTP start reservations reuse the same session without writing legacy phone or IP quotas", async () => {
     const phone = "c".repeat(64);
     const sharedIp = "d".repeat(64);
-    const reserve = (phoneHash, ipHash) => whatsappOtpRepository(cfg, () => db).reserve({
-      id: randomUUID(), idempotencyKey: randomUUID(), sessionHash: "a".repeat(64), requestHash: "b".repeat(64), phoneHash, ipHash,
+    const reserve = idempotencyKey => whatsappOtpRepository(cfg, () => db).reserve({
+      id: randomUUID(), idempotencyKey, sessionHash: "a".repeat(64), requestHash: "b".repeat(64), phoneHash: phone, ipHash: sharedIp,
     });
-    for (let i = 0; i < 5; i++) await reserve(phone, ("phone-test-" + i).padEnd(64, "0"));
-    await expect(reserve(phone, "e".repeat(64))).rejects.toMatchObject({ status: 429 });
-    for (let i = 0; i < 10; i++) await reserve(("ip-test-" + i).padEnd(64, "0"), sharedIp);
-    await expect(reserve("f".repeat(64), sharedIp)).rejects.toMatchObject({ status: 429 });
+    for (let i = 0; i < 11; i++) await reserve(randomUUID());
+    const key = randomUUID();
+    const first = await reserve(key);
+    expect((await reserve(key)).id).toBe(first.id);
+    const { rowCount } = await db.query('SELECT 1 FROM interior_calculator."WhatsAppOtpRateLimit" WHERE "keyHash"=ANY($1::text[])', [[phone, sharedIp]]);
+    expect(rowCount).toBe(0);
   });
 
   test("concurrent lead submissions deduplicate, replay the frozen estimate and protect contact details", async () => {
@@ -772,6 +888,37 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     });
   });
 
+  test("the guided price book publishes a real scoped selling rate for just one finish package", async () => {
+    const live = createApp({ cfg, now: () => date("2026-12-04"), logger, identity: async req => {
+      if (req.get("authorization") === "Bearer " + actor) return actor;
+      throw httpError(401, "Authentication is required");
+    },
+      repo: postgresRepository(cfg, () => db), management: adminManagement(cfg, () => db) });
+    const path = "/api/v1/admin/estimator/price-book";
+    const admin = "Bearer " + actor;
+    await request(live).get(path).expect(401);
+    const book = (await request(live).get(path).set("Authorization", admin).expect(200)).body.data;
+    expect(book.properties).toHaveLength(9);
+    expect(book.packages.map(tier => tier.id)).toEqual(["essential", "premium", "luxury"]);
+    expect(book.locations.map(location => location.id)).toEqual(["pune", "mumbai", "elsewhere-india"]);
+    const change = { expectedRevision: book.revision, propertyTypeId: "1-bhk", packageId: "luxury", serviceKey: "kitchen",
+      amount: "10000", unit: "rft", effectiveFrom: "2026-12-04", evidence: "Approved isolated client rate" };
+    const publish = data => request(live).post(path).set("Authorization", admin).send(data);
+    await publish({ ...change, unit: "ft2" }).expect(422);
+    const { body: { data: published } } = await publish(change).expect(200);
+    await publish(change).expect(409);
+    await publish({ ...change, expectedRevision: published.revision, amount: "11000", effectiveFrom: "2026-12-05" }).expect(200);
+    const { body: { data: updated } } = await request(live).get(path).set("Authorization", admin).expect(200);
+    expect(updated.rates.find(rate => rate.packageId === "luxury" && rate.serviceKey === "kitchen")).toMatchObject({
+      rate: { amount: "10000.000000", scheduled: false }, scheduledRate: { amount: "11000.000000", scheduled: true },
+    });
+    const preview = packageId => request(live).post("/api/v1/admin/estimator/preview").set("Authorization", admin).send({
+      propertyTypeId: "1-bhk", scopeId: "specific-rooms", packageId, locationId: "pune", roomIds: ["kitchen"],
+    }).expect(200);
+    expect((await preview("luxury")).body.data).toMatchObject({ demo: false, status: "calculated", subtotal: "136500.00" });
+    expect((await preview("essential")).body.data).toMatchObject({ demo: false, status: "calculated", subtotal: "98280.00" });
+  });
+
   test("mock webhook processing persists retries, fences claims, and never picks up earlier disabled leads", async () => {
     const serviceCfg = { ...cfg, deployment: true, localApi: false, allowDemo: false,
       firewallConfigured: true, enquiryFirewallConfigured: true,
@@ -831,6 +978,78 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
       consentVersion: "estimator-contact-v1", source: "isolated-test-fixture", snapshot: (await enquiries.detail(lead.enquiryId)).snapshot,
       notificationStatus: "pending" });
     expect(await enquiries.claimDelivery(5)).toBeUndefined();
+  });
+
+  test("client price book activation follows explicit measurement review and preserves saved enquiries", async () => {
+    const live = createApp({ cfg, now: () => date("2026-12-04"), logger, identity: adminIdentity,
+      repo: postgresRepository(cfg, () => db), management: adminManagement(cfg, () => db) });
+    const base = "/api/v1/admin/estimator";
+    const storedEnquiries = () => db.query('SELECT id,snapshot FROM interior_calculator."Enquiry" ORDER BY id').then(result => result.rows);
+    const frozen = await storedEnquiries();
+    const { body: { data: prior } } = await request(live).get(base + "/configuration").expect(200);
+    const configuration = structuredClone(prior.configuration);
+    configuration.origin = "DEMO";
+    delete configuration.properties["1-bhk"].measurements["kitchen:base-cabinet-run"];
+    await request(live).put(base + "/configuration")
+      .send({ configuration, expectedRevision: prior.revision, evidence: "Use the isolated development fixture" }).expect(200);
+    const { body: { data: book } } = await request(live).get(base + "/price-book").expect(200);
+    expect(book.origin).toBe("DEMO");
+    const input = { expectedRevision: book.revision, propertyTypeId: "1-bhk", packageId: "premium", serviceKey: "kitchen",
+      amount: "12500", unit: "rft", effectiveFrom: "2026-12-04", evidence: "Approved isolated client rate" };
+    const { body: { data: staged } } = await request(live).post(base + "/price-book").send(input).expect(200);
+    expect(staged.origin).toBe("DEMO");
+    const preview = (path = "/preview") => request(live).post(base + path).send({
+      propertyTypeId: "1-bhk", scopeId: "specific-rooms", packageId: "premium", locationId: "pune", roomIds: ["kitchen"],
+    }).expect(200);
+    expect((await preview()).body.data.demo).toBe(true);
+    const activate = expectedRevision => request(live).put(base + "/price-book/activate")
+      .send({ expectedRevision, reviewed: true, assumptions: "Indicative fixture", evidence: "Approved isolated client rates and measurements" });
+    await activate(staged.revision).expect(422);
+    const { body: { data: measured } } = await request(live).put(base + "/price-book/measurements").send({
+      expectedRevision: staged.revision, propertyTypeId: "1-bhk", evidence: "Approved kitchen length",
+      measurements: { "kitchen:base-cabinet-run": { length: { value: "14", unit: "ft" }, quantity: 1 } },
+    }).expect(200);
+    expect((await preview("/price-book/preview")).body.data).toMatchObject({ demo: false, status: "calculated", subtotal: "183750.00" });
+    expect((await preview()).body.data.demo).toBe(true);
+    await activate(measured.revision).expect(200);
+    expect((await preview()).body.data).toMatchObject({ demo: false, status: "calculated", subtotal: "183750.00" });
+    expect(await storedEnquiries()).toEqual(frozen);
+  });
+
+  test("fixed admin prices activate independently and freeze exact item prices in verified enquiries", async () => {
+    const auth = "Bearer " + actor;
+    const base = "/api/v1/admin/estimator/fixed-prices";
+    const key = randomUUID();
+    const pick = { propertyTypeId: "1-bhk", packageId: "essential", locationId: "pune" };
+    const input = { ...enquiryInput, selection: { ...pick, scopeId: "specific-rooms", roomIds: ["kitchen"] } };
+    await request(app).get(base).expect(401);
+    const initial = (await request(app).get(base).set("Authorization", auth).expect(200)).body.data;
+    expect(initial.properties).toHaveLength(9);
+    expect(initial.packages).toHaveLength(3);
+    const save = (revision, prices) => request(app).put(base).set("Authorization", auth).send({
+      ...pick, expectedRevision: revision, prices, evidence: "Isolated approved fixed price",
+    });
+    const activate = revision => request(app).put(base + "/activate").set("Authorization", auth)
+      .send({ expectedRevision: revision, confirmed: true, evidence: "Isolated fixture activation" });
+    await activate(initial.revision).expect(422);
+    await save(initial.revision, { "kitchen:unrecognized": "100" }).expect(422);
+    const staged = (await save(initial.revision, { "kitchen:base-cabinet-run": "189000.50" }).expect(200)).body.data;
+    await save(initial.revision, { "kitchen:base-cabinet-run": "200000.00" }).expect(409);
+    const preview = (await request(app).post(base + "/preview").set("Authorization", auth).send(input.selection).expect(200)).body.data;
+    expect(preview).toMatchObject({ pricingMode: "fixed", total: "189000.50", minimum: "189000.50", maximum: "189000.50", tax: null });
+    const active = (await activate(staged.revision).expect(200)).body.data;
+    const options = (await request(app).get("/api/v1/estimates/options").expect(200)).body.data;
+    expect(options.properties.find(row => row.id === "1-bhk").priceCoverage.pune.essential["specific-rooms"]).toEqual(["kitchen"]);
+    expect(JSON.stringify(options)).not.toContain("189000");
+    const guide = (await request(app).get("/api/v1/estimates/guide").expect(200)).body.data;
+    expect(JSON.stringify(guide)).not.toContain("189000");
+    await sendEnquiry(app, key, input).expect(403);
+    const saved = await submit(app, key, input);
+    expect(saved.status).toBe(201);
+    expect(saved.body.data.estimate).toMatchObject({ pricingMode: "fixed", minimum: "189000.50",
+      rooms: [{ id: "kitchen", subtotal: "189000.50", services: [{ amount: "189000.50" }] }] });
+    await save(active.revision, { "kitchen:base-cabinet-run": "200000.00" }).expect(200);
+    expect((await sendEnquiry(app, key, input).expect(200)).body.data).toEqual(saved.body.data);
   });
 });
 

@@ -43,10 +43,10 @@ export const notificationStatus = z.enum(["not_configured", "pending", "processi
 
 function unlocked(row, requestHash, allowDemo) {
   if (row.requestHash !== requestHash) throw httpError(409, "This submission key has already been used for different details");
-  const { status, currency, demo, requirements, assumptions, rooms, minimum, maximum } = row.snapshot.result;
+  const { status, currency, demo, requirements, assumptions, rooms, minimum, maximum, pricingMode } = row.snapshot.result;
   if (demo && !allowDemo) throw httpError(422, "An estimate is unavailable for these selections");
   return { enquiryId: row.id, notificationStatus: row.notificationStatus,
-    estimate: { status, currency, demo, requirements, assumptions, rooms, minimum, maximum } };
+    estimate: { status, currency, demo, requirements, assumptions, rooms, minimum, maximum, ...(pricingMode && { pricingMode }) } };
 }
 
 export async function submitEnquiry({ body, submissionKey, sessionHash }, { enquiries, repo, webhook, options, otp }) {

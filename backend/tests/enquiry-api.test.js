@@ -2,12 +2,14 @@ import request from "supertest";
 import { expect, test, vi } from "vitest";
 import { createApp } from "../src/app.js";
 import { httpError } from "../src/repository.js";
+import { issueEstimatorSession } from "../src/estimator-session.js";
 
 const key = "c206dbe8-89f6-4fbe-8d50-11bf45cc181a";
 const leadId = "e8140735-4d7b-4d29-840b-c77ee8311545";
 const admin = "a1ea92be-3837-4a02-9eb8-d242f64cb312";
 const logger = { info() {}, error() {} };
-const cfg = { localApi: true, allowDemo: true, allowedOrigins: [], superAdminUserId: admin };
+const cfg = { localApi: true, allowDemo: true, allowedOrigins: [], superAdminUserId: admin, whatsappSettingsEncryptionKey: Buffer.alloc(32, 7).toString("base64") };
+const cookie = "ic_otp_session=" + issueEstimatorSession(cfg.whatsappSettingsEncryptionKey);
 const selection = { propertyTypeId: "1-bhk", scopeId: "specific-rooms", packageId: "essential", locationId: "pune", roomIds: ["kitchen"] };
 const body = { selection, contact: { name: "  Asha   Test ", whatsappNumber: "98765 01234", locality: "  Test locality ", consent: true } };
 const offer = { id: "demo.kitchen", workCode: "kitchen.base", configurationId: null, formula: "work.running_length.v1",
@@ -24,7 +26,7 @@ const identity = async req => {
   throw httpError(401, "Authentication is required");
 };
 const send = (app, data = body, idempotencyKey = key) => request(app).post("/api/v1/enquiries").set("Idempotency-Key", idempotencyKey)
-  .set("Cookie", "ic_otp_session=" + "a".repeat(43)).send(data);
+  .set("Cookie", cookie).send(data);
 
 test("validates consent, contact fields, request shape and random idempotency key before accessing lead data", async () => {
   const findSubmission = vi.fn();
@@ -98,7 +100,7 @@ test("OTP start returns only allowlisted provider validation diagnostics", async
   }); }) };
   const app = createApp({ cfg, logger, identity, repo, otp: otpService });
   const response = await request(app).post("/api/v1/otp/start").set("Idempotency-Key", key)
-    .set("Cookie", "ic_otp_session=" + "a".repeat(43)).send(body).expect(422);
+    .set("Cookie", cookie).send(body).expect(422);
   expect(response.body).toEqual({ error: { message: "WASMSNext rejected the requested WhatsApp channel",
     diagnostics: { code: "validation_failed", fields: ["channels"] } } });
   expect(JSON.stringify(response.body)).not.toContain("private");

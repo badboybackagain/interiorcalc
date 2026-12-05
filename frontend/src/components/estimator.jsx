@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { EstimateBreakdown, EstimatePanel } from "@/components/estimate-panel";
+import { EstimateBreakdown, EstimatePanel, ResultRange } from "@/components/estimate-panel";
+import { CustomerQuotation } from "@/components/customer-quotation";
 import { EstimatorIcon } from "@/components/estimator-icon";
 import { PricingGuide } from "@/components/pricing-guide";
 import { api } from "@/lib/api";
 import { scopeDescriptions, scopeIcons } from "@/lib/estimator-content";
 import { canContinue, estimateForm, initialContact, resolveSelections, roomSelectionLimit, scopeGaps, submissionIntent,
-  transitionDirection, validateContact, otpAction, otpInput, canResendOtp, estimatorSubmissionProblem } from "@/lib/estimator-workflow";
+  transitionDirection, validateContact, otpAction, canResendOtp, estimatorSubmissionProblem, providerRetryAt } from "@/lib/estimator-workflow";
 import { useEstimator } from "@/store/estimator";
 
 const steps = [
@@ -19,6 +20,7 @@ const steps = [
   { name: "Location", title: "Where is your project?", hint: "Choose the city or region where the work will take place." },
   { name: "Contact", title: "Where can we reach you?", hint: "Share your contact details to unlock your indicative estimate." },
 ];
+const guideIcons = ["buildings", "house", "layers", "pin", "lock"];
 const propertyIcons = { villa: "house", bungalow: "house", penthouse: "tower", office: "office", retail: "retail" };
 const contactFields = [
   { key: "name", label: "Full name", placeholder: "Enter your name", autoComplete: "name", maxLength: 120 },
@@ -28,17 +30,51 @@ const contactFields = [
   { key: "locality", label: "Area, locality or society", placeholder: "Enter your local area", maxLength: 160, optional: true },
 ];
 
-function Hero() {
+function Hero({ hero }) {
   return <section className="estimator-hero scroll-reveal" aria-labelledby="estimator-title">
     <div className="estimator-intro">
-      <p className="estimator-eyebrow">Interior cost estimator</p>
-      <h1 id="estimator-title">Considered interiors, clearly costed.</h1>
-      <p>Get an indicative estimate based on your space, project scope and finish preferences.</p>
+      <p className="estimator-eyebrow">{hero.eyebrow}</p>
+      <h1 id="estimator-title">{hero.title}</h1>
+      {hero.description && <p>{hero.description}</p>}
     </div>
     <div className="estimator-hero-image">
-      <Image src="/interiors-estimator.webp" alt="A light-filled living room with linen seating and warm walnut joinery"
-        fill preload sizes="(max-width: 720px) 100vw, 54vw" />
+      <Image src={hero.imageUrl || "/interiors-estimator.webp"} alt={hero.imageAlt}
+        fill preload unoptimized={Boolean(hero.imageUrl)} sizes="(max-width: 720px) 100vw, 54vw" />
     </div>
+  </section>;
+}
+
+function EstimateGuide({ guide, contactLinks }) {
+  const guideActions = [
+    { label: "Contact on WhatsApp", icon: "chat", tone: "whatsapp", href: contactLinks?.whatsappUrl },
+    { label: "Book a consultation", icon: "calendar", tone: "consultation", href: contactLinks?.consultationUrl },
+  ];
+  return <section className="estimate-guide scroll-reveal" id="how-it-works" aria-labelledby="how-it-works-title">
+    <div className="estimate-guide-header">
+      <p className="estimator-eyebrow">{guide.eyebrow}</p>
+      <h2 id="how-it-works-title">{guide.title}</h2>
+      {guide.description && <p>{guide.description}</p>}
+    </div>
+    <ol className="estimate-guide-steps" role="list">
+      {guide.steps.map(({ title, description }, index) => <li className="estimate-guide-step scroll-reveal" key={guideIcons[index]}>
+        <div className="estimate-guide-step-top">
+          <EstimatorIcon name={guideIcons[index]} size={21} />
+          <span aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+        </div>
+        <h3>{title}</h3>
+        <p>{description}</p>
+      </li>)}
+    </ol>
+    <div className="estimate-guide-actions scroll-reveal">
+      {guideActions.map(({ label, icon, tone, href }) => {
+        const className = `estimate-guide-action estimate-guide-action--${tone}`;
+        const content = <><EstimatorIcon name={icon} size={17} />{label}</>;
+        return href ? <a key={tone} className={className} href={href} target="_blank" rel="noopener noreferrer">{content}</a>
+          : <button key={tone} className={className} type="button" disabled>{content}</button>;
+      })}
+    </div>
+    {contactLinks && guideActions.some(({ href }) => !href) && <p className="estimate-guide-note">Dimmed contact options are currently unavailable.</p>}
+    {guide.note && <p className="estimate-guide-note">{guide.note}</p>}
   </section>;
 }
 
@@ -63,9 +99,9 @@ function Progress({ step, complete, busy, navigate }) {
 function ChoiceGrid({ legend, name, items, value, choose, icon, className = "" }) {
   return <fieldset className={"choice-grid choice-grid--" + name + " " + className}>
     <legend className="sr-only">{legend}</legend>
-    {items.map((item, index) => <label key={item.id} className={"choice-card " + (name === "property" ? "property-card" : "") +
+    {items.map(item => <label key={item.id} className={"choice-card " + (name === "property" ? "property-card" : "") +
       (name === "scope" ? " scope-card" : "") + (name === "package" ? " package-card package-card--" + item.id : "") +
-      (name === "location" ? " location-card" : "")} data-sector={name === "property" ? item.sector : undefined}>
+      (name === "location" ? " location-card" : "")}>
       <input className="sr-only" type="radio" name={name} value={item.id} aria-labelledby={"option-" + name + "-" + item.id}
         checked={value === item.id} onChange={() => choose(item.id)}
         aria-describedby={[item.description && "help-" + item.id, item.inclusions?.length && "includes-" + item.id].filter(Boolean).join(" ") || undefined} />
@@ -73,7 +109,10 @@ function ChoiceGrid({ legend, name, items, value, choose, icon, className = "" }
         {icon && <EstimatorIcon name={icon(item)} size={22} className="choice-icon" />}
         <span className="choice-marker" aria-hidden="true" />
       </span>
-      {name === "property" && <span className="property-meta">{item.sector === "commercial" ? "Commercial" : "Residential"}</span>}
+      {name === "property" && <>
+        {icon && <EstimatorIcon name={icon(item)} size={116} className="property-watermark" />}
+        <span className="property-meta">{item.sector === "commercial" ? "Commercial" : "Residential"}</span>
+      </>}
       {name === "package" && <span className="finish-preview"><span>Illustrative palette</span><span className="finish-swatch" aria-hidden="true"><i /><i /><i /></span></span>}
       <span className="choice-title" id={"option-" + name + "-" + item.id}>{item.name}</span>
       {item.description && <span className="choice-description" id={"help-" + item.id}>{item.description}</span>}
@@ -114,9 +153,10 @@ function ScopeChoices({ model, selection, choose }) {
   </>;
 }
 
-function ContactFields({ contact, setField, errors, notice, busy }) {
+function ContactFields({ contact, setField, errors, notice, busy, website, setWebsite }) {
   return <fieldset className="contact-fields" disabled={busy}>
     <legend className="sr-only">Contact details</legend>
+    <div className="estimator-trap" aria-hidden="true" inert><input name="website" tabIndex={-1} autoComplete="off" value={website} onChange={event => setWebsite(event.target.value)} /></div>
     <p className="sr-only" role="alert">{Object.values(errors).filter(Boolean).join(" ")}</p>
     {contactFields.map(({ key, label, placeholder, hint, type = "text", autoComplete, maxLength, optional }) => <label key={key} htmlFor={key}>
       <span id={key + "-label"}>{label}{optional && <small>Optional</small>}</span>
@@ -136,46 +176,66 @@ function ContactFields({ contact, setField, errors, notice, busy }) {
   </fieldset>;
 }
 
-function OtpFields({ verification, code, setCode, onChangeNumber, onResend, seconds, expired, busy }) {
+function OtpFields({ verification, code, setCode, onCodeReady, onChangeNumber, onResend, onRestartCode, seconds, expired, busy }) {
+  const [alternate, setAlternate] = useState(false);
+  function changeCode(raw) {
+    const next = raw.replace(/\D/g, "");
+    if (next.length > 10) return;
+    setCode(next);
+    if (!alternate && next.length === 6) onCodeReady(next);
+    if (next.length > 6) setAlternate(true);
+  }
   if (verification.status === "approved" && !expired) return <section className="whatsapp-otp" aria-label="WhatsApp verification">
     <p>WhatsApp number verified. You can retry saving your enquiry.</p>
     <div className="otp-secondary-actions"><button type="button" disabled={busy} onClick={onChangeNumber}>Change number</button></div>
   </section>;
-  const canRequestResend = Boolean(verification.nextResendAt && verification.resends < 3);
+  const canRequestResend = verification.sendsRemaining !== 0;
   return <section className="whatsapp-otp" aria-label="WhatsApp verification">
     <p>A verification code was sent to <strong>{verification.whatsappNumber}</strong>.</p>
     <label htmlFor="whatsapp-otp-code">WhatsApp verification code</label>
-    <input id="whatsapp-otp-code" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code"
-      pattern="[0-9]{4,10}" maxLength={10} autoFocus value={code} disabled={busy || expired}
-      onChange={event => setCode(otpInput(event.target.value))} />
+    <div className={alternate ? "otp-entry" : "otp-entry otp-entry--slots"}>
+      {!alternate && <div className="otp-slots" aria-hidden="true">{Array.from({ length: 6 }, (_, index) => <span key={index} data-active={index === code.length}>{code[index] ?? "·"}</span>)}</div>}
+      <input id="whatsapp-otp-code" name="otp" type="text" inputMode="numeric" autoComplete="one-time-code"
+        autoFocus value={code} disabled={busy || expired} onChange={event => changeCode(event.target.value)}
+        onPaste={event => { event.preventDefault(); changeCode(event.clipboardData.getData("text")); }} />
+    </div>
+    {busy && <p className="otp-verifying" role="status">Verifying your code…</p>}
+    {verification.attemptsRemaining != null && !expired && <p>Attempts remaining: {verification.attemptsRemaining}</p>}
     {expired ? <p role="status">This code can no longer be used. Send a new code to continue.</p> :
-      canRequestResend && <p className="otp-countdown">{seconds > 0 ? `You can request another code in ${seconds}s.` : "You can request another code now."}</p>}
+      canRequestResend && seconds > 0 && <p className="otp-countdown">You can request another code in {seconds}s.</p>}
     <div className="otp-secondary-actions">
       {!expired && canRequestResend && <button type="button" disabled={busy || !canResendOtp(verification, seconds, expired)} onClick={onResend}>Resend code</button>}
+      {!expired && !canRequestResend && <button type="button" disabled={busy} onClick={onRestartCode}>Request a new code</button>}
+      {!expired && !alternate && <button type="button" disabled={busy} onClick={() => setAlternate(true)}>I received a different code length</button>}
+      {!expired && alternate && <button type="button" disabled={busy || code.length < 4} onClick={() => onCodeReady(code)}>Use this code</button>}
       <button type="button" disabled={busy} onClick={onChangeNumber}>Change number</button>
     </div>
   </section>;
 }
 
-export function Estimator() {
+export function Estimator({ content }) {
   const selection = useEstimator(state => state.selection);
   const step = useEstimator(state => state.step);
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [resource, setResource] = useState({ status: "loading" });
   const [guideResource, setGuideResource] = useState({ status: "loading" });
   const [contact, setContact] = useState(initialContact);
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState({});
   const [issue, setIssue] = useState("");
   const [receipt, setReceipt] = useState(null);
   const [verification, setVerification] = useState(null);
   const [otpCode, setOtpCode] = useState("");
   const [resendSeconds, setResendSeconds] = useState(0);
+  const [retryAt, setRetryAt] = useState(0);
+  const [retrySeconds, setRetrySeconds] = useState(0);
   const [otpExpired, setOtpExpired] = useState(false);
   const [busy, setBusy] = useState(false);
   const [direction, setDirection] = useState("forward");
   const inFlight = useRef(null);
   const pendingSubmissions = useRef(new Map());
   const activeSubmission = useRef(null);
+  const resendKey = useRef(null);
   const heading = useRef(null);
   const shouldFocus = useRef(false);
   const invalidField = useRef(null);
@@ -207,7 +267,17 @@ export function Estimator() {
   useEffect(() => () => inFlight.current?.abort(), []);
 
   useEffect(() => {
-    if (!verification?.expiresAt || verification.status !== "pending") return;
+    if (!retryAt) return;
+    const interval = setInterval(() => {
+      const remaining = Math.max(0, Math.ceil((retryAt - Date.now()) / 1000));
+      setRetrySeconds(remaining);
+      if (!remaining) clearInterval(interval);
+    }, 1000);
+    return () => clearInterval(interval);
+  }, [retryAt]);
+
+  useEffect(() => {
+    if (!verification || verification.status !== "pending") return;
     const update = () => {
       setResendSeconds(verification.nextResendAt ? Math.max(0, Math.ceil((Date.parse(verification.nextResendAt) - Date.now()) / 1000)) : 0);
       setOtpExpired(Date.parse(verification.expiresAt) <= Date.now());
@@ -220,7 +290,7 @@ export function Estimator() {
     if (shouldFocus.current && heading.current) {
       shouldFocus.current = false;
       heading.current.focus({ preventScroll: true });
-      heading.current.scrollIntoView({ block: "nearest" });
+      heading.current.scrollIntoView({ block: receipt ? "start" : "nearest", inline: "nearest" });
     }
   }, [step, receipt]);
 
@@ -274,6 +344,7 @@ export function Estimator() {
     pendingSubmissions.current.clear();
     setVerification(null);
     setOtpCode("");
+    resendKey.current = null;
     setOtpExpired(false);
     setResendSeconds(0);
     activeSubmission.current = null;
@@ -286,28 +357,40 @@ export function Estimator() {
   }
 
   async function resendOtp() {
-    if (!verification?.verificationId || busy || resendSeconds > 0) return;
+    if (!verification?.verificationId || inFlight.current || resendSeconds > 0) return;
     const controller = new AbortController();
     inFlight.current = controller;
     setBusy(true);
     setIssue("");
     try {
-      const updated = await api(`/otp/${verification.verificationId}/resend`, { body: {}, signal: controller.signal });
+      resendKey.current ??= crypto.randomUUID();
+      const updated = await api(`/otp/${verification.verificationId}/resend`, { body: { website }, idempotencyKey: resendKey.current, signal: controller.signal });
+      resendKey.current = null;
       if (!controller.signal.aborted) {
         setVerification(current => ({ ...current, ...updated }));
         setResendSeconds(updated.nextResendAt ? Math.max(0, Math.ceil((Date.parse(updated.nextResendAt) - Date.now()) / 1000)) : 0);
       }
     } catch (error) {
-      if (!controller.signal.aborted) setIssue(estimatorSubmissionProblem(error));
+      if (!controller.signal.aborted) {
+        if (error.status && error.status < 500) resendKey.current = null;
+        if (error.status === 410) setOtpExpired(true);
+        const next = providerRetryAt(error.retryAfter);
+        if (next) {
+          setResendSeconds(Math.ceil((next - Date.now()) / 1000));
+          setVerification(current => ({ ...current, nextResendAt: new Date(next).toISOString() }));
+        }
+        if (error.scope === "max_sends") setVerification(current => ({ ...current, sendsRemaining: 0 }));
+        setIssue(estimatorSubmissionProblem(error));
+      }
     } finally {
       inFlight.current = null;
       if (!controller.signal.aborted) setBusy(false);
     }
   }
 
-  async function submit(event) {
-    event.preventDefault();
-    if (inFlight.current || !canContinue(step, model)) return;
+  async function submit(event, enteredCode) {
+    event?.preventDefault();
+    if (inFlight.current || !canContinue(step, model) || (step === 5 && Date.now() < retryAt)) return;
     if (step < 5) {
       navigate(step + 1);
       return;
@@ -325,18 +408,26 @@ export function Estimator() {
     try {
       let intent = pendingSubmissions.current.get(JSON.stringify(body));
       const expired = otpExpired || (verification?.status === "pending" && Date.parse(verification.expiresAt) <= Date.now());
-      const action = otpAction(verification, expired);
-      const verificationClosed = verification && action === "send";
+      let currentVerification = verification;
+      if (expired && verification?.status === "pending") {
+        const status = await api(`/otp/${verification.verificationId}`, { signal: controller.signal });
+        if (status.status === "approved") {
+          currentVerification = { ...verification, ...status };
+          setVerification(currentVerification);
+          setOtpExpired(false);
+        }
+      }
+      const action = otpAction(currentVerification, expired && currentVerification?.status !== "approved");
+      const verificationClosed = currentVerification && action === "send";
       if (!intent || verificationClosed) {
         intent = { key: crypto.randomUUID() };
         pendingSubmissions.current.set(JSON.stringify(body), intent);
         activeSubmission.current = { body, key: intent.key };
       }
       activeSubmission.current ??= { body, key: intent.key };
-      let currentVerification = verification;
       if (action === "send") {
-        await api("/otp/session", { method: "POST", signal: controller.signal });
-        currentVerification = await api("/otp/start", { body, signal: controller.signal, idempotencyKey: intent.key });
+        await api("/otp/session", { body: { website }, signal: controller.signal });
+        currentVerification = await api("/otp/start", { body: { ...body, website }, signal: controller.signal, idempotencyKey: intent.key });
         if (controller.signal.aborted) return;
         setVerification(currentVerification);
         setOtpCode("");
@@ -345,8 +436,9 @@ export function Estimator() {
         return;
       }
       if (action === "verify") {
-        if (!otpCode) { setIssue("Enter the WhatsApp code to continue."); return; }
-        const checked = await api(`/otp/${currentVerification.verificationId}/check`, { body: { code: otpCode }, signal: controller.signal });
+        const code = enteredCode ?? otpCode;
+        if (!/^[0-9]{4,10}$/.test(code)) return;
+        const checked = await api(`/otp/${currentVerification.verificationId}/check`, { body: { code, website }, signal: controller.signal });
         if (controller.signal.aborted) return;
         currentVerification = { ...currentVerification, ...checked };
         setVerification(currentVerification);
@@ -357,7 +449,7 @@ export function Estimator() {
           return;
         }
       }
-      const result = await api("/enquiries", { body: activeSubmission.current.body, signal: controller.signal,
+      const result = await api("/enquiries", { body: { ...activeSubmission.current.body, website }, signal: controller.signal,
         idempotencyKey: activeSubmission.current.key });
       if (controller.signal.aborted) return;
       if (!result?.enquiryId || result.estimate?.status !== "calculated" || result.estimate.minimum == null || result.estimate.maximum == null) {
@@ -375,7 +467,13 @@ export function Estimator() {
     } catch (error) {
       if (!controller.signal.aborted) {
         if (error.status === 410 || (error.status === 403 && activeSubmission.current && verification)) setOtpExpired(true);
-        if (!verification && [409, 410].includes(error.status)) pendingSubmissions.current.clear();
+        if (!verification && error.status === 410) pendingSubmissions.current.clear();
+        if (error.code === "verification_binding_changed") clearVerification();
+        const next = providerRetryAt(error.retryAfter);
+        if (next) {
+          setRetryAt(next);
+          setRetrySeconds(Math.ceil((next - Date.now()) / 1000));
+        }
         setIssue(estimatorSubmissionProblem(error));
       }
     } finally {
@@ -385,8 +483,8 @@ export function Estimator() {
   }
 
   return <div className="estimator">
-    <Hero />
-    <div className="estimator-workflow scroll-reveal" id="estimator-workflow">
+    <Hero hero={content.hero} />
+    <div className="estimator-workflow scroll-reveal" id="estimator-workflow" data-result={estimate ? "true" : undefined}>
       <div className="estimator-main">
         <Progress step={step} complete={Boolean(estimate)} busy={busy} navigate={navigate} />
         {!ready ? <section className="estimator-state" aria-busy={resource.status === "loading"}>
@@ -400,14 +498,18 @@ export function Estimator() {
         </section> : <div className="wizard-stage" key={estimate ? "result" : step} data-direction={direction}
           data-unlocked={estimate ? "true" : undefined}>
           <div className="wizard-heading">
-            <div className="wizard-context">
-              <p className="estimator-eyebrow">{estimate ? "Estimate ready" : "Step " + step + " of " + steps.length}</p>
-              {!estimate && <a href="#estimate-summary" className="mobile-summary-link"><EstimatorIcon name="lock" size={13} /> Estimate locked</a>}
-            </div>
+            {!estimate && <div className="wizard-context">
+              <p className="estimator-eyebrow">{"Step " + step + " of " + steps.length}</p>
+              <a href="#estimate-summary" className="mobile-summary-link"><EstimatorIcon name="lock" size={13} /> Estimate locked</a>
+            </div>}
             <h2 ref={heading} id="wizard-title" tabIndex="-1">{estimate ? "Your estimate is ready." : current.title}</h2>
-            <p>{estimate ? "Your enquiry has been saved. Review your indicative range and what’s included." : current.hint}</p>
+            <p>{estimate ? "Your enquiry is saved. Review your estimate and check the WhatsApp delivery status." : current.hint}</p>
           </div>
           {estimate ? <>
+            <div className="result-overview">
+              <ResultRange estimate={estimate} />
+              <CustomerQuotation key={receipt.enquiryId} enquiryId={receipt.enquiryId} />
+            </div>
             <EstimateBreakdown estimate={estimate} />
             <div className="wizard-actions">
               <Button type="button" variant="outline" className="est-secondary" onClick={restart}>
@@ -423,36 +525,34 @@ export function Estimator() {
               value={selection.packageId} choose={id => choose("packageId", id)} icon={() => "layers"} className="packages-grid" />}
             {step === 4 && <ChoiceGrid legend="Location" name="location" items={options.locations}
               value={selection.locationId} choose={id => choose("locationId", id)} icon={() => "pin"} />}
-            {step === 5 && (verification ? <OtpFields verification={verification} code={otpCode} setCode={setOtpCode}
-              onChangeNumber={changeNumber} onResend={resendOtp} seconds={resendSeconds}
+            {step >= 4 && model.priceAvailable === false && <p className="estimator-alert" role="status">
+              Some items in this selection don’t have a published price. Choose a different scope, finish package or location.
+            </p>}
+            {step === 5 && (verification ? <OtpFields verification={verification} code={otpCode} setCode={setOtpCode} onCodeReady={code => submit(null, code)}
+              onChangeNumber={changeNumber} onResend={resendOtp} onRestartCode={() => { clearVerification(); setIssue(""); }} seconds={resendSeconds}
               expired={otpExpired || !["pending", "approved"].includes(verification.status)} busy={busy} /> :
-              <ContactFields contact={contact} setField={setField} errors={errors} busy={busy} notice={options.contactConsent.text} />)}
+              <ContactFields contact={contact} setField={setField} errors={errors} busy={busy} notice={options.contactConsent.text} website={website} setWebsite={setWebsite} />)}
             {issue && <div className="estimator-alert" role="alert">{issue}</div>}
+            {step === 5 && retrySeconds > 0 && <p className="otp-countdown">Try again in {retrySeconds}s.</p>}
             <div className="wizard-actions">
               {step > 1 && <Button type="button" variant="outline" className="est-secondary" disabled={busy} onClick={() => navigate(step - 1)}>
                 <EstimatorIcon name="left" size={17} /> Back
               </Button>}
-              <Button type="submit" className="est-action" aria-busy={busy} disabled={busy || (step < 5 && !canContinue(step, model))}>
+              {!(step === 5 && otpAction(verification, otpExpired) === "verify" && (!issue || !otpCode)) && <Button type="submit" className="est-action" aria-busy={busy} disabled={busy || (step === 5 && retrySeconds > 0) || !canContinue(step, model)}>
                 {busy ? (verification?.status === "approved" ? "Saving your enquiry…" : verification ? "Verifying your number…" : "Sending your code…") : step < 5 ? "Continue" :
                   otpAction(verification, otpExpired) === "reveal" ? "Reveal estimate" : otpAction(verification, otpExpired) === "verify"
-                    ? "Verify & reveal estimate" : verification ? "Send a new code" : "Send WhatsApp code"}<EstimatorIcon name="right" size={18} />
-              </Button>
+                    ? "Retry verification" : verification ? "Send a new code" : "Send WhatsApp code"}<EstimatorIcon name="right" size={18} />
+              </Button>}
             </div>
           </form>}
         </div>}
       </div>
       <EstimatePanel model={model} estimate={estimate} />
     </div>
-    {ready && guideResource.status === "ready" && <PricingGuide guide={guideResource.guide} options={options} selection={selection} />}
-    {ready && guideResource.status === "error" && <section className="guide-section guide-empty scroll-reveal" aria-live="polite">
-      <h2>Pricing guide is temporarily unavailable</h2><p>You can still use the estimator to request a tailored range.</p>
-      <Button type="button" variant="outline" onClick={() => {
+    <EstimateGuide guide={content.guide} contactLinks={options.contactLinks} />
+    {ready && <PricingGuide guide={guideResource.guide} options={options} selection={selection} sections={content.sections}
+      questions={content.faq} roomGuideStatus={guideResource.status} retryRoomGuide={() => {
         setGuideResource({ status: "loading" }); setLoadAttempt(value => value + 1);
-      }}>Try again</Button>
-    </section>}
-    <footer id="how-it-works" className="estimator-footer scroll-reveal">
-      <h2>How the estimate works</h2>
-      <p>We use your selections and typical measurements to build an indicative range. A designer can confirm the scope and final cost after a site review.</p>
-    </footer>
+      }} />}
   </div>;
 }

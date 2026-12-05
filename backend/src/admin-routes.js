@@ -4,9 +4,19 @@ import { audit } from "./admin-audit.js";
 import { bhkOverrideSchema, bhkPreviewSchema, bhkSettingsKey, emptyQuery, resolveBhkTemplate } from "./bhk-estimates.js";
 import { enquiryStatus, notificationStatus } from "./enquiries.js";
 import { saveEstimatorSchema } from "./estimator-config.js";
+import { activatePriceBook, priceBookActivationInput, priceBookMeasurementsInput, publishSellingPrice, readPriceBook,
+  reviewPriceBookMeasurements, sellingPriceInput } from "./estimator-price-book.js";
+import { activateFixedPricesInput, readFixedPriceBook, saveFixedPricesInput, updateFixedPriceBook } from "./fixed-estimator-prices.js";
 import { calculateInteriorEstimate, readEstimatorConfiguration, updateEstimatorConfiguration } from "./interior-estimator.js";
 import { httpError } from "./repository.js";
 import { createWasmsNext } from "./wasmsnext.js";
+import { readPublicContact, savePublicContact } from "./public-contact.js";
+import { publishReferencePrices, readReferencePrices } from "./reference-prices.js";
+import { loadQuotationSettings, quotationSettingsSchema, quotationTemplate, saveQuotationBranding, saveQuotationLogo } from "./quotation-settings.js";
+import { previewQuotation, quotationFileQuery, readQuotationEditor, readQuotationFile, saveQuotationRevision } from "./quotation-editor.js";
+import { quotationDocument } from "./customer-quotation.js";
+import { sampleQuotation } from "./quotation-sample.js";
+import { readWebsiteSettings, saveWebsiteContent, saveWebsiteImage, websiteImages } from "./website-settings.js";
 import { registrationSchema } from "./validators.js";
 import {
   identifier, notes, pagination, publication, rateBinding, rateDraft, recipeInput, resources, retireRevision, roleBinding,
@@ -16,6 +26,7 @@ const saveTemplate = z.strictObject({ overrides: bhkOverrideSchema, evidence: no
 const templateId = id => bhkPreviewSchema.parse({ propertyTypeId: id }).propertyTypeId;
 const enquiryFilter = pagination.extend({ status: enquiryStatus.optional(), deliveryStatus: notificationStatus.optional() });
 const enquiryUpdate = z.strictObject({ status: enquiryStatus });
+const quotationTestInput = z.strictObject({ phone: z.string().regex(/^\+[1-9]\d{7,14}$/), authorized: z.literal(true) });
 const knownResource = key => {
   if (!Object.hasOwn(resources, key)) throw httpError(404, "Catalogue resource not found");
   return key;
@@ -23,7 +34,7 @@ const knownResource = key => {
 const actor = res => res.locals.superAdmin;
 const send = (res, data, status = 200) => res.status(status).json({ data });
 
-export function adminRoutes({ authorize, management, pricing, repo, date, cfg, protectPreview, pricingOptions, enquiries, whatsappSettings }) {
+export function adminRoutes({ authorize, management, pricing, repo, date, cfg, protectPreview, pricingOptions, enquiries, whatsappSettings, quotations }) {
   const router = Router();
   router.use(async (req, res, next) => {
     res.locals.superAdmin = await authorize(req);
@@ -31,6 +42,53 @@ export function adminRoutes({ authorize, management, pricing, repo, date, cfg, p
     next();
   });
   router.get("/session", (_req, res) => send(res, { authorized: true }));
+  router.get("/quotation/settings", async (_req, res) => send(res, await loadQuotationSettings(management.read)));
+  router.put("/quotation/settings", async (req, res) => send(res, await saveQuotationBranding(management, req.body, actor(res))));
+  router.put("/quotation/logo", async (req, res) => send(res, await saveQuotationLogo(management, req.body, actor(res))));
+  router.get("/quotation/preview", async (req, res) => {
+    const { template } = z.strictObject({ template: quotationTemplate.optional() }).parse(req.query);
+    const branding = await loadQuotationSettings(management.read, true);
+    if (template) branding.template = template;
+    const pdf = await quotationDocument(sampleQuotation({ branding }));
+    send(res, { pdf: pdf.toString("base64") });
+  });
+  router.post("/quotation/preview", async (req, res) => {
+    emptyQuery.parse(req.query);
+    const draft = quotationSettingsSchema.parse(req.body);
+    const { logo } = await loadQuotationSettings(management.read, true);
+    const pdf = await quotationDocument(sampleQuotation({ branding: { ...draft, logo } }));
+    send(res, { pdf: pdf.toString("base64") });
+  });
+  router.get("/estimator/reference-prices", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await readReferencePrices(management));
+  });
+  router.put("/estimator/reference-prices", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await publishReferencePrices(management, req.body, actor(res)));
+  });
+  router.get("/website/content", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await readWebsiteSettings(management));
+  });
+  router.put("/website/content", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await saveWebsiteContent(management, req.body, actor(res)));
+  });
+  for (const [name, image] of Object.entries(websiteImages)) {
+    router.put(`/website/${name}`, async (req, res) => {
+      emptyQuery.parse(req.query);
+      send(res, await saveWebsiteImage(management, image, req.body, actor(res)));
+    });
+  }
+  router.get("/estimator/contact", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await readPublicContact(management));
+  });
+  router.put("/estimator/contact", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await savePublicContact(management, req.body, actor(res)));
+  });
   router.get("/integrations/whatsapp", async (req, res) => {
     emptyQuery.parse(req.query);
     send(res, await whatsappSettings.publicConfig());
@@ -64,8 +122,81 @@ export function adminRoutes({ authorize, management, pricing, repo, date, cfg, p
     const { result } = await calculateInteriorEstimate(req.body, repo, pricingOptions());
     send(res, result);
   });
+  router.get("/estimator/price-book", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await readPriceBook(management, repo, date()));
+  });
+  router.post("/estimator/price-book", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await publishSellingPrice(management, repo, cfg, sellingPriceInput.parse(req.body), actor(res), date()));
+  });
+  router.post("/estimator/price-book/preview", protectPreview, async (req, res) => {
+    emptyQuery.parse(req.query);
+    const { result } = await calculateInteriorEstimate(req.body, repo, { ...pricingOptions(), previewClientRates: true });
+    send(res, result);
+  });
+  router.put("/estimator/price-book/measurements", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await reviewPriceBookMeasurements(management, repo, cfg, priceBookMeasurementsInput.parse(req.body), actor(res)));
+  });
+  router.put("/estimator/price-book/activate", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await activatePriceBook(management, repo, cfg, priceBookActivationInput.parse(req.body), actor(res), date()));
+  });
+  router.get("/estimator/fixed-prices", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await readFixedPriceBook(management));
+  });
+  router.put("/estimator/fixed-prices", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await updateFixedPriceBook(management, saveFixedPricesInput.parse(req.body), actor(res)));
+  });
+  router.post("/estimator/fixed-prices/preview", protectPreview, async (req, res) => {
+    emptyQuery.parse(req.query);
+    const { result } = await calculateInteriorEstimate(req.body, repo, { ...pricingOptions(), previewFixedPrices: true });
+    send(res, result);
+  });
+  router.put("/estimator/fixed-prices/activate", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await updateFixedPriceBook(management, activateFixedPricesInput.parse(req.body), actor(res), true));
+  });
   router.get("/enquiries", async (req, res) => send(res, await enquiries.list(enquiryFilter.parse(req.query))));
-  router.get("/enquiries/:id", async (req, res) => send(res, await enquiries.detail(z.uuid().parse(req.params.id))));
+  router.get("/enquiries/:id/quotation-editor", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await readQuotationEditor(management, quotations, z.uuid().parse(req.params.id)));
+  });
+  router.post("/enquiries/:id/quotation-editor/preview", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await previewQuotation(quotations, z.uuid().parse(req.params.id), req.body));
+  });
+  router.put("/enquiries/:id/quotation-editor", async (req, res) => {
+    emptyQuery.parse(req.query);
+    send(res, await saveQuotationRevision(management, quotations, z.uuid().parse(req.params.id), req.body, actor(res)), 201);
+  });
+  router.get("/enquiries/:id/quotation-editor/pdf", async (req, res) => {
+    const { revision } = quotationFileQuery.parse(req.query);
+    send(res, await readQuotationFile(management, quotations, z.uuid().parse(req.params.id), revision));
+  });
+  router.get("/enquiries/:id", async (req, res) => {
+    const id = z.uuid().parse(req.params.id);
+    const enquiry = await enquiries.detail(id);
+    if (!cfg.localApi || cfg.deployment || !enquiry.demo) return send(res, enquiry);
+    const quotation = await quotations.get(id, null, true);
+    return send(res, { ...enquiry, quotationTest: quotation?.ready ? { status: quotation.status, requested: quotation.deliveryEnabled } : null });
+  });
+  router.post("/enquiries/:id/quotation-test", async (req, res) => {
+    if (!cfg.localApi || cfg.deployment) throw httpError(404, "Record not found");
+    emptyQuery.parse(req.query);
+    const id = z.uuid().parse(req.params.id);
+    const { phone } = quotationTestInput.parse(req.body);
+    const saved = await whatsappSettings.credentials();
+    if (!saved || !Number.isSafeInteger(saved.waAccountId) || saved.waAccountId <= 0) {
+      throw httpError(409, "Configure the WhatsApp integration first");
+    }
+    const queued = await quotations.queueLocalTest(id, phone, actor(res));
+    if (!queued) throw httpError(409, "This test requires a ready development PDF, its verified number, and no previous test request");
+    send(res, queued, 202);
+  });
   router.patch("/enquiries/:id", async (req, res) => send(res, await enquiries.setStatus(
     z.uuid().parse(req.params.id), enquiryUpdate.parse(req.body).status, actor(res))));
 
