@@ -1,0 +1,60 @@
+{
+  "entrypoint": "scripts/calculation_engine.py::estimate",
+  "new_quote_contract": {
+    "untrusted_fields": [
+      "project_id",
+      "lines"
+    ],
+    "line_fields": [
+      "id",
+      "asset",
+      "work_id",
+      "offer_id",
+      "variant_id",
+      "strategy",
+      "inputs"
+    ],
+    "trusted": [
+      "server-authorized project asset registry",
+      "quote date",
+      "active approved rate revisions",
+      "canonical asset IDs and allowed offer IDs",
+      "adjustments",
+      "profile catalogue",
+      "approved procurement"
+    ]
+  },
+  "rate_binding_fields": [
+    "work_id",
+    "offer_id",
+    "variant_id",
+    "formula_id",
+    "strategy",
+    "purpose"
+  ],
+  "physical_scope": {
+    "id_encoding": "JSON tuple of authenticated project ID and canonical asset ID",
+    "duplicate_checks": [
+      "same offer on same physical scope",
+      "same canonical charge component on same physical scope"
+    ],
+    "limitation": "Server-side takeoff must canonicalize aliases and physically overlapping work, and treat bundled scope consistently."
+  },
+  "opening_rules": {
+    "geometry": "Axis-aligned rectangles. Single unpositioned opening is accepted after dimension validation. For multiple openings provide x/y offsets in wall-local coordinates.",
+    "policy": "Reject partially specified coordinates, openings outside the wall and positive-area overlap; touching edges allowed.",
+    "limits": "No union or irregular shape solver. Supplier-specific deductions require approved takeoff."
+  },
+  "empty": "rejected",
+  "required_costs": {
+    "authority": "Approved profile's complete vetted recipe. Caller cannot set a subset.",
+    "owes": "Missing binding, cost, source quantity or required charge keeps total null.",
+    "release": "Review recipe mandatory components, selected resources and explicit conditional exclusions against the actual approved assembly."
+  },
+  "engine_versions": {
+    "3.0.0": "Saves resolved inputs, actual selected rates, profile configuration and policy adjustments in trusted immutable quote snapshot."
+  },
+  "replay": "Trusted store only. Replay against the recorded engine version and saved snapshots; never feed a client snapshot into a live quote.",
+  "selected_scope": "One calculation mode per run. Multiple work-rate offers can use either approved WORK_RATE strategy. BOM_COST_PLUS prices one configured complete asset per run.",
+  "schema_version": "3.0.0"
+}

@@ -1,0 +1,290 @@
+{
+  "schema_version": "3.0.0",
+  "pricing_record_fields": {
+    "id": "immutable rate identity",
+    "revision": "immutable revision",
+    "purpose": [
+      "finished_work",
+      "accessory",
+      "material_purchase",
+      "labour",
+      "installation",
+      "service"
+    ],
+    "work_quote_basis": "formula_id for a WORK_RATE record",
+    "variant_id": "exact material/finish/spec combination or accessory",
+    "amount": "decimal string or null for missing",
+    "unit": [
+      "mm",
+      "cm",
+      "m",
+      "in",
+      "ft",
+      "mm2",
+      "m2",
+      "ft2",
+      "each",
+      "package",
+      "sheet",
+      "kg",
+      "l",
+      "person-hour",
+      "person-day"
+    ],
+    "currency": "ISO currency code; reference prototype defaults to INR",
+    "tax_basis": "exclusive",
+    "includes": "canonical charge component IDs; at least one",
+    "excludes": "explicit scope exclusions, required price coverage follows requested scope",
+    "valid_from": "date",
+    "market": "scope/region",
+    "approval_ref": "designer approval",
+    "sources": "rate provenance"
+  },
+  "proposed_component_names": {
+    "materials": "finished work bundle for material inputs",
+    "labour": "fabrication labour included in finished rate",
+    "installation": "physical installation",
+    "transport": "transport",
+    "overhead": "overhead already in a rate",
+    "markup": "markup already in a rate",
+    "hardware.standard": "included hardware within fitted work",
+    "accessory.<id>": "specific accessory as a charge",
+    "purchase.<component-id>": "approved procurement resource per physical work scope"
+  },
+  "modes": {
+    "WORK_RATE": {
+      "allowed_rate_purposes": [
+        "finished_work",
+        "accessory",
+        "installation",
+        "service"
+      ],
+      "quantity_basis": "typed customer measurement and exact matching rate family",
+      "source_cost_patterns": [
+        {
+          "id": "enteriors.home.front_area",
+          "includes": [
+            "materials",
+            "labour",
+            "installation",
+            "transport",
+            "hardware.standard"
+          ],
+          "separate": [
+            "explicitly selected separately priced accessories"
+          ],
+          "public_reference_only": true,
+          "sources": [
+            {
+              "source_id": "enteriors-home",
+              "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+              "location": "How this interior cost calculator works",
+              "file": "sources/raw/enteriors-home.rendered.html"
+            }
+          ]
+        },
+        {
+          "id": "enteriors.kitchen.running_length_and_tall_count",
+          "includes": [
+            "cabinet board",
+            "shutter finish",
+            "standard fittings"
+          ],
+          "separate": [
+            "installation/transport",
+            "selected accessories",
+            "countertop and backsplash",
+            "sink/appliances where selected"
+          ],
+          "public_reference_only": true,
+          "sources": [
+            {
+              "source_id": "phase2-enteriors-kitchen",
+              "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+              "location": "How the estimate is worked out; Rate tables"
+            }
+          ]
+        }
+      ]
+    },
+    "BOM_BASED": {
+      "allowed_rate_purposes": [
+        "material_purchase",
+        "labour",
+        "installation",
+        "accessory",
+        "service"
+      ],
+      "quantity_basis": "approved gross purchasing quantity for material purchases; source-linked operation units for labour",
+      "required_components": "explicit requested scope; reject price coverage gaps as incomplete",
+      "requires_approved_profile": true
+    }
+  },
+  "monetary_policy": {
+    "decimal": true,
+    "minor_units": 2,
+    "rounding": "ROUND_HALF_UP",
+    "order": [
+      "round individual extended lines",
+      "sum known lines",
+      "apply overhead fraction to subtotal",
+      "apply markup to subtotal plus overhead",
+      "apply discount to subtotal plus overhead and markup",
+      "apply tax after discount"
+    ],
+    "adjustments": [
+      "overhead_fraction",
+      "markup_fraction",
+      "discount_fraction",
+      "tax_fraction"
+    ],
+    "tax_policy": "Explicit project tax input. Published competitor GST remains benchmark data.",
+    "price_gaps": "Return line amount and payable total as null, and return the explicitly labelled known subtotal.",
+    "duplicates": "Reject repeated physical scope and canonical cost component. Included labour, installation and accessories carry their own keys."
+  },
+  "unit_dictionary": {
+    "mm": {
+      "dimension": "length",
+      "factor_to_base": "0.001"
+    },
+    "cm": {
+      "dimension": "length",
+      "factor_to_base": "0.01"
+    },
+    "m": {
+      "dimension": "length",
+      "factor_to_base": "1"
+    },
+    "in": {
+      "dimension": "length",
+      "factor_to_base": "0.0254"
+    },
+    "ft": {
+      "dimension": "length",
+      "factor_to_base": "0.3048"
+    },
+    "mm2": {
+      "dimension": "area",
+      "factor_to_base": "0.000001"
+    },
+    "m2": {
+      "dimension": "area",
+      "factor_to_base": "1"
+    },
+    "ft2": {
+      "dimension": "area",
+      "factor_to_base": "0.09290304"
+    },
+    "each": {
+      "dimension": "piece",
+      "factor_to_base": "1"
+    },
+    "package": {
+      "dimension": "package",
+      "factor_to_base": "1"
+    },
+    "sheet": {
+      "dimension": "sheet",
+      "factor_to_base": "1"
+    },
+    "roll": {
+      "dimension": "roll",
+      "factor_to_base": "1"
+    },
+    "bag": {
+      "dimension": "bag",
+      "factor_to_base": "1"
+    },
+    "carton": {
+      "dimension": "carton",
+      "factor_to_base": "1"
+    },
+    "kg": {
+      "dimension": "mass",
+      "factor_to_base": "1"
+    },
+    "l": {
+      "dimension": "volume",
+      "factor_to_base": "1"
+    },
+    "us_gal": {
+      "dimension": "volume",
+      "factor_to_base": "3.785411784"
+    },
+    "person-hour": {
+      "dimension": "labour_time",
+      "factor_to_base": "1"
+    },
+    "person-day": {
+      "dimension": "labour_day",
+      "factor_to_base": "1"
+    }
+  },
+  "procurement_policy": "Keep net quantities, gross purchase quantities, SKU rates and labour time separate. Convert units only within the same dimension. No automatic sheet rounding from net area.",
+  "standalone_kitchen_reference": {
+    "market": "Bengaluru",
+    "period": "2026-10",
+    "currency": "INR",
+    "tax_basis": "before GST",
+    "base_amount_per_ft": {
+      "bwp_plywood": "4800",
+      "bwr_plywood": "4400",
+      "hdhmr": "4000",
+      "mdf": "3500",
+      "prelaminated_particleboard": "3300"
+    },
+    "base_variant": "Laminate and branded standard fittings",
+    "approximate_multipliers": {
+      "wall_rate_per_ft": "0.65",
+      "kitchen_loft_rate_per_ft": "0.40",
+      "tall_unit_equivalent_base_ft": "7"
+    },
+    "installation_and_transport": {
+      "fraction": "0.05",
+      "basis": "woodwork, tops and accessories"
+    },
+    "notes": "Competitor reference only. Exact standalone rates also depend on form selections and server-side rules.",
+    "sources": [
+      {
+        "source_id": "phase2-enteriors-kitchen",
+        "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+        "location": "How the estimate is worked out; Rate tables"
+      }
+    ]
+  },
+  "client_rate_records": [],
+  "price_kinds": {
+    "material_purchase": "Approved supplier cost per purchase unit, with independent pack contents and source revision.",
+    "finished_work": "Selling amount per exact offer measurement unit and material variant.",
+    "material_work_contribution": "An approved component amount scoped to an offer recipe and defined physical basis.",
+    "accessory": "Optional independently scoped price, or included component with no extra line.",
+    "labour": "Operation-specific price per approved unit such as person-hour or person-day.",
+    "installation": "Installed operation price with explicit scope and measurement basis.",
+    "configured_cost": "Explicit variant and cost basis for approved overhead or other configured input."
+  },
+  "strategies": {
+    "APPROVED_WORK_RATE": {
+      "mode": "WORK_RATE",
+      "source": "Designer-approved client finished-work rate",
+      "live_pricing": "exact published rate revision; no draft lookup"
+    },
+    "COMPONENT_RATE": {
+      "mode": "WORK_RATE",
+      "source": "published, approved immutable derived rate",
+      "live_pricing": "explicit selected published revision; component rebuilds are draft"
+    },
+    "BOM_COST_PLUS": {
+      "mode": "BOM_BASED",
+      "source": "approved construction and complete required-cost recipe",
+      "live_pricing": "gross purchase quantities, approved operation quantities and configured profit treatment"
+    }
+  },
+  "reference_rate_policy": "Research-only reference offers and synthetic tests are never production rate records.",
+  "approval_policy": "Strict active boolean, explicit approval and evidence, YYYY-MM-DD date range [effective_from, effective_to), exact trusted offer and variant.",
+  "profit": {
+    "markup": "cost × (1 + fraction)",
+    "margin": "cost / (1 – fraction)",
+    "policy": "Apply one after overhead and before discount/tax. Margin is below one."
+  },
+  "phase3_implementation": "scripts/quotation_engine.py"
+}

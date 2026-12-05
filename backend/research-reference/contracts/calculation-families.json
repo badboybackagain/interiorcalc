@@ -1,0 +1,283 @@
+{
+  "schema_version": "2.0.0",
+  "families": [
+    {
+      "id": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "input_keys": [
+        "width",
+        "height",
+        "quantity"
+      ],
+      "output_dimension": "area",
+      "mode": "WORK_RATE",
+      "reuse": "shared",
+      "observed_quote_rows": 31
+    },
+    {
+      "id": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "input_keys": [
+        "area",
+        "quantity"
+      ],
+      "output_dimension": "area",
+      "mode": "WORK_RATE",
+      "reuse": "shared",
+      "observed_quote_rows": 12
+    },
+    {
+      "id": "RUNNING_LENGTH",
+      "formula_id": "work.running_length.v1",
+      "input_keys": [
+        "length",
+        "quantity"
+      ],
+      "output_dimension": "length",
+      "mode": "WORK_RATE",
+      "reuse": "shared",
+      "observed_quote_rows": 0
+    },
+    {
+      "id": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "input_keys": [
+        "quantity"
+      ],
+      "output_dimension": "each",
+      "mode": "WORK_RATE",
+      "reuse": "shared",
+      "observed_quote_rows": 46
+    },
+    {
+      "id": "FIXED_PRICE",
+      "formula_id": "work.fixed_price.v1",
+      "input_keys": [
+        "quantity"
+      ],
+      "output_dimension": "package",
+      "mode": "WORK_RATE",
+      "reuse": "shared",
+      "observed_quote_rows": 1
+    },
+    {
+      "id": "NET_WALL_AREA",
+      "formula_id": "work.net_wall_area.v1",
+      "input_keys": [
+        "width",
+        "height",
+        "openings",
+        "quantity"
+      ],
+      "output_dimension": "area",
+      "mode": "WORK_RATE",
+      "reuse": "confirm_deduction_policy",
+      "observed_quote_rows": 0
+    },
+    {
+      "id": "CABINET_BOM",
+      "formula_id": "bom.hinged_wardrobe.v1",
+      "input_keys": [
+        "profile_id",
+        "fabrication_inputs"
+      ],
+      "output_dimension": "resource_lines",
+      "mode": "BOM_BASED",
+      "reuse": "profile_specific",
+      "observed_quote_rows": 0
+    },
+    {
+      "id": "SPECIALIZED",
+      "formula_id": null,
+      "input_keys": [],
+      "output_dimension": null,
+      "mode": "WORK_RATE",
+      "reuse": "independent_research",
+      "observed_quote_rows": 0
+    }
+  ],
+  "formula_specs": [
+    {
+      "id": "work.front_area.v1",
+      "family": "FRONT_AREA",
+      "operation": "measure",
+      "parameters": [
+        {
+          "name": "width",
+          "unit": "length"
+        },
+        {
+          "name": "height",
+          "unit": "length"
+        },
+        {
+          "name": "quantity",
+          "unit": "each"
+        }
+      ],
+      "input_alternatives": [],
+      "output_unit": "m2",
+      "documentation": "width × height × identical cabinet quantity",
+      "notes": "User-selected rate basis must match.",
+      "evidence_kind": "public_reference_plus_derivation",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        }
+      ]
+    },
+    {
+      "id": "work.surface_area.v1",
+      "family": "SURFACE_AREA",
+      "operation": "measure",
+      "parameters": [
+        {
+          "name": "area",
+          "unit": "area"
+        },
+        {
+          "name": "width",
+          "unit": "length"
+        },
+        {
+          "name": "height",
+          "unit": "length"
+        },
+        {
+          "name": "quantity",
+          "unit": "each"
+        }
+      ],
+      "input_alternatives": [
+        "area",
+        "width_and_height"
+      ],
+      "output_unit": "m2",
+      "documentation": "(measured surface area or width × height) × identical surface quantity",
+      "notes": "User-selected rate basis must match.",
+      "evidence_kind": "public_reference_plus_derivation",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        }
+      ]
+    },
+    {
+      "id": "work.running_length.v1",
+      "family": "RUNNING_LENGTH",
+      "operation": "measure",
+      "parameters": [
+        {
+          "name": "length",
+          "unit": "length"
+        },
+        {
+          "name": "quantity",
+          "unit": "each"
+        }
+      ],
+      "input_alternatives": [],
+      "output_unit": "m",
+      "documentation": "measured run length × identical run quantity",
+      "notes": "User-selected rate basis must match.",
+      "evidence_kind": "public_reference_plus_derivation",
+      "sources": [
+        {
+          "source_id": "phase2-enteriors-kitchen",
+          "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+          "location": "How the estimate is worked out; Rate tables"
+        }
+      ]
+    },
+    {
+      "id": "work.per_unit.v1",
+      "family": "PER_UNIT",
+      "operation": "measure",
+      "parameters": [
+        {
+          "name": "quantity",
+          "unit": "each"
+        }
+      ],
+      "input_alternatives": [],
+      "output_unit": "each",
+      "documentation": "count of selected units",
+      "notes": "User-selected rate basis must match.",
+      "evidence_kind": "public_reference_plus_derivation",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        }
+      ]
+    },
+    {
+      "id": "work.fixed_price.v1",
+      "family": "FIXED_PRICE",
+      "operation": "measure",
+      "parameters": [
+        {
+          "name": "quantity",
+          "unit": "each"
+        }
+      ],
+      "input_alternatives": [],
+      "output_unit": "package",
+      "documentation": "count of explicitly selected packages",
+      "notes": "User-selected rate basis must match.",
+      "evidence_kind": "public_reference_plus_derivation",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        }
+      ]
+    },
+    {
+      "id": "work.net_wall_area.v1",
+      "family": "NET_WALL_AREA",
+      "operation": "measure",
+      "parameters": [
+        {
+          "name": "width",
+          "unit": "length"
+        },
+        {
+          "name": "height",
+          "unit": "length"
+        },
+        {
+          "name": "openings",
+          "unit": "array of width and height tagged lengths"
+        },
+        {
+          "name": "quantity",
+          "unit": "each"
+        }
+      ],
+      "input_alternatives": [],
+      "output_unit": "m2",
+      "documentation": "(width × height − sum of separately measured openings) × identical wall quantity",
+      "notes": "Legal/project opening deduction policy requires approval.",
+      "evidence_kind": "geometric_derivation",
+      "sources": []
+    }
+  ],
+  "source_classification": "Room-by-room snapshot at variant level; separate standalone quote methods in research additions.",
+  "independent_research": [
+    "Net wall opening and deduction conventions",
+    "Shoe cabinet standalone pricing",
+    "Cabinet hardware and construction profiles",
+    "Trade-specific quantities outside the quote builder's observable inputs"
+  ]
+}

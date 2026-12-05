@@ -1,0 +1,241 @@
+[
+  {
+    "id": "phase3-paint-royale",
+    "kind": "pdf",
+    "url": "https://www.asianpaints.com/content/dam/asianpaints/website/products/pis-files-2/royale-luxury-emulsion.pdf",
+    "marker": [
+      1
+    ],
+    "location": "Royale Luxury Emulsion PIS p. 1, masonry application coverage and packs",
+    "checked_at": "2026-12-02T09:12:06.554563+00:00",
+    "title_metadata": "royale-luxury-emulsion",
+    "total_pages": 2,
+    "sha256": "b5ecc7ab5370d1c471cf921b92dd3f1d32bbbdf1bc93218fe6a18bde3ce2b383",
+    "selected_pages": [
+      1,
+      2
+    ],
+    "selected_table_count": 7,
+    "extracted_characters": 16341,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-paint-royale.pages.json",
+      "sources/raw/phase3-paint-royale.pdf"
+    ]
+  },
+  {
+    "id": "phase3-york-wallpaper",
+    "kind": "html",
+    "url": "https://www.yorkwallcoverings.com/products/synchronized-wallpaper",
+    "marker": "Synchronized Wallpaper",
+    "location": "Product dimensions and straight match repeat",
+    "checked_at": "2026-12-02T09:03:55.412049+00:00",
+    "status": "local_capture_blocked",
+    "detail": "429 Client Error: Too Many Requests for url: https://www.yorkwallcoverings.com/products/synchronized-wallpaper",
+    "artifacts": []
+  },
+  {
+    "id": "phase3-york-install",
+    "kind": "html",
+    "url": "https://yorkwallcoverings.com/pages/installation-guide",
+    "marker": "pattern repeat",
+    "location": "Preparation, trimming and pattern match",
+    "checked_at": "2026-12-02T09:08:48.655474+00:00",
+    "final_url": "https://yorkwallcoverings.com/pages/installation-guide",
+    "characters": 5204,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-york-install.evidence.json",
+      "sources/raw/phase3-york-install.html",
+      "sources/raw/phase3-york-install.md"
+    ]
+  },
+  {
+    "id": "phase3-orientbell-tile",
+    "kind": "html",
+    "url": "https://www.orientbell.com/10201",
+    "marker": "1.44 sq Meters",
+    "location": "SKU 10201 other details, tile dimensions and box area",
+    "checked_at": "2026-12-02T09:08:49.966565+00:00",
+    "final_url": "https://www.orientbell.com/10201",
+    "characters": 18840,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-orientbell-tile.evidence.json",
+      "sources/raw/phase3-orientbell-tile.html",
+      "sources/raw/phase3-orientbell-tile.md"
+    ]
+  },
+  {
+    "id": "phase3-orientbell-skirting",
+    "kind": "html",
+    "url": "https://www.orientbell.com/blog/how-to-tile-a-floor/",
+    "marker": "skirting",
+    "location": "Floor tile installation, skirting and cuts",
+    "checked_at": "2026-12-02T09:03:57.878125+00:00",
+    "final_url": "https://www.orientbell.com/blog/how-to-tile-a-floor/",
+    "characters": 26605,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-orientbell-skirting.evidence.json",
+      "sources/raw/phase3-orientbell-skirting.html",
+      "sources/raw/phase3-orientbell-skirting.md"
+    ]
+  },
+  {
+    "id": "phase3-gyproc-plain",
+    "kind": "pdf",
+    "url": "https://www.gyproc.in/pdf/PB01_Gypboard%C2%AE%20Plain.pdf",
+    "marker": [
+      1
+    ],
+    "location": "PB01 technical width, length and thickness table",
+    "checked_at": "2026-12-02T09:12:12.506314+00:00",
+    "title_metadata": "",
+    "total_pages": 2,
+    "sha256": "3fe8fbab5d8ca8dc885e91b6fa7e0447c0dec79f64cdeba0083a897a5ea1a697",
+    "selected_pages": [
+      1,
+      2
+    ],
+    "selected_table_count": 5,
+    "extracted_characters": 14537,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-gyproc-plain.pages.json",
+      "sources/raw/phase3-gyproc-plain.pdf"
+    ]
+  },
+  {
+    "id": "phase3-gyproc-ceilings",
+    "kind": "html",
+    "url": "https://www.gyproc.in/professionals/false-ceiling-solutions",
+    "marker": "Plain Gypsum Ceiling",
+    "location": "Ceiling systems and differences",
+    "checked_at": "2026-12-02T09:03:58.614416+00:00",
+    "final_url": "https://www.gyproc.in/professionals/false-ceiling-solutions",
+    "characters": 17100,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-gyproc-ceilings.evidence.json",
+      "sources/raw/phase3-gyproc-ceilings.html",
+      "sources/raw/phase3-gyproc-ceilings.md"
+    ]
+  },
+  {
+    "id": "phase3-gyproc-pop",
+    "kind": "html",
+    "url": "https://www.gyproc.in/homeowners/designer-false-ceiling",
+    "marker": "POP",
+    "location": "Homeowner Gyproc guidance, POP versus gypsum",
+    "checked_at": "2026-12-02T09:03:58.732717+00:00",
+    "final_url": "https://www.gyproc.in/homeowners/designer-false-ceiling",
+    "characters": 22049,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-gyproc-pop.evidence.json",
+      "sources/raw/phase3-gyproc-pop.html",
+      "sources/raw/phase3-gyproc-pop.md"
+    ]
+  },
+  {
+    "id": "phase3-woodupp",
+    "kind": "pdf",
+    "url": "https://woodupp.com/wp-content/uploads/2025/01/Akupanel-Datasheet.pdf",
+    "marker": [
+      6
+    ],
+    "location": "Akupanel technical sizes and mounting, PDF p. 6",
+    "checked_at": "2026-12-02T09:03:58.964353+00:00",
+    "status": "local_capture_blocked",
+    "detail": "Response does not have a PDF signature",
+    "artifacts": []
+  },
+  {
+    "id": "phase3-legrand",
+    "kind": "pdf",
+    "url": "https://cdn.legrand.co.in/legrand/public/PDF/downloads/switches-and-accessories/new/allzy.pdf",
+    "marker": [
+      16
+    ],
+    "location": "Allzy India catalogue p. 16, 681100 module and pack hierarchy",
+    "checked_at": "2026-12-02T09:04:02.135184+00:00",
+    "status": "local_capture_blocked",
+    "detail": "403 Client Error: Forbidden for url: https://cdn.legrand.co.in/robots.txt",
+    "artifacts": []
+  },
+  {
+    "id": "phase3-sgg-sleek",
+    "kind": "html",
+    "url": "https://in.saint-gobain-glass.com/hardware-solutions/clipper-modular-glass-partitions/sg-clipper-sleek",
+    "marker": "13.52",
+    "location": "Sleek profile product data and glass thickness limit",
+    "checked_at": "2026-12-02T09:04:02.353770+00:00",
+    "status": "local_capture_blocked",
+    "detail": "403 Client Error: Forbidden for url: https://in.saint-gobain-glass.com/hardware-solutions/clipper-modular-glass-partitions/sg-clipper-sleek",
+    "artifacts": []
+  },
+  {
+    "id": "phase3-woodupp-product",
+    "kind": "html",
+    "url": "https://woodupp.com/products/akupanel-acoustic-panel-colored-oxide-grey-black-felt-240-x-60-cm",
+    "marker": "15 screws",
+    "location": "Akupanel 240 × 60 cm product and installation notes",
+    "checked_at": "2026-12-02T09:08:51.269925+00:00",
+    "status": "local_capture_blocked",
+    "detail": "429 Client Error: Too Many Requests for url: https://woodupp.com/products/akupanel-acoustic-panel-colored-oxide-grey-black-felt-240-x-60-cm",
+    "artifacts": []
+  },
+  {
+    "id": "phase3-legrand-product",
+    "kind": "html",
+    "url": "https://shop.legrand.co.in/allzy-1-way-6a-switch",
+    "marker": "6A-Switch-SP-1 Way-1 Module",
+    "location": "Allzy 6 A single-pole one-way module, official shop",
+    "checked_at": "2026-12-02T09:08:52.759076+00:00",
+    "final_url": "https://shop.legrand.co.in/allzy-1-way-6a-switch",
+    "characters": 3479,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-legrand-product.evidence.json",
+      "sources/raw/phase3-legrand-product.html",
+      "sources/raw/phase3-legrand-product.md"
+    ]
+  },
+  {
+    "id": "phase3-ceiling-paint",
+    "kind": "pdf",
+    "url": "https://media.benjaminmoore.com/WebServices/prod/FinalProductAssets/production/SellSheets/Waterborne_Ceiling_Paint_Sell_Sheet_SB.pdf",
+    "marker": [
+      1
+    ],
+    "location": "N508 ceiling paint sell sheet p. 1, approximate gallon coverage at film thickness",
+    "checked_at": "2026-12-02T09:12:10.009303+00:00",
+    "title_metadata": "",
+    "total_pages": 2,
+    "sha256": "7aaf9ebedd1aa3aee529781e4ea75bd9d6ddeb75f3be95d2b9ee815b0b496ec9",
+    "selected_pages": [
+      1,
+      2
+    ],
+    "selected_table_count": 4,
+    "extracted_characters": 4230,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase3-ceiling-paint.pages.json",
+      "sources/raw/phase3-ceiling-paint.pdf"
+    ]
+  }
+]

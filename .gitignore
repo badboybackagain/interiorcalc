@@ -1,0 +1,11 @@
+node_modules/
+.next/
+.vercel/
+coverage/
+.env
+.env.*
+!.env.example
+*.log
+/backend/generated/
+/5A progress.zip
+/Phase4-Review.zip

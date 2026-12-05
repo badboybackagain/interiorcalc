@@ -1,0 +1,129 @@
+{
+  "notice": "Synthetic tests only. Neither this fixture nor competitor references is a business rate book.",
+  "as_of": "2026-12-02",
+  "request": {
+    "project_id": "P1",
+    "lines": [
+      {
+        "id": "line-1",
+        "asset": "wall-a",
+        "work_id": "finish.paint_wall",
+        "offer_id": "paint.standard",
+        "variant_id": "matte",
+        "inputs": {
+          "area": {
+            "value": "10",
+            "unit": "m2"
+          },
+          "quantity": 1
+        }
+      }
+    ]
+  },
+  "config": {
+    "currency": "INR",
+    "adjustments": {
+      "overhead_fraction": "0",
+      "markup_fraction": "0",
+      "discount_fraction": "0",
+      "tax_fraction": "0"
+    },
+    "assets": {
+      "wall-a": {
+        "canonical_id": "A1",
+        "project_id": "P1",
+        "offer_ids": [
+          "paint.standard"
+        ]
+      },
+      "wall-alias": {
+        "canonical_id": "A1",
+        "project_id": "P1",
+        "offer_ids": [
+          "paint.standard"
+        ]
+      }
+    },
+    "offers": {
+      "paint.standard": {
+        "work_id": "finish.paint_wall",
+        "variant_id": "matte",
+        "formula_id": "work.surface_area.v1",
+        "strategy": "APPROVED_WORK_RATE",
+        "purpose": "finished_work",
+        "rate_ref": {
+          "id": "selling",
+          "revision": 1
+        },
+        "required_components": [
+          "finish.paint"
+        ]
+      }
+    },
+    "rates": [
+      {
+        "id": "selling",
+        "revision": 1,
+        "work_id": "finish.paint_wall",
+        "offer_id": "paint.standard",
+        "variant_id": "matte",
+        "formula_id": "work.surface_area.v1",
+        "strategy": "APPROVED_WORK_RATE",
+        "purpose": "finished_work",
+        "amount": "25",
+        "unit": "m2",
+        "currency": "INR",
+        "tax_basis": "exclusive",
+        "includes": [
+          "finish.paint"
+        ],
+        "origin": "client",
+        "active": true,
+        "effective_from": "2026-11-01",
+        "effective_to": null,
+        "approval": {
+          "status": "approved",
+          "reviewed_by": "fixture-reviewer",
+          "date": "2026-11-01",
+          "evidence": "synthetic-only"
+        }
+      }
+    ],
+    "work_ids": [
+      "finish.paint_wall",
+      "finish.paint_ceiling"
+    ]
+  },
+  "material_import": [
+    {
+      "material_id": "TEST-TILE",
+      "category": "tile",
+      "brand": "Fixture",
+      "grade": null,
+      "thickness": {
+        "value": "8",
+        "unit": "mm"
+      },
+      "dimensions": {
+        "length": {
+          "value": "600",
+          "unit": "mm"
+        },
+        "width": {
+          "value": "600",
+          "unit": "mm"
+        }
+      },
+      "purchase_unit": "package",
+      "pack_size": {
+        "value": "4",
+        "unit": "each"
+      },
+      "rate": "470.25",
+      "currency": "INR",
+      "effective_from": "2026-12-01",
+      "rate_revision": 1,
+      "active": true
+    }
+  ]
+}

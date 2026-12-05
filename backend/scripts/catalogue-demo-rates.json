@@ -1,0 +1,45 @@
+{
+  "effectiveFrom": "2026-12-03",
+  "byCategory": {
+    "Cabinet": "1650",
+    "Ceiling": "145",
+    "Countertop": "480",
+    "Each": "2400",
+    "Fitting": "2350",
+    "Open unit": "1120",
+    "Panel": "800",
+    "Per sq ft": "390"
+  },
+  "byConfiguration": {
+    "kt_chimney": "31600",
+    "kt_sink": "7800",
+    "dn_table": "25800",
+    "kt_base": "2120",
+    "kt_tall": "2050",
+    "va_hanging": "2060",
+    "va_vanity": "2060",
+    "va_wallunit": "2060",
+    "kt_handleless": "680",
+    "va_towelrod": "1150",
+    "ot_debris": "1850",
+    "ot_tarpaulin": "550",
+    "ot_unloading": "1250",
+    "mb_lighting": "850",
+    "lv_lighting": "4100",
+    "lv_wallpaper": "4600",
+    "kt_cutlery": "890"
+  },
+  "alternatives": {
+    "lv_tvpanel": [
+      { "key": "mdf-laminate", "material": "mdf", "finish": "standard-laminate", "amount": "730", "spec": "Dry-location decorative panel" },
+      { "key": "hdhmr-laminate", "material": "hdhmr", "finish": "standard-laminate", "amount": "950", "spec": "Dry-location decorative panel" }
+    ],
+    "b2_wardrobe": [
+      { "key": "bwr-laminate", "material": "bwr", "finish": "standard-laminate", "amount": "1990", "spec": "BWR 18 mm dry-area cabinet" },
+      { "key": "bwr-acrylic", "material": "bwr", "finish": "acrylic", "amount": "2250", "spec": "BWR 18 mm dry-area cabinet with acrylic shutters" }
+    ],
+    "dn_wall": [
+      { "key": "mr-veneer", "material": "commercial", "finish": "veneer", "amount": "1980", "spec": "Dry-area cabinet with veneer finish" }
+    ]
+  }
+}

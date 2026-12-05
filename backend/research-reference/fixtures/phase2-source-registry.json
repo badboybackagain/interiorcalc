@@ -1,0 +1,264 @@
+[
+  {
+    "id": "phase2-enteriors-kitchen",
+    "kind": "html",
+    "url": "https://enteriors.in/calculators/modular-kitchen/",
+    "marker": "Base-unit rates by board",
+    "location": "How the estimate is worked out; Rate tables",
+    "checked_at": "2026-12-02T07:40:28.829884+00:00",
+    "final_url": "https://enteriors.in/calculators/modular-kitchen/",
+    "characters": 7822,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-enteriors-kitchen.evidence.json",
+      "sources/raw/phase2-enteriors-kitchen.html",
+      "sources/raw/phase2-enteriors-kitchen.md"
+    ]
+  },
+  {
+    "id": "phase2-hettich-topline",
+    "kind": "html",
+    "url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+    "marker": "9275787",
+    "location": "Set comprises; Technical details; Essential accessories",
+    "checked_at": "2026-12-02T07:40:29.476803+00:00",
+    "final_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+    "characters": 5923,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-hettich-topline.evidence.json",
+      "sources/raw/phase2-hettich-topline.html",
+      "sources/raw/phase2-hettich-topline.md"
+    ]
+  },
+  {
+    "id": "phase2-blum-hk-top",
+    "kind": "pdf",
+    "url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+    "marker": [
+      2
+    ],
+    "location": "Order specification and power-factor chart, PDF page 2",
+    "checked_at": "2026-12-02T07:40:31.015037+00:00",
+    "title_metadata": "Julius Blum GmbH, Beschlaegefabrik",
+    "total_pages": 8,
+    "sha256": "c6c83b864ec856b2ba21f65195b8694660371b718a88ae710f1da03c838e5e3e",
+    "selected_pages": [
+      1,
+      2
+    ],
+    "selected_table_count": 0,
+    "extracted_characters": 3761,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-blum-hk-top.pages.json",
+      "sources/raw/phase2-blum-hk-top.pdf"
+    ]
+  },
+  {
+    "id": "phase2-ikea-base",
+    "kind": "html",
+    "url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+    "marker": "METOD Base cabinet",
+    "location": "India article 902.708.89, Measurements; Good to know",
+    "checked_at": "2026-12-02T07:41:36.606841+00:00",
+    "final_url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+    "characters": 8503,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-base.evidence.json",
+      "sources/raw/phase2-ikea-base.html",
+      "sources/raw/phase2-ikea-base.md"
+    ]
+  },
+  {
+    "id": "phase2-ikea-wall",
+    "kind": "html",
+    "url": "https://www.ikea.com/in/en/p/metod-wall-cabinet-white-20271019/",
+    "marker": "METOD Wall cabinet",
+    "location": "India article 202.710.19, Measurements; Good to know; Safety",
+    "checked_at": "2026-12-02T07:41:38.353172+00:00",
+    "final_url": "https://www.ikea.com/in/en/p/metod-wall-cabinet-white-20271019/",
+    "characters": 8422,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-wall.evidence.json",
+      "sources/raw/phase2-ikea-wall.html",
+      "sources/raw/phase2-ikea-wall.md"
+    ]
+  },
+  {
+    "id": "phase2-ikea-tall",
+    "kind": "html",
+    "url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+    "marker": "METOD High cabinet",
+    "location": "India article 502.709.66, Measurements; ventilation; Good to know",
+    "checked_at": "2026-12-02T07:41:40.049845+00:00",
+    "final_url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+    "characters": 7874,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-tall.evidence.json",
+      "sources/raw/phase2-ikea-tall.html",
+      "sources/raw/phase2-ikea-tall.md"
+    ]
+  },
+  {
+    "id": "phase2-ikea-kitchen-install",
+    "kind": "pdf",
+    "url": "https://www.ikea.com/in/en/files/pdf/62/12/62122677/hw-to-install-kitchen_installation-final.pdf",
+    "marker": [
+      5,
+      6,
+      7
+    ],
+    "location": "METOD installation guide, PDF pages 5–7",
+    "checked_at": "2026-12-02T07:40:36.057493+00:00",
+    "title_metadata": "",
+    "total_pages": 12,
+    "sha256": "6d0b87141495b63a8e932722c1c1e4145e4e1413e8639f31568208fb74c0dd5c",
+    "selected_pages": [
+      1,
+      2,
+      5,
+      6,
+      7
+    ],
+    "selected_table_count": 3,
+    "extracted_characters": 8941,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-kitchen-install.pages.json",
+      "sources/raw/phase2-ikea-kitchen-install.pdf"
+    ]
+  },
+  {
+    "id": "phase2-ikea-tv",
+    "kind": "html",
+    "url": "https://www.ikea.com/in/en/p/besta-tv-bench-white-90294526/",
+    "marker": "BESTÅ TV bench",
+    "location": "India article 902.945.26, Measurements and installation options",
+    "checked_at": "2026-12-02T07:41:41.768201+00:00",
+    "final_url": "https://www.ikea.com/in/en/p/besta-tv-bench-white-90294526/",
+    "characters": 7989,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-tv.evidence.json",
+      "sources/raw/phase2-ikea-tv.html",
+      "sources/raw/phase2-ikea-tv.md"
+    ]
+  },
+  {
+    "id": "phase2-ikea-crockery",
+    "kind": "html",
+    "url": "https://www.ikea.com/gb/en/p/havsta-glass-door-cabinet-white-60529263/",
+    "marker": "HAVSTA Glass-door cabinet",
+    "location": "UK HAVSTA article 605.292.63, Materials, Measurements and Safety",
+    "checked_at": "2026-12-02T07:41:43.713126+00:00",
+    "final_url": "https://www.ikea.com/gb/en/p/havsta-glass-door-cabinet-white-60529263/",
+    "characters": 8502,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-crockery.evidence.json",
+      "sources/raw/phase2-ikea-crockery.html",
+      "sources/raw/phase2-ikea-crockery.md"
+    ]
+  },
+  {
+    "id": "phase2-ikea-shoe",
+    "kind": "html",
+    "url": "https://www.ikea.com/in/en/p/bissa-shoe-cabinet-with-3-compartments-black-brown-40530210/",
+    "marker": "BISSA Shoe cabinet",
+    "location": "India article 405.302.10, Safety and Measurements",
+    "checked_at": "2026-12-02T07:41:45.045075+00:00",
+    "final_url": "https://www.ikea.com/in/en/p/bissa-shoe-cabinet-with-3-compartments-black-brown-40530210/",
+    "characters": 5409,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-ikea-shoe.evidence.json",
+      "sources/raw/phase2-ikea-shoe.html",
+      "sources/raw/phase2-ikea-shoe.md"
+    ]
+  },
+  {
+    "id": "phase2-hettich-shoe",
+    "kind": "html",
+    "url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+    "marker": "9217067",
+    "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories",
+    "checked_at": "2026-12-02T07:40:44.472479+00:00",
+    "final_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+    "characters": 3977,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-hettich-shoe.evidence.json",
+      "sources/raw/phase2-hettich-shoe.html",
+      "sources/raw/phase2-hettich-shoe.md"
+    ]
+  },
+  {
+    "id": "phase2-hettich-sliding-guide",
+    "kind": "pdf",
+    "url": "https://www.hettich.com/fileadmin/Media_Center/Catalogue/HUK_Sliding_Folding_2020.pdf",
+    "marker": [
+      8,
+      9,
+      10
+    ],
+    "location": "Hettich UK Sliding and Folding Door Systems, 2020, PDF pp. 8–10",
+    "checked_at": "2026-12-02T07:41:46.186224+00:00",
+    "title_metadata": "",
+    "total_pages": 120,
+    "sha256": "496951d8f945a17a852ffcd9958c10c3bf3dc64268d08e3f329f0cc0944432ca",
+    "selected_pages": [
+      1,
+      2,
+      8,
+      9,
+      10
+    ],
+    "selected_table_count": 30,
+    "extracted_characters": 8618,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-hettich-sliding-guide.pages.json",
+      "sources/raw/phase2-hettich-sliding-guide.pdf"
+    ]
+  },
+  {
+    "id": "phase2-enteriors-shoe",
+    "kind": "html",
+    "url": "https://enteriors.in/furniture/shoe-rack-design/",
+    "marker": "Shoe Rack Design",
+    "location": "Types of shoe storage, sizing and worked estimate",
+    "checked_at": "2026-12-02T07:42:04.966644+00:00",
+    "final_url": "https://enteriors.in/furniture/shoe-rack-design/",
+    "characters": 11859,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/phase2-enteriors-shoe.evidence.json",
+      "sources/raw/phase2-enteriors-shoe.html",
+      "sources/raw/phase2-enteriors-shoe.md"
+    ]
+  }
+]

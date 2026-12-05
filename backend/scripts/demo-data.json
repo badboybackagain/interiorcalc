@@ -1,0 +1,43 @@
+{
+  "categoryNames": {
+    "board": "Sheet goods", "finish": "Decorative finishes", "hardware": "Hardware",
+    "paint": "Paint and primer", "floor": "Flooring", "ceiling": "Ceiling systems",
+    "wallpaper": "Wallpaper", "glass": "Glazing", "electrical": "Electrical accessories"
+  },
+  "materials": [
+    {"id":"commercial","name":"Commercial MR plywood","category":"board","unit":"sheet","grade":"MR","spec":{"length_mm":2440,"width_mm":1220,"thickness_mm":18},"amount":"1720"},
+    {"id":"bwr","name":"BWR plywood","category":"board","unit":"sheet","grade":"BWR","spec":{"length_mm":2440,"width_mm":1220,"thickness_mm":18},"amount":"2280"},
+    {"id":"marine","name":"Marine BWP plywood","category":"board","unit":"sheet","grade":"BWP","spec":{"length_mm":2440,"width_mm":1220,"thickness_mm":18},"amount":"3050"},
+    {"id":"mdf","name":"MDF board","category":"board","unit":"sheet","spec":{"thickness_mm":18},"amount":"1050"},
+    {"id":"hdhmr","name":"HDHMR board","category":"board","unit":"sheet","spec":{"thickness_mm":18},"amount":"2150"},
+    {"id":"standard-laminate","name":"Standard laminate","category":"finish","unit":"sheet","spec":{"thickness_mm":1},"amount":"780"},
+    {"id":"acrylic","name":"Gloss acrylic","category":"finish","unit":"sheet","spec":{"thickness_mm":1.4},"amount":"1650"},
+    {"id":"veneer","name":"Oak veneer","category":"finish","unit":"sheet","spec":{"thickness_mm":0.6},"amount":"1820"},
+    {"id":"hinge","name":"Soft-close hinge","category":"hardware","unit":"each","amount":"190"},
+    {"id":"channel","name":"Drawer channel set","category":"hardware","unit":"each","amount":"950"},
+    {"id":"handle","name":"Brushed handle","category":"hardware","unit":"each","amount":"140"},
+    {"id":"emulsion","name":"Interior emulsion","category":"paint","unit":"l","amount":"330"},
+    {"id":"primer","name":"Interior primer","category":"paint","unit":"l","amount":"160"},
+    {"id":"tile","name":"Ceramic tile","category":"floor","unit":"carton","spec":{"coverage_m2":1.44},"amount":"830"},
+    {"id":"vinyl","name":"Vinyl flooring","category":"floor","unit":"carton","spec":{"coverage_m2":2.2},"amount":"1400"},
+    {"id":"gypsum","name":"Gypsum board","category":"ceiling","unit":"sheet","spec":{"thickness_mm":12.5},"amount":"515"},
+    {"id":"wallpaper","name":"Patterned wallpaper","category":"wallpaper","unit":"roll","amount":"1150"},
+    {"id":"glass","name":"Clear glazing","category":"glass","unit":"m2","spec":{"thickness_mm":10},"amount":"1300"},
+    {"id":"switch","name":"Modular switch","category":"electrical","unit":"each","amount":"105"}
+  ],
+  "offers": [
+    {"id":"wardrobe-mr","work":"wardrobe.hinged","name":"Hinged wardrobe","material":"commercial","finish":"standard-laminate","family":"FRONT_AREA","unit":"ft2","amount":"1800","component":"wardrobe_supply_install","group":"bedroom"},
+    {"id":"wardrobe-bwr","work":"wardrobe.hinged","name":"Hinged wardrobe","material":"bwr","finish":"standard-laminate","family":"FRONT_AREA","unit":"ft2","amount":"2000","component":"wardrobe_supply_install","group":"bedroom"},
+    {"id":"wardrobe-bwp","work":"wardrobe.hinged","name":"Hinged wardrobe","material":"marine","finish":"standard-laminate","family":"FRONT_AREA","unit":"ft2","amount":"2400","component":"wardrobe_supply_install","group":"bedroom"},
+    {"id":"wardrobe-gloss","work":"wardrobe.hinged","name":"Hinged wardrobe","material":"bwr","finish":"acrylic","family":"FRONT_AREA","unit":"ft2","amount":"2240","component":"wardrobe_supply_install","group":"bedroom"},
+    {"id":"handle-addon","work":"wardrobe.hinged","name":"Premium handle upgrade","material":"handle","family":"PER_UNIT","unit":"each","amount":"390","component":"premium_handle_upgrade","purpose":"ACCESSORY","group":"bedroom"},
+    {"id":"wall-paint","work":"finish.paint_wall","name":"Interior wall painting","material":"emulsion","family":"NET_WALL_AREA","unit":"ft2","amount":"38","component":"wall_paint","group":"walls"},
+    {"id":"kitchen","work":"kitchen.base","name":"Kitchen base cabinetry","material":"bwr","finish":"standard-laminate","family":"RUNNING_LENGTH","unit":"ft","amount":"7200","component":"base_cabinetry","group":"kitchen"},
+    {"id":"ceiling","work":"finish.false_ceiling.gypsum","name":"Gypsum false ceiling","material":"gypsum","family":"SURFACE_AREA","unit":"ft2","amount":"135","component":"ceiling","group":"ceiling"},
+    {"id":"tv","work":"furniture.tv_unit","name":"TV storage","material":"hdhmr","finish":"veneer","family":"FRONT_AREA","unit":"ft2","amount":"1950","component":"tv_unit","group":"living"},
+    {"id":"electrical","work":"services.electrical","name":"Electrical point installation","material":"switch","family":"PER_UNIT","unit":"each","amount":"875","component":"electrical_point","group":"electrical"},
+    {"id":"cleaning","work":"work.deep_cleaning_service","name":"Deep cleaning","family":"FIXED_PRICE","unit":"package","amount":"12000","component":"deep_cleaning","purpose":"SERVICE","group":"services"},
+    {"id":"flooring","work":"finish.flooring","name":"Ceramic flooring","material":"tile","family":"SURFACE_AREA","unit":"ft2","amount":"145","component":"flooring","group":"flooring"}
+  ]
+}
+

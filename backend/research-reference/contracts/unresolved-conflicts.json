@@ -1,0 +1,411 @@
+{
+  "schema_version": "3.0.0",
+  "work_id": "wardrobe.hinged",
+  "profile_id": "frameless_full_sides_applied_back",
+  "records": [
+    {
+      "id": "back_geometry",
+      "type": "construction_conflict",
+      "status": "candidate_selected_shop_pending",
+      "resolution": "Candidate uses full W × H applied back. Inset, relieved and grooved backs need separate profiles.",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/dimensions.ts#L19-L33",
+          "location": "src/engine/geometry/dimensions.ts L19-L33, computeDimensions",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "computeDimensions",
+          "file": "src/engine/geometry/dimensions.ts"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    },
+    {
+      "id": "top_construction",
+      "type": "construction_conflict",
+      "status": "candidate_selected_shop_pending",
+      "resolution": "Use full top and bottom in this candidate. Cabinet Drafter's top stretchers and ladder base belong to its own build.",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "internal_geometry",
+      "type": "construction_conflict",
+      "status": "designer_pending",
+      "resolution": "Approve clear bay widths, partition-to-top/bottom joints, shelf depths, support and any fixed mid-shelf. Reference models use different setbacks and fixed-shelf policies.",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "door_gaps_hardware",
+      "type": "construction_conflict",
+      "status": "designer_pending",
+      "resolution": "Cabinet Drafter frameless reveals and WoodworkingShop face-frame dimensions apply to different mounting geometries. Approve overlay, bore, reveal, SKU and hinges per leaf from actual door weight.",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1709-L1714",
+          "location": "index.html L1709-L1714, frontRect",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "frontRect",
+          "file": "index.html"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/cabinet-door.ts#L117-L151",
+          "location": "src/engine/geometry/cabinet-door.ts L117-L151, calculateCabinetDoor",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "calculateCabinetDoor",
+          "file": "src/engine/geometry/cabinet-door.ts"
+        },
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        }
+      ]
+    },
+    {
+      "id": "cpwd_scope",
+      "type": "material_labour_conflict",
+      "status": "benchmark_only",
+      "resolution": "19 mm factory-prelaminated BWP and cement-bonded shelf coefficients represent scheduled items. Approve actual shop/site labour and laminate/plywood cuts.",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=714",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, printed p. 705 / PDF p. 714, item 9.166.1"
+        },
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "Master Bedroom / Hinged Wardrobe row"
+        }
+      ]
+    },
+    {
+      "id": "competing_price_bases",
+      "type": "price_scope_difference",
+      "status": "reference_only",
+      "resolution": "Enteriors publishes different prices for two calculators with different setups. Keep both with city/date/scope. Use project rate inputs after validation.",
+      "sources": [
+        {
+          "source_id": "enteriors-wardrobe",
+          "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+          "location": "Size and doors; Rates behind the calculator; default estimate"
+        },
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "FAQ: How is each line priced?; quote builder section"
+        }
+      ]
+    },
+    {
+      "id": "purchase_and_waste",
+      "type": "missing_shop_data",
+      "status": "designer_pending",
+      "resolution": "Approve stock formats, grain, trim, kerf, spare policy and offcut credit. CPWD 5% applies only to cited scheduled analyses.",
+      "sources": [
+        {
+          "source_id": "panelizer",
+          "source_url": "https://github.com/pelletier197/panelizer/blob/5c6b91d6b338ab2d447d36883720592188c1f737/src/lib/nesting.ts#L249-L353",
+          "location": "src/lib/nesting.ts L249-L353, generateCutlist; usedArea",
+          "commit": "5c6b91d6b338ab2d447d36883720592188c1f737",
+          "function": "generateCutlist; usedArea",
+          "file": "src/lib/nesting.ts"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        }
+      ]
+    },
+    {
+      "id": "finish_and_support_schedule",
+      "type": "missing_shop_data",
+      "status": "designer_pending",
+      "resolution": "Confirm back grade/thickness, edge build-up, face finish schedule, fasteners, plinth or levelers, wall fixing, rail support and accessory recipes.",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "official_editions",
+      "type": "source_access_gap",
+      "status": "open",
+      "resolution": "Check official CPWD DSR and DAR files and correction slips when direct access is available. Keep current public reference results versioned.",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, printed p. 706 / PDF p. 715, item 9.167"
+        }
+      ]
+    }
+  ],
+  "phase2_records": [
+    {
+      "id": "kitchen_quote_basis_and_installation",
+      "type": "published_method_difference",
+      "work_ids": [
+        "kitchen.base",
+        "kitchen.wall",
+        "kitchen.tall"
+      ],
+      "status": "designer_pending",
+      "decision": "Choose front area or standalone basis per rate profile. The room builder includes installation; the standalone model prices installation separately.",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        },
+        {
+          "source_id": "phase2-enteriors-kitchen",
+          "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+          "location": "How the estimate is worked out; Rate tables"
+        }
+      ]
+    },
+    {
+      "id": "loft_rate_scope",
+      "type": "reference_rate_difference",
+      "work_ids": [
+        "wardrobe.loft"
+      ],
+      "status": "designer_pending",
+      "decision": "Price the loft as its own work line. Approve an absolute rate or an explicitly linked rate derivation.",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        },
+        {
+          "source_id": "enteriors-wardrobe",
+          "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+          "location": "Rates behind the calculator; wardrobe dimensions and loft",
+          "file": "sources/raw/enteriors-wardrobe.md"
+        }
+      ]
+    },
+    {
+      "id": "shoe_fitting_vs_cabinet",
+      "type": "scope_difference",
+      "work_ids": [
+        "furniture.shoe_rack"
+      ],
+      "status": "designer_pending",
+      "decision": "Approve a cabinet quote basis. A per-piece pull-out price covers a fitting within the foyer catalogue.",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        },
+        {
+          "source_id": "phase2-enteriors-shoe",
+          "source_url": "https://enteriors.in/furniture/shoe-rack-design/",
+          "location": "Types of shoe storage, sizing and worked estimate"
+        }
+      ]
+    },
+    {
+      "id": "crockery_glass_scope",
+      "type": "source_spec_difference",
+      "work_ids": [
+        "furniture.crockery_unit"
+      ],
+      "status": "designer_pending",
+      "decision": "Resolve the tall-unit glass shutter wording and generic displayed cabinet specification before rate selection.",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "How this interior cost calculator works",
+          "file": "sources/raw/enteriors-home.rendered.html"
+        }
+      ]
+    }
+  ],
+  "profile_gaps": [
+    {
+      "profile_id": "research.sliding.topline_xl_9275787.v1",
+      "work_id": "wardrobe.sliding",
+      "pending": [
+        "Approve exact track, overlap, panel heights, hand of leading door, soft-close weight range, allowable opening and cabinet geometry.",
+        "Obtain order-specific section and cut deductions before shop calculation.",
+        "Track kit evidence does not establish panel construction or material consumption."
+      ]
+    },
+    {
+      "profile_id": "research.loft.lift_up_hk_top.v1",
+      "work_id": "wardrobe.loft",
+      "pending": [
+        "Select hinged or lift-up opening. Confirm overhead clearance, front thickness and fixing hardware, cabinet fixing, mechanism SKU and separate loft dimensions.",
+        "Overlapping power-factor ranges need exact hardware selection; no automatic kit default."
+      ]
+    },
+    {
+      "profile_id": "research.kitchen_base.metod_90270889.v1",
+      "work_id": "kitchen.base",
+      "pending": [
+        "Confirm base runs/corner policy, cabinet split, moisture zones, plinth, countertops, service openings, fillers, drawer clearance and sink-specific structure."
+      ]
+    },
+    {
+      "profile_id": "research.kitchen_wall.metod_20271019.v1",
+      "work_id": "kitchen.wall",
+      "pending": [
+        "Confirm wall substrate and load, mounting rail, hood clearance, hinge versus lift-up, lighting routing and filler gaps."
+      ]
+    },
+    {
+      "profile_id": "research.kitchen_tall.metod_appliance_50270966.v1",
+      "work_id": "kitchen.tall",
+      "pending": [
+        "Separate appliance tower vs pantry. Confirm appliance cutout/ventilation from selected appliance's instructions, reinforced shelves, load, rail/anchoring and pull-out clearance."
+      ]
+    },
+    {
+      "profile_id": "research.tv_storage.besta_90294526.v1",
+      "work_id": "furniture.tv_unit",
+      "pending": [
+        "Separate panel, storage and media-device fit. Confirm TV load/support, floor supports or wall fixings, cable openings, equipment ventilation and drawer configuration."
+      ]
+    },
+    {
+      "profile_id": "research.crockery.glass_havsta_60529263.v1",
+      "work_id": "furniture.crockery_unit",
+      "pending": [
+        "Approve base, wall and tall variants separately. Confirm clearance and load for selected shelves and glass, door system, attachment and lighting."
+      ]
+    },
+    {
+      "profile_id": "research.shoe_rack.tilt_or_pullout.v1",
+      "work_id": "furniture.shoe_rack",
+      "pending": [
+        "Select shallow tilt-out, fixed shelves, or pull-out. Confirm usable shoe depth, size mix, ventilation and wall fixing. Set finished-work quote basis and hardware scope."
+      ]
+    }
+  ],
+  "phase3_records": [
+    {
+      "id": "trade_wastage_and_stock_yield",
+      "status": "designer_pending",
+      "decision": "Approve actual SKU, documented pack/coverage, actual layout, trimming and priced wastage for each applicable trade."
+    },
+    {
+      "id": "import_data_unseen",
+      "status": "blocked_on_dataset",
+      "decision": "Dry-run the existing material and pricing export, map unknown units and stock packs, reconcile proof of effective revisions and obtain approvals."
+    },
+    {
+      "id": "bom_complete_recipe",
+      "status": "designer_pending",
+      "decision": "Approve each assembly and its mandatory resource/installation cost schedule; confirm all scope exclusions. There are no approved defaults."
+    },
+    {
+      "id": "scope_geometry",
+      "status": "integration_pending",
+      "decision": "App must allocate canonical IDs for physical assets and avoid overlapping takeoffs across independently registered assets."
+    },
+    {
+      "id": "opening_deduction_policy",
+      "status": "designer_pending",
+      "decision": "Select project policy for opening deductions; resolve irregular shapes and merged runs during takeoff."
+    },
+    {
+      "id": "product_capture_gaps",
+      "status": "indexed_evidence_only_for_some_sources",
+      "decision": "Obtain current local technical sheets for the selected wallpaper, glass and electrical SKUs before enabling internal consumption."
+    }
+  ]
+}

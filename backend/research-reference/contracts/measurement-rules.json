@@ -1,0 +1,89 @@
+{
+  "work_id": "wardrobe.hinged",
+  "pricing_quantity_semantics": "finished front area, distinct from material area",
+  "length_unit": "mm",
+  "area_unit": "m2",
+  "m2_per_ft2": 0.09290304,
+  "metric_front": {
+    "formula_id": "front_area",
+    "conversion": "W_mm * H_mm / 1000000"
+  },
+  "rules": [
+    {
+      "id": "enteriors_worked_quote",
+      "rule_type": "documented",
+      "formula": "area = W * H; amount = area * R + F; GST = amount * G; total = amount + GST",
+      "inputs": [
+        {
+          "name": "W",
+          "unit": "ft"
+        },
+        {
+          "name": "H",
+          "unit": "ft"
+        },
+        {
+          "name": "R",
+          "unit": "INR/ft2"
+        },
+        {
+          "name": "F",
+          "unit": "INR"
+        },
+        {
+          "name": "G",
+          "unit": "fraction"
+        }
+      ],
+      "output_unit": "INR",
+      "applicability": "Public standalone Enteriors example, with no loft",
+      "assumptions": [
+        "The sample's published 18% and Bengaluru laminate rate apply to this worked example"
+      ],
+      "validation_status": "worked_example_verified",
+      "sources": [
+        {
+          "source_id": "enteriors-wardrobe",
+          "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+          "location": "Size and doors; Rates behind the calculator; default estimate"
+        }
+      ]
+    },
+    {
+      "id": "enteriors_room_line",
+      "rule_type": "derived",
+      "formula": "area = W * H * Q; line = area * R",
+      "inputs": [
+        {
+          "name": "W",
+          "unit": "ft"
+        },
+        {
+          "name": "H",
+          "unit": "ft"
+        },
+        {
+          "name": "Q",
+          "unit": "each"
+        },
+        {
+          "name": "R",
+          "unit": "INR/ft2"
+        }
+      ],
+      "output_unit": "ft2; INR",
+      "applicability": "Home quote builder, selected area-rated cabinet line",
+      "assumptions": [
+        "Count identical units; separately billed fixed-price fittings use their own unit and price"
+      ],
+      "validation_status": "source_reviewed",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "FAQ: How is each line priced?; quote builder section"
+        }
+      ]
+    }
+  ]
+}

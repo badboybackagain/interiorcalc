@@ -1,0 +1,1062 @@
+{
+  "schema_version": "2.0.0",
+  "profiles": [
+    {
+      "id": "profile.wardrobe_hinged.applied_back.v1",
+      "work_id": "wardrobe.hinged",
+      "phase1_profile_id": "frameless_full_sides_applied_back",
+      "profile_revision": 1,
+      "status": "executable_research_candidate",
+      "formula_id": "bom.hinged_wardrobe.v1",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "internal_fabrication_inputs": [
+        {
+          "ids": [
+            "width_mm",
+            "height_mm",
+            "box_depth_mm",
+            "carcass_mm",
+            "partition_mm",
+            "back_mm",
+            "shutter_mm"
+          ],
+          "unit": "mm",
+          "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+          "formula_ids": [
+            "sides",
+            "top_bottom",
+            "applied_back",
+            "partition"
+          ]
+        },
+        {
+          "ids": [
+            "bay_widths_mm",
+            "partition_depth_mm",
+            "shelves"
+          ],
+          "unit": "mm, count and bay index",
+          "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+          "formula_ids": [
+            "bay_width_check",
+            "bay_shelf"
+          ]
+        },
+        {
+          "ids": [
+            "doors",
+            "side_reveal_mm",
+            "end_reveal_mm",
+            "meeting_gap_mm"
+          ],
+          "unit": "each, mm",
+          "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+          "formula_ids": [
+            "shutter_leaf"
+          ]
+        },
+        {
+          "ids": [
+            "hinges_per_leaf",
+            "handles_per_leaf",
+            "optional_accessories"
+          ],
+          "unit": "each",
+          "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+          "formula_ids": [
+            "hinges_and_plates",
+            "pulls"
+          ]
+        },
+        {
+          "ids": [
+            "approved_labour",
+            "approved_stock_plan"
+          ],
+          "unit": "operation unit, person-hour, mm, m2, sheet",
+          "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+          "formula_ids": [
+            "approved_labour_hours",
+            "nesting_wastage"
+          ]
+        }
+      ],
+      "legacy_rule_ids": [
+        "sides",
+        "top_bottom",
+        "applied_back",
+        "partition",
+        "bay_shelf",
+        "bay_width_check",
+        "shutter_leaf",
+        "board_net",
+        "finished_surface_laminate",
+        "shutter_edge_band",
+        "hinges_and_plates",
+        "pulls",
+        "nesting_wastage",
+        "approved_labour_hours",
+        "box_plus_applied_back_depth"
+      ],
+      "bom_template_ref": "master/work-catalogue.json#/works/0/bom_template",
+      "compatibility_checks": []
+    },
+    {
+      "work_id": "wardrobe.sliding",
+      "id": "research.sliding.topline_xl_9275787.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-wardrobe",
+            "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+            "location": "Rates behind the calculator; wardrobe dimensions and loft",
+            "file": "sources/raw/enteriors-wardrobe.md"
+          },
+          "reference_amount": "1650",
+          "currency": "INR",
+          "rate_unit": "ft2",
+          "basis": "Bengaluru Oct 2026 laminate base before GST",
+          "customer_keys": [
+            "width",
+            "height",
+            "quantity",
+            "finish",
+            "accessories"
+          ]
+        }
+      ],
+      "reference_product": "Hettich TopLine XL STB 19, 17 mm, kit 9275787",
+      "claims": [
+        {
+          "field": "door_material",
+          "value": "wood",
+          "unit": null,
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "door_count",
+          "value": 2,
+          "unit": "each",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "track_count",
+          "value": 2,
+          "unit": "each",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "door_thickness_range",
+          "value": [
+            32,
+            40
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "door_width_range",
+          "value": [
+            600,
+            2000
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "max_door_weight",
+          "value": 100,
+          "unit": "kg",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "bottom_guide_floor_distance",
+          "value": 17,
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "kit_contents",
+          "value": {
+            "front_runners": 2,
+            "front_guides": 2,
+            "rear_runners": 2,
+            "rear_guides": 2,
+            "colliding_element_34mm": 1,
+            "colliding_element_68mm": 1
+          },
+          "unit": "each per kit",
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "separate_essential_accessories",
+          "value": [
+            "profile sets",
+            "Silent System set"
+          ],
+          "unit": null,
+          "source": {
+            "source_id": "phase2-hettich-topline",
+            "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+            "location": "Set comprises; Technical details; Essential accessories"
+          }
+        },
+        {
+          "field": "earlier_family_height_width_planning",
+          "value": {
+            "max_height_mm": 3000,
+            "max_height_to_width_ratio": 3,
+            "scope": "2020 family catalogue example. Verify against exact current hardware revision before applying."
+          },
+          "unit": null,
+          "source": {
+            "source_id": "phase2-hettich-sliding-guide",
+            "source_url": "https://www.hettich.com/fileadmin/Media_Center/Catalogue/HUK_Sliding_Folding_2020.pdf#page=8",
+            "location": "2020 catalogue printed p. 6 / PDF p. 8, door format diagram"
+          }
+        }
+      ],
+      "reuse": [
+        "Finished front area quotation",
+        "Net area of individually approved rectangular parts"
+      ],
+      "pending": [
+        "Approve exact track, overlap, panel heights, hand of leading door, soft-close weight range, allowable opening and cabinet geometry.",
+        "Obtain order-specific section and cut deductions before shop calculation.",
+        "Track kit evidence does not establish panel construction or material consumption."
+      ],
+      "roles": [
+        "sliding.runner_kit",
+        "sliding.track_profile",
+        "sliding.soft_close_kit"
+      ],
+      "compatibility_checks": [
+        "hettich.9275787.v1"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Approve exact track, overlap, panel heights, hand of leading door, soft-close weight range, allowable opening and cabinet geometry.",
+        "Obtain order-specific section and cut deductions before shop calculation.",
+        "Track kit evidence does not establish panel construction or material consumption."
+      ]
+    },
+    {
+      "work_id": "wardrobe.loft",
+      "id": "research.loft.lift_up_hk_top.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-mb_loft; room/loft line",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [
+            "mb_loft",
+            "b2_loft",
+            "b3_loft",
+            "kd_loft"
+          ]
+        },
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-wardrobe",
+            "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+            "location": "Rates behind the calculator; wardrobe dimensions and loft",
+            "file": "sources/raw/enteriors-wardrobe.md"
+          },
+          "variant": "standalone_loft",
+          "rate_basis_multiplier": "0.55",
+          "base": "selected standalone wardrobe rate",
+          "customer_keys": [
+            "width",
+            "height",
+            "quantity"
+          ]
+        }
+      ],
+      "reference_product": "Blum AVENTOS HK top two-mechanism option, only for lift-up loft alternative",
+      "claims": [
+        {
+          "field": "power_factor",
+          "value": "Cabinet height × (front mass without handle + 2 × handle mass)",
+          "unit": "kg*mm",
+          "source": {
+            "source_id": "phase2-blum-hk-top",
+            "source_url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+            "location": "Order specification and power-factor chart, PDF page 2"
+          }
+        },
+        {
+          "field": "two_mechanism_max_front_weight",
+          "value": 18,
+          "unit": "kg",
+          "source": {
+            "source_id": "phase2-blum-hk-top",
+            "source_url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+            "location": "Order specification and power-factor chart, PDF page 2"
+          }
+        },
+        {
+          "field": "two_mechanism_product_ranges",
+          "value": {
+            "22K2310": [
+              420,
+              1610
+            ],
+            "22K2510": [
+              930,
+              2800
+            ],
+            "22K2710": [
+              1730,
+              5200
+            ],
+            "22K2910": [
+              3200,
+              9000
+            ]
+          },
+          "unit": "kg*mm",
+          "source": {
+            "source_id": "phase2-blum-hk-top",
+            "source_url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+            "location": "Order specification and power-factor chart, PDF page 2"
+          }
+        }
+      ],
+      "reuse": [
+        "Front area; hardware power factor for lift-up variant",
+        "Net area of individually approved rectangular parts"
+      ],
+      "pending": [
+        "Select hinged or lift-up opening. Confirm overhead clearance, front thickness and fixing hardware, cabinet fixing, mechanism SKU and separate loft dimensions.",
+        "Overlapping power-factor ranges need exact hardware selection; no automatic kit default."
+      ],
+      "roles": [
+        "loft.lift_mechanism",
+        "loft.front_fixing",
+        "installation.wall_fixing"
+      ],
+      "technical_formula_ids": [
+        "hardware.blum_hk_top.power_factor.v1"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Select hinged or lift-up opening. Confirm overhead clearance, front thickness and fixing hardware, cabinet fixing, mechanism SKU and separate loft dimensions.",
+        "Overlapping power-factor ranges need exact hardware selection; no automatic kit default."
+      ]
+    },
+    {
+      "work_id": "kitchen.base",
+      "id": "research.kitchen_base.metod_90270889.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-kt_base; How this interior cost calculator works",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [
+            "kt_base"
+          ]
+        },
+        {
+          "family": "RUNNING_LENGTH",
+          "source": {
+            "source_id": "phase2-enteriors-kitchen",
+            "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+            "location": "How the estimate is worked out; Rate tables"
+          },
+          "separate_profile": "standalone_kitchen",
+          "length_policy": "published base cabinet length along wall including corner",
+          "customer_keys": [
+            "length",
+            "quantity",
+            "board",
+            "finish",
+            "hardware"
+          ]
+        }
+      ],
+      "reference_product": "IKEA METOD India 902.708.89, 600 mm base frame",
+      "claims": [
+        {
+          "field": "reference_width_height",
+          "value": [
+            600,
+            800
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-base",
+            "source_url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+            "location": "India article 902.708.89, Measurements; Good to know"
+          }
+        },
+        {
+          "field": "depth_without_with_rail",
+          "value": [
+            590,
+            600
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-base",
+            "source_url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+            "location": "India article 902.708.89, Measurements; Good to know"
+          }
+        },
+        {
+          "field": "reference_frame_thickness",
+          "value": 18,
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-base",
+            "source_url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+            "location": "India article 902.708.89, Measurements; Good to know"
+          }
+        },
+        {
+          "field": "separate_frame_options",
+          "value": [
+            "legs",
+            "doors",
+            "drawers",
+            "worktop",
+            "shelves",
+            "hinges",
+            "plinths",
+            "cover panels"
+          ],
+          "unit": null,
+          "source": {
+            "source_id": "phase2-ikea-base",
+            "source_url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+            "location": "India article 902.708.89, Measurements; Good to know"
+          }
+        }
+      ],
+      "reuse": [
+        "Approved net rectangular components only; front or length quantity per quote profile"
+      ],
+      "pending": [
+        "Confirm base runs/corner policy, cabinet split, moisture zones, plinth, countertops, service openings, fillers, drawer clearance and sink-specific structure."
+      ],
+      "roles": [
+        "cabinet.legs",
+        "cabinet.plinth",
+        "installation.suspension_rail",
+        "cabinet.countertop"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Confirm base runs/corner policy, cabinet split, moisture zones, plinth, countertops, service openings, fillers, drawer clearance and sink-specific structure."
+      ]
+    },
+    {
+      "work_id": "kitchen.wall",
+      "id": "research.kitchen_wall.metod_20271019.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-kt_wall; How this interior cost calculator works",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [
+            "kt_wall"
+          ]
+        },
+        {
+          "family": "RUNNING_LENGTH",
+          "source": {
+            "source_id": "phase2-enteriors-kitchen",
+            "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+            "location": "How the estimate is worked out; Rate tables"
+          },
+          "separate_profile": "standalone_kitchen",
+          "reference_base_rate_multiplier": "0.65",
+          "customer_keys": [
+            "length",
+            "quantity",
+            "board",
+            "finish",
+            "hardware"
+          ],
+          "indicative": true
+        }
+      ],
+      "reference_product": "IKEA METOD India 202.710.19, 600 × 370 × 600 mm wall module as labelled",
+      "claims": [
+        {
+          "field": "reference_width_height",
+          "value": [
+            600,
+            600
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-wall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-wall-cabinet-white-20271019/",
+            "location": "India article 202.710.19, Measurements; Good to know; Safety"
+          }
+        },
+        {
+          "field": "depth_without_with_rail",
+          "value": [
+            366,
+            376
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-wall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-wall-cabinet-white-20271019/",
+            "location": "India article 202.710.19, Measurements; Good to know; Safety"
+          }
+        },
+        {
+          "field": "fixing_method",
+          "value": "METOD suspension rail with wall-appropriate fasteners; rail sold separately",
+          "unit": null,
+          "source": {
+            "source_id": "phase2-ikea-wall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-wall-cabinet-white-20271019/",
+            "location": "India article 202.710.19, Measurements; Good to know; Safety"
+          }
+        },
+        {
+          "field": "rail_elevation_example",
+          "value": {
+            "base_box": 800,
+            "plinth_leg": 80,
+            "lower_rail": 820,
+            "wall_box": 600,
+            "upper_rail": 2020,
+            "top_cabinet_height": 2080
+          },
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-kitchen-install",
+            "source_url": "https://www.ikea.com/in/en/files/pdf/62/12/62122677/hw-to-install-kitchen_installation-final.pdf",
+            "location": "METOD installation guide, PDF pages 5–7"
+          }
+        }
+      ],
+      "reuse": [
+        "Approved net panels and selected finished-work measurement"
+      ],
+      "pending": [
+        "Confirm wall substrate and load, mounting rail, hood clearance, hinge versus lift-up, lighting routing and filler gaps."
+      ],
+      "roles": [
+        "installation.suspension_rail",
+        "installation.wall_fixing",
+        "loft.lift_mechanism"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Confirm wall substrate and load, mounting rail, hood clearance, hinge versus lift-up, lighting routing and filler gaps."
+      ]
+    },
+    {
+      "work_id": "kitchen.tall",
+      "id": "research.kitchen_tall.metod_appliance_50270966.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-kt_tall; How this interior cost calculator works",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [
+            "kt_tall"
+          ]
+        },
+        {
+          "family": "PER_UNIT",
+          "source": {
+            "source_id": "phase2-enteriors-kitchen",
+            "source_url": "https://enteriors.in/calculators/modular-kitchen/",
+            "location": "How the estimate is worked out; Rate tables"
+          },
+          "separate_profile": "standalone_kitchen",
+          "reference_base_length_equivalent": "7",
+          "equivalent_unit": "ft per tall unit",
+          "customer_keys": [
+            "quantity",
+            "board",
+            "finish",
+            "hardware"
+          ],
+          "indicative": true
+        }
+      ],
+      "reference_product": "IKEA METOD India 502.709.66 built-in appliance cabinet",
+      "claims": [
+        {
+          "field": "reference_width_height",
+          "value": [
+            600,
+            2000
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-tall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+            "location": "India article 502.709.66, Measurements; ventilation; Good to know"
+          }
+        },
+        {
+          "field": "depth_without_with_rail",
+          "value": [
+            590,
+            600
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-tall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+            "location": "India article 502.709.66, Measurements; ventilation; Good to know"
+          }
+        },
+        {
+          "field": "reinforced_shelf_count",
+          "value": 2,
+          "unit": "each",
+          "source": {
+            "source_id": "phase2-ikea-tall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+            "location": "India article 502.709.66, Measurements; ventilation; Good to know"
+          }
+        },
+        {
+          "field": "appliance_ventilation",
+          "value": "Air duct; specify product ventilation grille for fridge/freezer in this system",
+          "unit": null,
+          "source": {
+            "source_id": "phase2-ikea-tall",
+            "source_url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+            "location": "India article 502.709.66, Measurements; ventilation; Good to know"
+          }
+        }
+      ],
+      "reuse": [
+        "Approved net rectangular components; customer count or front area by rate scope"
+      ],
+      "pending": [
+        "Separate appliance tower vs pantry. Confirm appliance cutout/ventilation from selected appliance's instructions, reinforced shelves, load, rail/anchoring and pull-out clearance."
+      ],
+      "roles": [
+        "kitchen.appliance_vent",
+        "kitchen.reinforced_shelf",
+        "installation.suspension_rail"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Separate appliance tower vs pantry. Confirm appliance cutout/ventilation from selected appliance's instructions, reinforced shelves, load, rail/anchoring and pull-out clearance."
+      ]
+    },
+    {
+      "work_id": "furniture.tv_unit",
+      "id": "research.tv_storage.besta_90294526.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-lv_tvbelow; separate TV Unit Panel row at #q-lv_tvpanel",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [
+            "lv_tvbelow"
+          ],
+          "separate_scope": [
+            "tv wall panel"
+          ]
+        }
+      ],
+      "reference_product": "IKEA BESTÅ India 902.945.26",
+      "claims": [
+        {
+          "field": "reference_dims_w_d_h",
+          "value": [
+            1800,
+            400,
+            380
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-tv",
+            "source_url": "https://www.ikea.com/in/en/p/besta-tv-bench-white-90294526/",
+            "location": "India article 902.945.26, Measurements and installation options"
+          }
+        },
+        {
+          "field": "max_tv_on_top",
+          "value": 30,
+          "unit": "kg",
+          "source": {
+            "source_id": "phase2-ikea-tv",
+            "source_url": "https://www.ikea.com/in/en/p/besta-tv-bench-white-90294526/",
+            "location": "India article 902.945.26, Measurements and installation options"
+          }
+        },
+        {
+          "field": "support_and_cables",
+          "value": "Floor or wall configuration; wall capacity depends on material. Top cable opening is product-specific.",
+          "unit": null,
+          "source": {
+            "source_id": "phase2-ikea-tv",
+            "source_url": "https://www.ikea.com/in/en/p/besta-tv-bench-white-90294526/",
+            "location": "India article 902.945.26, Measurements and installation options"
+          }
+        }
+      ],
+      "reuse": [
+        "Front area and net rectangular component arithmetic"
+      ],
+      "pending": [
+        "Separate panel, storage and media-device fit. Confirm TV load/support, floor supports or wall fixings, cable openings, equipment ventilation and drawer configuration."
+      ],
+      "roles": [
+        "tv.cable_grommet",
+        "installation.wall_fixing",
+        "cabinet.legs"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Separate panel, storage and media-device fit. Confirm TV load/support, floor supports or wall fixings, cable openings, equipment ventilation and drawer configuration."
+      ]
+    },
+    {
+      "work_id": "furniture.crockery_unit",
+      "id": "research.crockery.glass_havsta_60529263.v1",
+      "quote": [
+        {
+          "family": "FRONT_AREA",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-dn_tall, #q-dn_base, #q-dn_wall; separate storage modules",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [
+            "dn_tall"
+          ],
+          "related_distinct_rows": [
+            "dn_base",
+            "dn_wall"
+          ]
+        }
+      ],
+      "reference_product": "IKEA HAVSTA UK 605.292.63 fixed shelf glass-door example",
+      "claims": [
+        {
+          "field": "reference_dims_w_d_h",
+          "value": [
+            810,
+            350,
+            1230
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-crockery",
+            "source_url": "https://www.ikea.com/gb/en/p/havsta-glass-door-cabinet-white-60529263/",
+            "location": "UK HAVSTA article 605.292.63, Materials, Measurements and Safety"
+          }
+        },
+        {
+          "field": "reference_shelf_load",
+          "value": 23,
+          "unit": "kg per shelf",
+          "source": {
+            "source_id": "phase2-ikea-crockery",
+            "source_url": "https://www.ikea.com/gb/en/p/havsta-glass-door-cabinet-white-60529263/",
+            "location": "UK HAVSTA article 605.292.63, Materials, Measurements and Safety"
+          }
+        },
+        {
+          "field": "glazing_detail",
+          "value": "Tempered glass product panels; verify glass and frame assembly as one exact construction.",
+          "unit": null,
+          "source": {
+            "source_id": "phase2-ikea-crockery",
+            "source_url": "https://www.ikea.com/gb/en/p/havsta-glass-door-cabinet-white-60529263/",
+            "location": "UK HAVSTA article 605.292.63, Materials, Measurements and Safety"
+          }
+        },
+        {
+          "field": "tall_quote_scope_difference",
+          "value": "Crockery description specifies a glass shutter; the displayed default specification is a general plywood/laminate description.",
+          "unit": null,
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-dn_tall; description and .q-spec",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          }
+        }
+      ],
+      "reuse": [
+        "Panel area only for approved substrates and finished cut dimensions"
+      ],
+      "pending": [
+        "Approve base, wall and tall variants separately. Confirm clearance and load for selected shelves and glass, door system, attachment and lighting."
+      ],
+      "roles": [
+        "crockery.glass",
+        "crockery.shelf_support",
+        "installation.wall_fixing"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Approve base, wall and tall variants separately. Confirm clearance and load for selected shelves and glass, door system, attachment and lighting."
+      ]
+    },
+    {
+      "work_id": "furniture.shoe_rack",
+      "id": "research.shoe_rack.tilt_or_pullout.v1",
+      "quote": [
+        {
+          "family": "SPECIALIZED",
+          "source": {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "#q-lv_shoe_pullout and #q-lv_foyer; distinct fitting and foyer cabinet",
+            "file": "sources/raw/enteriors-home.rendered.html"
+          },
+          "source_row_ids": [],
+          "related_distinct_rows": [
+            "lv_shoe_pullout",
+            "lv_foyer"
+          ],
+          "reference_amount": null,
+          "reason": "Quote builder supplies price evidence for the fitting and foyer cabinet, not a standalone shoe cabinet rate."
+        },
+        {
+          "family": "SPECIALIZED",
+          "basis": "Indicative standalone project range for a simple 900 mm shoe cabinet",
+          "reference_total_range": [
+            "12000",
+            "22000"
+          ],
+          "currency": "INR",
+          "market": "Bengaluru",
+          "reference_width_mm": 900,
+          "period": "2026-10",
+          "tax_basis": null,
+          "unit_rate": null,
+          "source": {
+            "source_id": "phase2-enteriors-shoe",
+            "source_url": "https://enteriors.in/furniture/shoe-rack-design/",
+            "location": "Worked example and indicative Bengaluru pricing"
+          }
+        }
+      ],
+      "reference_product": "IKEA BISSA India 405.302.10 tilt-out product and distinct Hettich Cargo 9217067 accessory",
+      "claims": [
+        {
+          "field": "bissa_reference_dims_w_d_h",
+          "value": [
+            490,
+            280,
+            1350
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-ikea-shoe",
+            "source_url": "https://www.ikea.com/in/en/p/bissa-shoe-cabinet-with-3-compartments-black-brown-40530210/",
+            "location": "India article 405.302.10, Safety and Measurements"
+          }
+        },
+        {
+          "field": "bissa_wall_fixing_required",
+          "value": true,
+          "unit": null,
+          "source": {
+            "source_id": "phase2-ikea-shoe",
+            "source_url": "https://www.ikea.com/in/en/p/bissa-shoe-cabinet-with-3-compartments-black-brown-40530210/",
+            "location": "India article 405.302.10, Safety and Measurements"
+          }
+        },
+        {
+          "field": "cargo_for_carcass_width",
+          "value": 600,
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-hettich-shoe",
+            "source_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+            "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories"
+          }
+        },
+        {
+          "field": "cargo_basket_dimensions_w_d",
+          "value": [
+            536,
+            500
+          ],
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-hettich-shoe",
+            "source_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+            "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories"
+          }
+        },
+        {
+          "field": "cargo_recommended_internal_height",
+          "value": 300,
+          "unit": "mm",
+          "source": {
+            "source_id": "phase2-hettich-shoe",
+            "source_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+            "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories"
+          }
+        },
+        {
+          "field": "cargo_accessory_scope",
+          "value": "Between cabinet sides; select matching runners and clamps separately",
+          "unit": null,
+          "source": {
+            "source_id": "phase2-hettich-shoe",
+            "source_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+            "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories"
+          }
+        }
+      ],
+      "reuse": [
+        "Net rectangular parts only from approved design"
+      ],
+      "pending": [
+        "Select shallow tilt-out, fixed shelves, or pull-out. Confirm usable shoe depth, size mix, ventilation and wall fixing. Set finished-work quote basis and hardware scope."
+      ],
+      "roles": [
+        "shoe.tilt_out_pivot",
+        "shoe.pullout",
+        "shoe.runner",
+        "shoe.runner_clamp",
+        "installation.wall_fixing"
+      ],
+      "compatibility_checks": [
+        "hettich.9217067.v1"
+      ],
+      "profile_revision": 1,
+      "status": "source_supported_reference",
+      "approval": {
+        "status": "designer_pending",
+        "reviewed_by": null,
+        "review_date": null,
+        "evidence": null
+      },
+      "formula_id": null,
+      "internal_required_review": [
+        "Select shallow tilt-out, fixed shelves, or pull-out. Confirm usable shoe depth, size mix, ventilation and wall fixing. Set finished-work quote basis and hardware scope."
+      ]
+    }
+  ],
+  "approved_defaults": {},
+  "approval_contract": "Add an exact work-to-profile default only after recording reviewer, review date, status and evidence."
+}

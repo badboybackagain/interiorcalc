@@ -1,0 +1,414 @@
+[
+  {
+    "id": "enteriors-home",
+    "kind": "web",
+    "url": "https://enteriors.in/calculators/home-interior-quote/",
+    "accessed_at": "2026-12-02T07:11:22.468238+00:00",
+    "final_url": "https://enteriors.in/calculators/home-interior-quote/",
+    "characters": 30346,
+    "rendered": true,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/enteriors-home.evidence.json",
+      "sources/raw/enteriors-home.html",
+      "sources/raw/enteriors-home.md",
+      "sources/raw/enteriors-home.rendered.html"
+    ]
+  },
+  {
+    "id": "enteriors-index",
+    "kind": "web",
+    "url": "https://enteriors.in/calculators/",
+    "accessed_at": "2026-12-02T07:11:25.891995+00:00",
+    "final_url": "https://enteriors.in/calculators/",
+    "characters": 3297,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/enteriors-index.evidence.json",
+      "sources/raw/enteriors-index.html",
+      "sources/raw/enteriors-index.md"
+    ]
+  },
+  {
+    "id": "enteriors-wardrobe",
+    "kind": "web",
+    "url": "https://enteriors.in/calculators/wardrobe-cost/",
+    "accessed_at": "2026-12-02T07:11:25.984059+00:00",
+    "final_url": "https://enteriors.in/calculators/wardrobe-cost/",
+    "characters": 4608,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/enteriors-wardrobe.evidence.json",
+      "sources/raw/enteriors-wardrobe.html",
+      "sources/raw/enteriors-wardrobe.md"
+    ]
+  },
+  {
+    "id": "cpwd-index",
+    "kind": "discovery",
+    "url": "https://cpwd.gov.in/Documents/cpwd_publication.aspx",
+    "accessed_at": "2026-12-02T07:11:26.082635+00:00",
+    "status": "blocked",
+    "detail": "robots.txt returned HTML",
+    "artifacts": []
+  },
+  {
+    "id": "arched-dar",
+    "kind": "discovery",
+    "url": "https://arched.ai/resources/dar",
+    "accessed_at": "2026-12-02T07:11:26.229243+00:00",
+    "final_url": "https://arched.ai/resources/dar",
+    "characters": 3672,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/arched-dar.evidence.json",
+      "sources/raw/arched-dar.html",
+      "sources/raw/arched-dar.md"
+    ],
+    "public_browser_evidence": {
+      "checked": "Public discovery index",
+      "note": "Transcription describes DAR edition and source and has Wood and PVC sub-head. Secondary discovery."
+    }
+  },
+  {
+    "id": "quickboq",
+    "kind": "discovery",
+    "url": "https://quickboq.in/",
+    "accessed_at": "2026-12-02T07:11:26.591658+00:00",
+    "final_url": "https://quickboq.in/",
+    "characters": 5794,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/quickboq.evidence.json",
+      "sources/raw/quickboq.html",
+      "sources/raw/quickboq.md"
+    ],
+    "public_browser_evidence": {
+      "checked": "Public landing page",
+      "note": "Describes CPWD DSR features. No authenticated data accessed."
+    }
+  },
+  {
+    "id": "cpwd-dar-2023",
+    "kind": "pdf",
+    "url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf",
+    "status": "blocked",
+    "detail": "robots.txt returned HTML",
+    "artifacts": [],
+    "public_browser_evidence": {
+      "checked": "Official CPWD PDF indexed page images/text",
+      "verified_pdf_pages": [
+        714,
+        715
+      ],
+      "note": "Source domain and item headers match CPWD publication. Direct automated download result tracked separately."
+    }
+  },
+  {
+    "id": "cpwd-dsr-2023",
+    "kind": "pdf",
+    "url": "https://cpwd.gov.in/Publication/DSR_Vol_1_2023.pdf",
+    "status": "blocked",
+    "detail": "robots.txt returned HTML",
+    "artifacts": [],
+    "public_browser_evidence": {
+      "checked": "Official publication URL linked in AAI tender, PDF p. 165",
+      "url": "https://www.aai.aero/system/files_force/tender/Tender_Doc_5.pdf?download=1#page=165",
+      "note": "Link provenance only. See local download status."
+    }
+  },
+  {
+    "id": "cpwd-dsr-alt",
+    "kind": "pdf",
+    "url": "https://cpwd.gov.in/WriteReadData/Publication/DSR_Vol_1_Civil.pdf",
+    "status": "blocked",
+    "detail": "robots.txt returned HTML",
+    "artifacts": []
+  },
+  {
+    "id": "cpwd-corr-01",
+    "kind": "pdf",
+    "url": "https://www.cpwd.gov.in/WriteReadData/dar/62530.pdf",
+    "status": "blocked",
+    "detail": "robots.txt returned HTML",
+    "artifacts": [],
+    "public_browser_evidence": {
+      "checked": "Official indexed notice p.1",
+      "note": "9.147.A3.1 occurs in amendment list. Full cross-edition amendment review outstanding."
+    }
+  },
+  {
+    "id": "blum-hinges",
+    "kind": "pdf",
+    "url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+    "processed_at": "2026-12-02T07:11:22.726845+00:00",
+    "mode": "offline",
+    "title_metadata": "Julius Blum GmbH, Beschlaegefabrik",
+    "total_pages": 52,
+    "sha256": "e1f4304ff0ae26b351eb8d96c213491c4870f3c99fec5bf767f27734599a5e32",
+    "selected_pages": [
+      1,
+      2,
+      35
+    ],
+    "selected_table_count": 11,
+    "extracted_characters": 4892,
+    "status": "downloaded_extracted",
+    "artifacts": [
+      "sources/raw/blum-hinges.pages.json",
+      "sources/raw/blum-hinges.pdf"
+    ]
+  },
+  {
+    "id": "blum-planning",
+    "kind": "manufacturer",
+    "url": "https://publications.blum.com/2022/catalogue/id/706/",
+    "accessed_at": "2026-12-02T07:11:27.681749+00:00",
+    "final_url": "https://publications.blum.com/2022/catalogue/id/706/",
+    "characters": 1466,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/blum-planning.evidence.json",
+      "sources/raw/blum-planning.html",
+      "sources/raw/blum-planning.md"
+    ]
+  },
+  {
+    "id": "blum-110",
+    "kind": "manufacturer",
+    "url": "https://publications.blum.com/2024/catalogue/en/76/",
+    "accessed_at": "2026-12-02T07:11:28.476829+00:00",
+    "final_url": "https://publications.blum.com/2024/catalogue/en/76/",
+    "characters": 3109,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/blum-110.evidence.json",
+      "sources/raw/blum-110.html",
+      "sources/raw/blum-110.md"
+    ]
+  },
+  {
+    "id": "greenply-jansathi",
+    "kind": "manufacturer",
+    "url": "https://www.greenply.com/product/plywood-blockboard/jansathi-mr-plywood",
+    "accessed_at": "2026-12-02T07:11:28.666146+00:00",
+    "final_url": "https://www.greenply.com/product/plywood-blockboard/jansathi-mr-plywood",
+    "characters": 4823,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/greenply-jansathi.evidence.json",
+      "sources/raw/greenply-jansathi.html",
+      "sources/raw/greenply-jansathi.md"
+    ]
+  },
+  {
+    "id": "greenply-brochure",
+    "kind": "pdf",
+    "url": "https://www.greenply.com/flipbook/examples/example-assets/books/GreenPly-Corporate-All-Plywood-%26-Blockboard-Brochure-J8235.pdf",
+    "processed_at": "2026-12-02T07:11:24.700692+00:00",
+    "mode": "offline",
+    "title_metadata": "GreenPly-Corporate-All-Plywood & Blockboard-Brochure-J8235",
+    "total_pages": 19,
+    "sha256": "77af74ad08595c11eae41d7b5c3c1586eaa9aa9ed27afce769fab98e8fdd0a5c",
+    "selected_pages": [
+      1,
+      2,
+      13
+    ],
+    "selected_table_count": 2,
+    "extracted_characters": 2019,
+    "status": "downloaded_extracted",
+    "artifacts": [
+      "sources/raw/greenply-brochure.pages.json",
+      "sources/raw/greenply-brochure.pdf"
+    ]
+  },
+  {
+    "id": "hettich-amari",
+    "kind": "manufacturer",
+    "url": "https://shop.hettich.com/pl_EN/Further-products/Fitting-systems-for-interior-design/Amari-200-shelf-system/Amari-200-wardrobe-rail-supports-type-A/p/9132970",
+    "accessed_at": "2026-12-02T07:11:29.069381+00:00",
+    "final_url": "https://shop.hettich.com/pl_EN/Further-products/Fitting-systems-for-interior-design/Amari-200-shelf-system/Amari-200-wardrobe-rail-supports-type-A/p/9132970",
+    "characters": 4250,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/hettich-amari.evidence.json",
+      "sources/raw/hettich-amari.html",
+      "sources/raw/hettich-amari.md"
+    ]
+  },
+  {
+    "id": "hettich-guide",
+    "kind": "pdf",
+    "url": "https://www.hettich.com/fileadmin/Media_Center/Catalogue/Hettich_Product_Guide_2022_HAU.pdf",
+    "processed_at": "2026-12-02T07:11:26.211858+00:00",
+    "mode": "offline",
+    "title_metadata": "",
+    "total_pages": 64,
+    "sha256": "5611146963dfc8d6e44c20812323a28729d8172427cb3bd8b89878af605618f5",
+    "selected_pages": [
+      1,
+      2,
+      55
+    ],
+    "selected_table_count": 3,
+    "extracted_characters": 2907,
+    "status": "downloaded_extracted",
+    "artifacts": [
+      "sources/raw/hettich-guide.pages.json",
+      "sources/raw/hettich-guide.pdf"
+    ]
+  },
+  {
+    "id": "cabinet-drafter",
+    "url": "https://github.com/andyseubert/cabinet-drafter",
+    "kind": "repo",
+    "status": "cloned_and_reviewed",
+    "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+    "licence": "MIT",
+    "licence_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/LICENSE",
+    "local_path": "sources/repositories/cabinet-drafter"
+  },
+  {
+    "id": "WoodworkingShop",
+    "url": "https://github.com/RajwanYair/WoodworkingShop",
+    "kind": "repo",
+    "status": "cloned_and_reviewed",
+    "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+    "licence": "MIT",
+    "licence_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/LICENSE",
+    "local_path": "sources/repositories/WoodworkingShop"
+  },
+  {
+    "id": "panelizer",
+    "url": "https://github.com/pelletier197/panelizer",
+    "kind": "repo",
+    "status": "cloned_and_reviewed",
+    "commit": "5c6b91d6b338ab2d447d36883720592188c1f737",
+    "licence": "MIT",
+    "licence_url": "https://github.com/pelletier197/panelizer/blob/5c6b91d6b338ab2d447d36883720592188c1f737/LICENSE",
+    "local_path": "sources/repositories/panelizer"
+  },
+  {
+    "id": "Universal_DIY",
+    "url": "https://github.com/universal-simulation-ltd/Universal_DIY",
+    "kind": "repo",
+    "status": "cloned_and_reviewed",
+    "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+    "licence": "AGPL-3.0-or-later WITH repository application-store additional permission",
+    "licence_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/LICENSE",
+    "local_path": "sources/repositories/Universal_DIY"
+  },
+  {
+    "id": "arpa-thin-hpl",
+    "kind": "pdf",
+    "url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+    "status": "blocked",
+    "detail": "404 Client Error: Not Found for url: https://formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+    "artifacts": [],
+    "public_browser_evidence": {
+      "checked": "Manufacturer-branded PDF indexed page 24, preconditioning and balance",
+      "note": "Local URL redirected and returned HTTP 404. A separate Formica product guide was downloaded."
+    }
+  },
+  {
+    "id": "arched-91661",
+    "kind": "discovery",
+    "url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-166-1",
+    "accessed_at": "2026-12-02T07:11:30.646484+00:00",
+    "final_url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-166-1",
+    "characters": 3470,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/arched-91661.evidence.json",
+      "sources/raw/arched-91661.html",
+      "sources/raw/arched-91661.md"
+    ]
+  },
+  {
+    "id": "arched-9167",
+    "kind": "discovery",
+    "url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-167",
+    "accessed_at": "2026-12-02T07:11:30.735164+00:00",
+    "final_url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-167",
+    "characters": 3468,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/arched-9167.evidence.json",
+      "sources/raw/arched-9167.html",
+      "sources/raw/arched-9167.md"
+    ]
+  },
+  {
+    "id": "arched-9168",
+    "kind": "discovery",
+    "url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-168",
+    "accessed_at": "2026-12-02T07:11:30.882788+00:00",
+    "final_url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-168",
+    "characters": 3788,
+    "rendered": false,
+    "browser_error": null,
+    "status": "verified_local",
+    "artifacts": [
+      "sources/raw/arched-9168.evidence.json",
+      "sources/raw/arched-9168.html",
+      "sources/raw/arched-9168.md"
+    ]
+  },
+  {
+    "id": "formica-backer",
+    "kind": "manufacturer",
+    "url": "https://www.formica.com/campaigns/backing-sheets",
+    "accessed_at": "2026-12-02T07:11:30.997626+00:00",
+    "status": "blocked",
+    "detail": "404 Client Error: Not Found for url: https://formica.com/en-us/campaigns/backing-sheets",
+    "artifacts": [],
+    "public_browser_evidence": {
+      "checked": "Indexed manufacturer catalogue page for Formica 991",
+      "note": "Direct HTML 404. Use downloaded product guide page 23 for SKUs."
+    }
+  },
+  {
+    "id": "formica-guide",
+    "kind": "pdf",
+    "url": "https://business.formica.com/b2b/b2bCOSI/EVL_ENG.pdf",
+    "processed_at": "2026-12-02T07:11:29.967164+00:00",
+    "mode": "offline",
+    "title_metadata": "",
+    "total_pages": 31,
+    "sha256": "68a386dcad057569739873ecccb017ad653059963a7c9b5e620f6ff3829185fb",
+    "selected_pages": [
+      1,
+      2,
+      23
+    ],
+    "selected_table_count": 11,
+    "extracted_characters": 4537,
+    "status": "downloaded_extracted",
+    "artifacts": [
+      "sources/raw/formica-guide.pages.json",
+      "sources/raw/formica-guide.pdf"
+    ]
+  }
+]

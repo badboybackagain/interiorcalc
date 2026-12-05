@@ -1,0 +1,365 @@
+{
+  "standard": "https://json-schema.org/draft/2020-12/schema",
+  "row_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "material_id",
+      "category",
+      "brand",
+      "grade",
+      "thickness",
+      "dimensions",
+      "purchase_unit",
+      "pack_size",
+      "rate",
+      "currency",
+      "effective_from",
+      "rate_revision",
+      "active"
+    ],
+    "properties": {
+      "material_id": {
+        "type": "string",
+        "minLength": 1
+      },
+      "category": {
+        "type": "string",
+        "minLength": 1
+      },
+      "brand": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "grade": {
+        "anyOf": [
+          {
+            "type": "string",
+            "minLength": 1
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "thickness": {
+        "anyOf": [
+          {
+            "type": "object",
+            "required": [
+              "value",
+              "unit"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "value": {
+                "anyOf": [
+                  {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"
+                  }
+                ]
+              },
+              "unit": {
+                "enum": [
+                  "mm",
+                  "cm",
+                  "m",
+                  "in",
+                  "ft"
+                ]
+              }
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "dimensions": {
+        "anyOf": [
+          {
+            "type": "null"
+          },
+          {
+            "type": "object",
+            "minProperties": 1,
+            "additionalProperties": false,
+            "properties": {
+              "length": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "enum": [
+                      "mm",
+                      "cm",
+                      "m",
+                      "in",
+                      "ft"
+                    ]
+                  }
+                }
+              },
+              "width": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "enum": [
+                      "mm",
+                      "cm",
+                      "m",
+                      "in",
+                      "ft"
+                    ]
+                  }
+                }
+              },
+              "height": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "enum": [
+                      "mm",
+                      "cm",
+                      "m",
+                      "in",
+                      "ft"
+                    ]
+                  }
+                }
+              },
+              "depth": {
+                "type": "object",
+                "required": [
+                  "value",
+                  "unit"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "value": {
+                    "anyOf": [
+                      {
+                        "type": "number",
+                        "exclusiveMinimum": 0
+                      },
+                      {
+                        "type": "string",
+                        "pattern": "^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"
+                      }
+                    ]
+                  },
+                  "unit": {
+                    "enum": [
+                      "mm",
+                      "cm",
+                      "m",
+                      "in",
+                      "ft"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        ]
+      },
+      "purchase_unit": {
+        "enum": [
+          "mm",
+          "cm",
+          "m",
+          "in",
+          "ft",
+          "mm2",
+          "m2",
+          "ft2",
+          "each",
+          "package",
+          "sheet",
+          "roll",
+          "bag",
+          "carton",
+          "kg",
+          "l",
+          "us_gal",
+          "person-hour",
+          "person-day"
+        ]
+      },
+      "pack_size": {
+        "type": "object",
+        "required": [
+          "value",
+          "unit"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "value": {
+            "anyOf": [
+              {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              {
+                "type": "string",
+                "pattern": "^(?:[1-9][0-9]*(?:\\.[0-9]+)?|0\\.[0-9]*[1-9][0-9]*)$"
+              }
+            ]
+          },
+          "unit": {
+            "enum": [
+              "mm",
+              "cm",
+              "m",
+              "in",
+              "ft",
+              "mm2",
+              "m2",
+              "ft2",
+              "each",
+              "package",
+              "sheet",
+              "roll",
+              "bag",
+              "carton",
+              "kg",
+              "l",
+              "us_gal",
+              "person-hour",
+              "person-day"
+            ]
+          }
+        }
+      },
+      "rate": {
+        "anyOf": [
+          {
+            "type": "number",
+            "minimum": 0
+          },
+          {
+            "type": "string",
+            "pattern": "^[0-9]+(?:\\.[0-9]+)?$"
+          }
+        ]
+      },
+      "currency": {
+        "type": "string",
+        "pattern": "^[A-Z]{3}$"
+      },
+      "effective_from": {
+        "type": "string",
+        "format": "date"
+      },
+      "effective_to": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date"
+      },
+      "rate_revision": {
+        "type": "integer",
+        "minimum": 1
+      },
+      "active": {
+        "type": "boolean"
+      },
+      "source_record_id": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  },
+  "identity": [
+    "material_id",
+    "rate_revision"
+  ],
+  "amount_basis": "Rate per purchase_unit. Tag pack content quantity with its own compatible unit.",
+  "missing_data": "Null is supported for unknown descriptive brand, grade and dimensions only. An unknown rate is a staging error, not zero.",
+  "stage_policy": "Record source row and validation errors. Active is the upstream supplier status, not quotation approval.",
+  "validation_entry": "scripts/material_pricing.py::validate_import",
+  "example_fixture": "sources/fixtures/phase3-fixture.json#/material_import",
+  "role_mapping": {
+    "required": [
+      "work_id",
+      "role_id",
+      "material_id",
+      "status"
+    ],
+    "status_values": [
+      "approved",
+      "candidate",
+      "unresolved"
+    ],
+    "approval_required": [
+      "approved_by",
+      "approved_at",
+      "evidence"
+    ],
+    "revision_policy": "Bind material identity and selected immutable price revision independently."
+  },
+  "schema_version": "3.0.0"
+}

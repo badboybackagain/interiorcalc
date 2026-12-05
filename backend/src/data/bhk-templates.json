@@ -1,0 +1,40 @@
+{
+  "assumptions": [
+    "Indicative estimate for the listed rooms and services. Site measurements and final scope may change the price.",
+    "Wardrobes, TV storage, the ceiling and cleaning use archived quantity defaults.",
+    "Kitchen run, wall dimensions and door opening, and electrical point count are synthetic development assumptions."
+  ],
+  "properties": {
+    "1-bhk": { "name": "1 BHK", "rooms": ["living", "kitchen", "primary"] },
+    "2-bhk": { "name": "2 BHK", "rooms": ["living", "kitchen", "primary", "bedroom-2"] },
+    "3-bhk": { "name": "3 BHK", "rooms": ["living", "kitchen", "primary", "bedroom-2", "bedroom-3"] },
+    "4-bhk": { "name": "4 BHK", "rooms": ["living", "kitchen", "primary", "bedroom-2", "bedroom-3", "bedroom-4"] }
+  },
+  "rooms": {
+    "living": { "name": "Living room", "scopes": { "tv-wall": "tv", "ceiling": "ceiling", "paint-wall": "painting", "electrical": "electrical" } },
+    "kitchen": { "name": "Kitchen", "scopes": { "base-cabinet-run": "kitchen" } },
+    "primary": { "name": "Primary bedroom", "bedroom": true, "scopes": { "wardrobe-wall": "primary-wardrobe" } },
+    "bedroom-2": { "name": "Bedroom 2", "bedroom": true, "scopes": { "wardrobe-wall": "second-wardrobe" } },
+    "bedroom-3": { "name": "Bedroom 3", "bedroom": true, "scopes": { "wardrobe-wall": "third-wardrobe" } },
+    "bedroom-4": { "name": "Bedroom 4", "bedroom": true, "scopes": { "wardrobe-wall": "fourth-wardrobe" } },
+    "whole-property": { "name": "Whole property", "scopes": { "final-clean": "cleaning" } }
+  },
+  "services": {
+    "tv": { "clientOfferId": "bhk.tv", "offerId": "demo.tv", "archived": "lv_tvbelow", "name": "TV storage" },
+    "ceiling": { "clientOfferId": "bhk.ceiling", "offerId": "demo.catalogue.lv_falseceiling.standard", "archived": "lv_falseceiling", "name": "Living room false ceiling" },
+    "primary-wardrobe": { "clientOfferId": "bhk.primary-wardrobe", "offerId": "demo.wardrobe-mr", "archived": "mb_wardrobe", "name": "Hinged wardrobe" },
+    "second-wardrobe": { "clientOfferId": "bhk.second-wardrobe", "offerId": "demo.catalogue.b2_wardrobe.standard", "archived": "b2_wardrobe", "name": "Hinged wardrobe" },
+    "third-wardrobe": { "clientOfferId": "bhk.third-wardrobe", "offerId": "demo.catalogue.b3_wardrobe.standard", "archived": "b3_wardrobe", "name": "Hinged wardrobe" },
+    "fourth-wardrobe": { "clientOfferId": "bhk.fourth-wardrobe", "offerId": "demo.catalogue.kd_wardrobe.standard", "archived": "kd_wardrobe", "name": "Hinged wardrobe" },
+    "cleaning": { "clientOfferId": "bhk.cleaning", "offerId": "demo.cleaning", "archived": "ot_cleaning", "name": "Deep cleaning" },
+    "kitchen": { "clientOfferId": "bhk.kitchen", "offerId": "demo.kitchen", "workCode": "kitchen.base", "formula": "work.running_length.v1", "name": "Kitchen base cabinetry",
+      "inputs": { "length": { "value": "13", "unit": "ft" }, "quantity": 1 } },
+    "painting": { "clientOfferId": "bhk.painting", "offerId": "demo.wall-paint", "workCode": "finish.paint_wall", "formula": "work.net_wall_area.v1", "name": "Interior wall painting",
+      "inputs": { "width": { "value": "10", "unit": "ft" }, "height": { "value": "8", "unit": "ft" },
+        "openings": [{ "width": { "value": "3", "unit": "ft" }, "height": { "value": "7", "unit": "ft" } }], "quantity": 1 } },
+    "electrical": { "clientOfferId": "bhk.electrical", "offerId": "demo.electrical", "workCode": "services.electrical", "formula": "work.per_unit.v1", "name": "Electrical points",
+      "inputs": { "quantity": 4 } }
+  }
+}
+
+

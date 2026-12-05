@@ -1,0 +1,392 @@
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/client"
+}
+
+datasource db {
+  provider  = "postgresql"
+}
+
+enum Origin {
+  RESEARCH
+  DEMO
+  CLIENT
+}
+
+enum RateStatus {
+  DRAFT
+  PUBLISHED
+  RETIRED
+}
+
+enum Strategy {
+  APPROVED_WORK_RATE
+  COMPONENT_RATE
+  BOM_COST_PLUS
+}
+
+enum Purpose {
+  FINISHED_WORK
+  MATERIAL_PURCHASE
+  MATERIAL_CONTRIBUTION
+  LABOUR
+  INSTALLATION
+  ACCESSORY
+  SERVICE
+}
+
+model PropertyType {
+  id       String    @id
+  name     String
+  active   Boolean   @default(true)
+  projects Project[]
+}
+
+model RoomType {
+  id             String              @id
+  name           String
+  active         Boolean             @default(true)
+  configurations WorkConfiguration[]
+  rooms          ProjectRoom[]
+}
+
+model WorkCategory {
+  id    String @id
+  name  String
+  works Work[]
+}
+
+model Work {
+  id             String                @id
+  name           String
+  active         Boolean               @default(true)
+  categoryId     String
+  category       WorkCategory          @relation(fields: [categoryId], references: [id])
+  configurations WorkConfiguration[]
+  offers         Offer[]
+  profiles       ConstructionProfile[]
+
+  @@index([categoryId])
+}
+
+model Formula {
+  id          String @id
+  family      String
+  revision    Int
+  definition  Json
+  offers      Offer[]
+  profiles    ConstructionProfile[]
+}
+
+model WorkConfiguration {
+  id         String    @id
+  workId     String
+  roomTypeId String
+  family     String
+  reference  Json
+  work       Work      @relation(fields: [workId], references: [id])
+  roomType   RoomType  @relation(fields: [roomTypeId], references: [id])
+  offers     Offer[]
+
+  @@index([roomTypeId, workId])
+}
+
+model MaterialCategory {
+  id        String     @id
+  name      String
+  materials Material[]
+}
+
+model Brand {
+  id        String     @id
+  name      String
+  materials Material[]
+}
+
+model Material {
+  id          String            @id
+  name        String
+  categoryId  String
+  brandId     String?
+  aliases     String[]          @default([])
+  active      Boolean           @default(true)
+  origin      Origin
+  provenance  Json?
+  category    MaterialCategory  @relation(fields: [categoryId], references: [id])
+  brand       Brand?            @relation(fields: [brandId], references: [id])
+  variants    MaterialVariant[]
+
+  @@index([categoryId, active])
+}
+
+model MaterialVariant {
+  id            String                @id
+  materialId    String
+  name          String
+  grade         String?
+  purchaseUnit  String?
+  specifications Json
+  active        Boolean               @default(true)
+  material      Material              @relation(fields: [materialId], references: [id])
+  roleBindings  MaterialRoleBinding[]
+  offers        Offer[]
+  finishes      Offer[]               @relation("OfferFinish")
+  rates         Rate[]
+
+  @@index([materialId])
+}
+
+model MaterialRole {
+  id       String                @id
+  name     String
+  contract Json
+  bindings MaterialRoleBinding[]
+}
+
+model MaterialRoleBinding {
+  roleId     String
+  variantId  String
+  origin     Origin
+  approvedBy String?
+  evidence   Json?
+  role       MaterialRole    @relation(fields: [roleId], references: [id])
+  variant    MaterialVariant @relation(fields: [variantId], references: [id])
+
+  @@id([roleId, variantId])
+}
+
+model Offer {
+  id              String             @id
+  workId          String
+  configurationId String?
+  formulaId       String
+  variantCode     String
+  materialId      String?
+  finishId        String?
+  name            String
+  strategy        Strategy
+  purpose         Purpose
+  required        String[]
+  publicInclusions String[]           @default([])
+  includes        String[]
+  active          Boolean            @default(true)
+  origin          Origin
+  work            Work               @relation(fields: [workId], references: [id])
+  configuration   WorkConfiguration? @relation(fields: [configurationId], references: [id])
+  formula         Formula            @relation(fields: [formulaId], references: [id])
+  material        MaterialVariant?   @relation(fields: [materialId], references: [id])
+  finish          MaterialVariant?   @relation("OfferFinish", fields: [finishId], references: [id])
+  rates           Rate[]
+  assets          AssetOffer[]
+  recipes         PricingRecipe[]
+
+  @@index([workId, active])
+}
+
+model Rate {
+  id         String            @id
+  offerId    String?
+  materialId String?
+  purpose    Purpose
+  strategy   Strategy?
+  resourceId String?
+  offer      Offer?            @relation(fields: [offerId], references: [id])
+  material   MaterialVariant?  @relation(fields: [materialId], references: [id])
+  revisions  RateRevision[]
+
+  @@index([offerId, purpose])
+  @@index([materialId, purpose])
+}
+
+model RateRevision {
+  id               String       @id
+  rateId           String
+  revision         Int
+  amount           Decimal      @db.Decimal(20, 6)
+  unit             String
+  currency         String       @db.Char(3)
+  taxBasis         String       @default("exclusive")
+  status           RateStatus   @default(DRAFT)
+  origin           Origin
+  active           Boolean      @default(true)
+  approvedBy       String?
+  approvedOn       DateTime?    @db.Date
+  approvalEvidence String?
+  effectiveFrom    DateTime     @db.Date
+  effectiveTo      DateTime?    @db.Date
+  includes         String[]     @default([])
+  provenance       Json?
+  rate             Rate         @relation(fields: [rateId], references: [id])
+  dependencies     RateDependency[] @relation("DerivedRevision")
+  dependents       RateDependency[] @relation("SourceRevision")
+  quotationLines   QuotationLine[]
+
+  @@unique([rateId, revision])
+  @@index([rateId, status, effectiveFrom, effectiveTo])
+}
+
+model RateDependency {
+  derivedId String
+  sourceId  String
+  derived   RateRevision @relation("DerivedRevision", fields: [derivedId], references: [id])
+  source    RateRevision @relation("SourceRevision", fields: [sourceId], references: [id])
+
+  @@id([derivedId, sourceId])
+  @@index([sourceId])
+}
+
+model PricingRecipe {
+  id         String              @id
+  offerId    String
+  revision   Int
+  definition Json
+  offer      Offer               @relation(fields: [offerId], references: [id])
+  terms      PricingRecipeTerm[]
+
+  @@unique([offerId, revision])
+}
+
+model PricingRecipeTerm {
+  recipeId   String
+  resourceId String
+  rateCode   String
+  purpose    Purpose
+  quantity   Decimal       @db.Decimal(20, 8)
+  unit       String
+  recipe     PricingRecipe @relation(fields: [recipeId], references: [id])
+
+  @@id([recipeId, resourceId])
+  @@index([rateCode])
+}
+
+model ConstructionProfile {
+  id        String  @id
+  workId    String
+  formulaId String?
+  work      Work    @relation(fields: [workId], references: [id])
+  formula   Formula? @relation(fields: [formulaId], references: [id])
+  revisions ConstructionProfileRevision[]
+}
+
+model ConstructionProfileRevision {
+  profileId  String
+  revision   Int
+  definition Json
+  origin     Origin
+  approvedBy String?
+  profile    ConstructionProfile @relation(fields: [profileId], references: [id])
+
+  @@id([profileId, revision])
+}
+
+model Project {
+  id             String       @id @default(uuid())
+  ownerId        String?      @db.Uuid
+  propertyTypeId String
+  origin         Origin
+  currency       String       @db.Char(3)
+  commercial     Json
+  propertyType   PropertyType @relation(fields: [propertyTypeId], references: [id])
+  rooms          ProjectRoom[]
+  quotes         Quotation[]
+
+  @@index([ownerId])
+}
+
+model ProjectRoom {
+  id         String    @id @default(uuid())
+  projectId  String
+  roomTypeId String
+  name       String
+  project    Project   @relation(fields: [projectId], references: [id])
+  roomType   RoomType  @relation(fields: [roomTypeId], references: [id])
+  assets     WorkAsset[]
+
+  @@index([projectId])
+}
+
+model WorkAsset {
+  id            String       @id @default(uuid())
+  roomId        String
+  label         String
+  scopeKey      String
+  fabrication   Json?
+  room          ProjectRoom  @relation(fields: [roomId], references: [id])
+  offers        AssetOffer[]
+
+  @@unique([roomId, scopeKey])
+}
+
+model AssetOffer {
+  assetId String
+  offerId String
+  asset   WorkAsset @relation(fields: [assetId], references: [id])
+  offer   Offer     @relation(fields: [offerId], references: [id])
+
+  @@id([assetId, offerId])
+}
+
+model Quotation {
+  id        String  @id @default(uuid())
+  projectId String
+  createdAt DateTime @default(now())
+  project   Project  @relation(fields: [projectId], references: [id])
+  snapshot  QuotationSnapshot?
+  lines     QuotationLine[]
+  history   QuotationStatusEvent[]
+
+  @@index([projectId, createdAt])
+}
+
+model QuotationSnapshot {
+  quoteId       String    @id
+  engineVersion String
+  frozen        Json
+  quote         Quotation @relation(fields: [quoteId], references: [id])
+}
+
+model QuotationLine {
+  quoteId        String
+  lineId         String
+  rateRevisionId String
+  detail         Json
+  quote          Quotation   @relation(fields: [quoteId], references: [id])
+  rate           RateRevision @relation(fields: [rateRevisionId], references: [id])
+
+  @@id([quoteId, lineId])
+}
+
+model QuotationStatusEvent {
+  id        String    @id @default(uuid())
+  quoteId   String
+  status    String
+  actorId   String?   @db.Uuid
+  createdAt DateTime  @default(now())
+  quote     Quotation @relation(fields: [quoteId], references: [id])
+
+  @@index([quoteId, createdAt])
+}
+
+model Admin {
+  userId String  @id @db.Uuid
+  role   String
+  active Boolean @default(true)
+}
+
+model AuditEvent {
+  id        String   @id @default(uuid())
+  actorId   String   @db.Uuid
+  action    String
+  targetId  String
+  detail    Json
+  createdAt DateTime @default(now())
+
+  @@index([targetId, createdAt])
+}
+
+model AppSetting {
+  key   String @id
+  value Json
+}
+
+

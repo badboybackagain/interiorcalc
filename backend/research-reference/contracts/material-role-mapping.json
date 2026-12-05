@@ -1,0 +1,774 @@
+{
+  "schema_version": "3.0.0",
+  "roles": [
+    {
+      "role_id": "plywood.carcass",
+      "description": "box and shelf substrate",
+      "legacy_record": {
+        "id": "plywood.carcass",
+        "role": "box and shelf substrate",
+        "candidate": "MR plywood for dry use",
+        "thickness_input": "carcass_mm",
+        "stock_unit": "sheet",
+        "sources": [
+          {
+            "source_id": "greenply-jansathi",
+            "source_url": "https://www.greenply.com/product/plywood-blockboard/jansathi-mr-plywood",
+            "location": "Jansathi MR plywood product page, thickness and IS 303"
+          },
+          {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "Master Bedroom / Hinged Wardrobe row"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "plywood.partition",
+      "description": "vertical divider substrate",
+      "legacy_record": {
+        "id": "plywood.partition",
+        "role": "vertical divider substrate",
+        "candidate": "Confirm matching board grade and thickness",
+        "thickness_input": "partition_mm",
+        "stock_unit": "sheet",
+        "sources": [
+          {
+            "source_id": "WoodworkingShop",
+            "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+            "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+            "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+            "function": "_generateParts",
+            "file": "src/engine/geometry/parts.ts"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "plywood.back",
+      "description": "structural backing of applied profile",
+      "legacy_record": {
+        "id": "plywood.back",
+        "role": "structural backing of applied profile",
+        "candidate": "Grade and SKU pending; 6 mm fixture input",
+        "thickness_input": "back_mm",
+        "stock_unit": "sheet",
+        "sources": [
+          {
+            "source_id": "cabinet-drafter",
+            "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+            "location": "index.html L1904-L1910, buildParts",
+            "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+            "function": "buildParts",
+            "file": "index.html"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "plywood.shutter",
+      "description": "door substrate, dry room",
+      "legacy_record": {
+        "id": "plywood.shutter",
+        "role": "door substrate, dry room",
+        "candidate": "18 mm MR is competitor reference; verify actual thickness",
+        "thickness_input": "shutter_mm",
+        "stock_unit": "sheet",
+        "sources": [
+          {
+            "source_id": "enteriors-home",
+            "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+            "location": "Master Bedroom / Hinged Wardrobe row"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "hpl.decorative",
+      "description": "shutter decorative face",
+      "legacy_record": {
+        "id": "hpl.decorative",
+        "role": "shutter decorative face",
+        "candidate": "Approve SKU and thickness with matched substrate and backer",
+        "stock_unit": "sheet",
+        "sources": [
+          {
+            "source_id": "arpa-thin-hpl",
+            "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+            "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+          },
+          {
+            "source_id": "formica-guide",
+            "source_url": "https://business.formica.com/b2b/b2bCOSI/EVL_ENG.pdf#page=23",
+            "location": "Formica National Product Guide, October 2026, printed and PDF p. 23, Backing Sheets compatibility chart"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "hpl.balancing",
+      "description": "shutter reverse face",
+      "legacy_record": {
+        "id": "hpl.balancing",
+        "role": "shutter reverse face",
+        "candidate": "Approve system with front and substrate",
+        "stock_unit": "sheet",
+        "sources": [
+          {
+            "source_id": "arpa-thin-hpl",
+            "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+            "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+          },
+          {
+            "source_id": "formica-guide",
+            "source_url": "https://business.formica.com/b2b/b2bCOSI/EVL_ENG.pdf#page=23",
+            "location": "Formica National Product Guide, October 2026, printed and PDF p. 23, Backing Sheets compatibility chart"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "edge.pvc",
+      "description": "shutter edge finish",
+      "legacy_record": {
+        "id": "edge.pvc",
+        "role": "shutter edge finish",
+        "candidate": "PVC, width/thickness depend on selected shutter build-up",
+        "stock_unit": "m",
+        "sources": [
+          {
+            "source_id": "cpwd-dar-2023",
+            "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+            "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "hinge.concealed",
+      "description": "hinge plus compatible plate",
+      "legacy_record": {
+        "id": "hinge.concealed",
+        "role": "hinge plus compatible plate",
+        "candidate": "Verify exact overlay and finished door load",
+        "stock_unit": "each",
+        "sources": [
+          {
+            "source_id": "blum-hinges",
+            "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+            "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "rail.oval_30x15",
+      "description": "hanging rail and matched supports",
+      "legacy_record": {
+        "id": "rail.oval_30x15",
+        "role": "hanging rail and matched supports",
+        "candidate": "Hettich Amari type A compatibility example",
+        "stock_unit": "each",
+        "sources": [
+          {
+            "source_id": "hettich-amari",
+            "source_url": "https://shop.hettich.com/pl_EN/Further-products/Fitting-systems-for-interior-design/Amari-200-shelf-system/Amari-200-wardrobe-rail-supports-type-A/p/9132970",
+            "location": "Product 9132970, product details"
+          }
+        ]
+      },
+      "sku_bindings": [],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "sliding.runner_kit",
+      "sku_bindings": [
+        {
+          "manufacturer": "Hettich",
+          "manufacturer_sku": "9275787",
+          "sell_unit": "each",
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "compatibility_rule_id": "hettich.9275787.v1",
+          "sources": [
+            {
+              "source_id": "phase2-hettich-topline",
+              "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+              "location": "Set comprises; Technical details; Essential accessories"
+            }
+          ],
+          "prior_status": "technical_reference_only"
+        }
+      ],
+      "profile_refs": [
+        "research.sliding.topline_xl_9275787.v1"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "sliding.track_profile",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.sliding.topline_xl_9275787.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "sliding.soft_close_kit",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.sliding.topline_xl_9275787.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "loft.lift_mechanism",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.loft.lift_up_hk_top.v1",
+        "research.kitchen_wall.metod_20271019.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "loft.front_fixing",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.loft.lift_up_hk_top.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "installation.wall_fixing",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.loft.lift_up_hk_top.v1",
+        "research.kitchen_wall.metod_20271019.v1",
+        "research.tv_storage.besta_90294526.v1",
+        "research.crockery.glass_havsta_60529263.v1",
+        "research.shoe_rack.tilt_or_pullout.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "cabinet.legs",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.kitchen_base.metod_90270889.v1",
+        "research.tv_storage.besta_90294526.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "cabinet.plinth",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.kitchen_base.metod_90270889.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "installation.suspension_rail",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.kitchen_base.metod_90270889.v1",
+        "research.kitchen_wall.metod_20271019.v1",
+        "research.kitchen_tall.metod_appliance_50270966.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "cabinet.countertop",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.kitchen_base.metod_90270889.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "kitchen.appliance_vent",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.kitchen_tall.metod_appliance_50270966.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "kitchen.reinforced_shelf",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.kitchen_tall.metod_appliance_50270966.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "tv.cable_grommet",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.tv_storage.besta_90294526.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "crockery.glass",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.crockery.glass_havsta_60529263.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "crockery.shelf_support",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.crockery.glass_havsta_60529263.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "shoe.tilt_out_pivot",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.shoe_rack.tilt_or_pullout.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "shoe.pullout",
+      "sku_bindings": [
+        {
+          "manufacturer": "Hettich",
+          "manufacturer_sku": "9217067",
+          "sell_unit": "each",
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "compatibility_rule_id": "hettich.9217067.v1",
+          "sources": [
+            {
+              "source_id": "phase2-hettich-shoe",
+              "source_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+              "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories"
+            }
+          ],
+          "prior_status": "technical_reference_only"
+        }
+      ],
+      "profile_refs": [
+        "research.shoe_rack.tilt_or_pullout.v1"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "shoe.runner",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.shoe_rack.tilt_or_pullout.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "shoe.runner_clamp",
+      "sku_bindings": [],
+      "profile_refs": [
+        "research.shoe_rack.tilt_or_pullout.v1"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "paint.wall_topcoat",
+      "sku_bindings": [
+        {
+          "work_id": "finish.paint_wall",
+          "role_id": "paint.wall_topcoat",
+          "catalogue_product": "Asian Paints Royale Luxury Emulsion (archived PIS)",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-paint-royale",
+              "url": "https://www.asianpaints.com/content/dam/asianpaints/website/products/pis-files-2/royale-luxury-emulsion.pdf",
+              "location": "Royale Luxury Emulsion PIS p. 1, masonry application coverage and packs"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "finish.paint_wall"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "paint.primer",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.paint_wall",
+        "finish.paint_ceiling"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "paint.putty",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.paint_wall"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "paint.ceiling_topcoat",
+      "sku_bindings": [
+        {
+          "work_id": "finish.paint_ceiling",
+          "role_id": "paint.ceiling_topcoat",
+          "catalogue_product": "Benjamin Moore N508 US-market ceiling paint",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-ceiling-paint",
+              "url": "https://media.benjaminmoore.com/WebServices/prod/FinalProductAssets/production/SellSheets/Waterborne_Ceiling_Paint_Sell_Sheet_SB.pdf",
+              "location": "N508 ceiling paint sell sheet p. 1, approximate gallon coverage at film thickness"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "finish.paint_ceiling"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "wallpaper.roll",
+      "sku_bindings": [
+        {
+          "work_id": "finish.wallpaper",
+          "role_id": "wallpaper.roll",
+          "catalogue_product": "York Synchronized Wallpaper",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-york-wallpaper",
+              "url": "https://www.yorkwallcoverings.com/products/synchronized-wallpaper",
+              "location": "Product dimensions and straight match repeat"
+            },
+            {
+              "source_id": "phase3-york-install",
+              "url": "https://yorkwallcoverings.com/pages/installation-guide",
+              "location": "Preparation, trimming and pattern match"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "finish.wallpaper"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "wallpaper.adhesive",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.wallpaper"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "floor.tile_carton",
+      "sku_bindings": [
+        {
+          "work_id": "finish.flooring",
+          "role_id": "floor.tile_carton",
+          "catalogue_product": "Orientbell 10201",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-orientbell-tile",
+              "url": "https://www.orientbell.com/10201",
+              "location": "SKU 10201 other details, tile dimensions and box area"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "finish.flooring"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "floor.adhesive",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.flooring"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "floor.grout",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.flooring"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "skirting.piece",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.skirting"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "ceiling.gypsum_board",
+      "sku_bindings": [
+        {
+          "work_id": "finish.false_ceiling.gypsum",
+          "role_id": "ceiling.gypsum_board",
+          "catalogue_product": "Gyproc Gypboard Plain PB01",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-gyproc-plain",
+              "url": "https://www.gyproc.in/pdf/PB01_Gypboard%C2%AE%20Plain.pdf",
+              "location": "PB01 technical width, length and thickness table"
+            },
+            {
+              "source_id": "phase3-gyproc-ceilings",
+              "url": "https://www.gyproc.in/professionals/false-ceiling-solutions",
+              "location": "Ceiling systems and differences"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "finish.false_ceiling.gypsum"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "ceiling.suspension_system",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.false_ceiling.gypsum",
+        "finish.false_ceiling.pop"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "ceiling.jointing",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.false_ceiling.gypsum"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "ceiling.pop",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.false_ceiling.pop"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "wall_panelling.panel",
+      "sku_bindings": [
+        {
+          "work_id": "finish.wall_panelling",
+          "role_id": "wall_panelling.panel",
+          "catalogue_product": "WoodUpp Akupanel 240 × 60 cm",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-woodupp",
+              "url": "https://woodupp.com/wp-content/uploads/2025/01/Akupanel-Datasheet.pdf",
+              "location": "Akupanel technical sizes and mounting, PDF p. 6"
+            },
+            {
+              "source_id": "phase3-woodupp-product",
+              "url": "https://woodupp.com/products/akupanel-acoustic-panel-colored-oxide-grey-black-felt-240-x-60-cm",
+              "location": "Akupanel 240 × 60 cm product and installation notes"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "finish.wall_panelling"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "wall_panelling.fixings",
+      "sku_bindings": [],
+      "work_ids": [
+        "finish.wall_panelling"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "electrical.mechanism",
+      "sku_bindings": [
+        {
+          "work_id": "services.electrical",
+          "role_id": "electrical.mechanism",
+          "catalogue_product": "Legrand Allzy 681100",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-legrand",
+              "url": "https://cdn.legrand.co.in/legrand/public/PDF/downloads/switches-and-accessories/new/allzy.pdf",
+              "location": "Allzy India catalogue p. 16, 681100 module and pack hierarchy"
+            },
+            {
+              "source_id": "phase3-legrand-product",
+              "url": "https://shop.legrand.co.in/allzy-1-way-6a-switch",
+              "location": "Allzy 6 A single-pole one-way module, official shop"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "services.electrical"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "electrical.box_plate",
+      "sku_bindings": [],
+      "work_ids": [
+        "services.electrical"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "electrical.cable_conduit",
+      "sku_bindings": [],
+      "work_ids": [
+        "services.electrical"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "partition.glass_pane",
+      "sku_bindings": [
+        {
+          "work_id": "partition.glass",
+          "role_id": "partition.glass_pane",
+          "catalogue_product": "Saint-Gobain Clipper Sleek",
+          "material_id": null,
+          "price_sku": null,
+          "rate_ref": null,
+          "status": "candidate",
+          "sources": [
+            {
+              "source_id": "phase3-sgg-sleek",
+              "url": "https://in.saint-gobain-glass.com/hardware-solutions/clipper-modular-glass-partitions/sg-clipper-sleek",
+              "location": "Sleek profile product data and glass thickness limit"
+            }
+          ]
+        }
+      ],
+      "work_ids": [
+        "partition.glass"
+      ],
+      "mapping_status": "candidate"
+    },
+    {
+      "role_id": "partition.track_profile",
+      "sku_bindings": [],
+      "work_ids": [
+        "partition.glass"
+      ],
+      "mapping_status": "unresolved"
+    },
+    {
+      "role_id": "partition.hardware",
+      "sku_bindings": [],
+      "work_ids": [
+        "partition.glass"
+      ],
+      "mapping_status": "unresolved"
+    }
+  ],
+  "binding_fields": {
+    "work_id": "optional specific work",
+    "profile_id": "optional exact revision",
+    "role_id": "material, hardware, labour or installation role",
+    "material_variant_id": "exact approved variant",
+    "vendor_sku": "purchase identity",
+    "price_sku": "rate book identity",
+    "unit": [
+      "mm",
+      "cm",
+      "m",
+      "in",
+      "ft",
+      "mm2",
+      "m2",
+      "ft2",
+      "each",
+      "package",
+      "sheet",
+      "kg",
+      "l",
+      "person-hour",
+      "person-day"
+    ],
+    "quantity_basis": [
+      "approved_gross",
+      "gross_stock",
+      "bom_line"
+    ],
+    "stock_format": "sheet dimensions or package count where appropriate",
+    "rate_ref": {
+      "id": "rate record id",
+      "revision": "immutable positive integer"
+    }
+  },
+  "approval_policy": "Resolve an exact approved role/variant/SKU/unit binding. Null means unresolved.",
+  "import_contract": "master/material-import-schema.json",
+  "binding_states": [
+    "candidate",
+    "unresolved",
+    "approved"
+  ],
+  "approved_client_bindings": []
+}

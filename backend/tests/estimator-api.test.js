@@ -1,0 +1,113 @@
+import request from "supertest";
+import { expect, test, vi } from "vitest";
+import { createApp } from "../src/app.js";
+import defaults from "../src/data/estimator-defaults.json" with { type: "json" };
+import { estimatorKey, validateConfiguration } from "../src/estimator-config.js";
+import { httpError } from "../src/repository.js";
+
+const actor = "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa";
+const cfg = { superAdminUserId: actor, allowDemo: true, localApi: true, allowedOrigins: [] };
+const logger = { info() {}, error() {} };
+const identity = async req => {
+  if (req.get("authorization") === "Bearer admin-test") return actor;
+  throw httpError(401, "Authentication is required");
+};
+const selected = { propertyTypeId: "1-bhk", scopeId: "kitchen-wardrobes", packageId: "essential", locationId: "pune" };
+
+test("public options describe all nine properties, packages and locations without pricing or private configuration", async () => {
+  const price = vi.fn();
+  const app = createApp({ cfg, logger, identity, repo: { settings: async () => ({}), estimatePricing: price } });
+  const { body: { data } } = await request(app).get("/api/v1/estimates/options").expect(200);
+  expect(data.properties.map(property => property.name)).toEqual([
+    "1 BHK", "2 BHK", "3 BHK", "4 BHK & Above", "Villa", "Bungalow", "Penthouse", "Office", "Retail",
+  ]);
+  expect(data.properties.find(item => item.id === "office").scopes.map(scope => scope.id)).toEqual(["full-space", "specific-areas"]);
+  expect(data.properties.find(item => item.id === "villa").scopes.map(scope => scope.id))
+    .toEqual(["full-home", "kitchen-wardrobes", "specific-rooms"]);
+  expect(data.packages.map(item => item.name)).toEqual(["Essential", "Premium", "Luxury"]);
+  expect(data.locations.map(item => item.name)).toEqual(["Pune", "Mumbai", "Elsewhere in India"]);
+  expect(JSON.stringify(data)).not.toMatch(/"(?:rate|minimum|maximum|total|multiplier|amount|offers|inputs|configuration|tax|range)"\s*:/i);
+  expect(price).not.toHaveBeenCalled();
+});
+
+test("public pricing guide returns aggregate ranges only and leaves incomplete combinations unavailable", async () => {
+  const settings = { [estimatorKey]: { revision: 1, configuration: defaults } };
+  const estimatePricing = vi.fn(async (_keys, _date, select) => ({ template: select(settings), offers: [], rates: [] }));
+  const app = createApp({ cfg, logger, identity, repo: { estimatePricing } });
+  const { body: { data }, headers } = await request(app).get("/api/v1/estimates/guide").expect(200);
+  expect(headers["cache-control"]).toBe("no-store");
+  expect(data.demo).toBe(true);
+  expect(data.properties.map(property => property.id)).toEqual(Object.keys(defaults.properties));
+  expect(data.properties.find(property => property.id === "1-bhk").locations.pune.essential)
+    .toMatchObject({ status: "unavailable", minimum: null, maximum: null, rooms: [] });
+  expect(JSON.stringify(data)).not.toMatch(/"(?:rate|amount|offers|inputs|formula|configuration|tax|range|snapshot|recipe)"\s*:/i);
+  expect(estimatePricing).toHaveBeenCalledTimes(1);
+});
+
+test("public guide does not evaluate synthetic pricing when development pricing is disabled", async () => {
+  const settings = { [estimatorKey]: { revision: 1, configuration: defaults } };
+  let selected;
+  const estimatePricing = vi.fn(async (_keys, _date, select) => {
+    selected = select(settings);
+    return { template: selected, offers: [], rates: [] };
+  });
+  const app = createApp({ cfg: { ...cfg, allowDemo: false }, logger, identity, repo: { estimatePricing } });
+  const { body: { data } } = await request(app).get("/api/v1/estimates/guide").expect(200);
+  expect(data.demo).toBe(true);
+  expect(selected.scopes).toEqual([]);
+  expect(data.properties.flatMap(property => Object.values(property.locations).flatMap(Object.values))
+    .every(estimate => estimate.status === "unavailable" && estimate.minimum === null && estimate.maximum === null)).toBe(true);
+});
+
+test("legacy and revised previews require Super Admin before input validation or selling-price lookup", async () => {
+  const repo = { bhkPricing: vi.fn(), estimatePricing: vi.fn(), previewData: vi.fn(), quoteData: vi.fn() };
+  const app = createApp({ cfg, logger, identity, repo });
+  for (const path of ["/estimates/preview", "/admin/estimator/preview", "/calculations/preview", "/quotations/preview"]) {
+    await request(app).post("/api/v1" + path).send(selected).expect(401);
+  }
+  for (const fn of Object.values(repo)) expect(fn).not.toHaveBeenCalled();
+});
+
+test("protected estimation validates selected IDs and rejects customer supplied price and contact fields", async () => {
+  const estimatePricing = vi.fn(async (_keys, _date, select) => ({ template: select({}), offers: [], rates: [] }));
+  const app = createApp({ cfg, logger, identity, repo: { estimatePricing } });
+  const preview = body => request(app).post("/api/v1/admin/estimator/preview").set("Authorization", "Bearer admin-test").send(body);
+  for (const key of ["discount", "amount", "contact", "tax", "measurements"]) await preview({ ...selected, [key]: 0 }).expect(400);
+  expect(estimatePricing).not.toHaveBeenCalled();
+  await preview({ ...selected, propertyTypeId: "office" }).expect(422);
+  await preview({ ...selected, scopeId: "specific-rooms", roomIds: ["kitchen", "kitchen"] }).expect(422);
+  await preview({ ...selected, scopeId: "specific-rooms", roomIds: ["reception"] }).expect(422);
+  await preview({ ...selected, roomIds: ["kitchen"] }).expect(422);
+  const { body: { data } } = await preview({ ...selected, scopeId: "specific-rooms", roomIds: ["kitchen"] }).expect(200);
+  expect(data).toMatchObject({ status: "incomplete", minimum: null, maximum: null });
+  expect(data.rooms.map(room => room.id)).toEqual(["kitchen"]);
+});
+
+test("legacy template edits do not change or invalidate a published revised estimator layout", async () => {
+  const configuration = structuredClone(defaults);
+  configuration.properties["1-bhk"].measurements = {
+    "primary:wardrobe-wall": { width: { value: 9, unit: "ft" }, height: { value: 7, unit: "ft" }, quantity: 1 },
+  };
+  const settings = {
+    [estimatorKey]: { revision: 1, configuration },
+    "bhk-template:1-bhk": { rooms: ["living", "kitchen", "bedroom-2"] },
+  };
+  const estimatePricing = async (_keys, _date, select) => ({ template: select(settings), offers: [], rates: [] });
+  const app = createApp({ cfg, logger, identity, repo: { estimatePricing, settings: async () => settings } });
+  const options = await request(app).get("/api/v1/estimates/options").expect(200);
+  expect(options.body.data.properties[0].rooms.map(room => room.id)).toEqual(["living", "kitchen", "primary"]);
+  await request(app).post("/api/v1/admin/estimator/preview").set("Authorization", "Bearer admin-test")
+    .send({ ...selected, scopeId: "specific-rooms", roomIds: ["primary"] }).expect(200);
+});
+
+test.each([["finish.paint_wall"], ["kitchen.base"]])("the kitchen and wardrobes bundle requires both categories (%j)", workCode => {
+  const configuration = structuredClone(defaults);
+  configuration.scopes["kitchen-wardrobes"].workCodes = [workCode];
+  expect(() => validateConfiguration(configuration)).toThrow(/kitchen and wardrobe/i);
+});
+
+test("fixed public BHK types retain their compatible baseline layout", () => {
+  const configuration = structuredClone(defaults);
+  configuration.properties["1-bhk"].baseBhk = "4-bhk";
+  expect(() => validateConfiguration(configuration)).toThrow(/BHK layout/i);
+});

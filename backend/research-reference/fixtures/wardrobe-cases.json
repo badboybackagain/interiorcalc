@@ -1,0 +1,306 @@
+[
+  {
+    "id": "paired_two_bay",
+    "inputs": {
+      "width_mm": 1200,
+      "height_mm": 2100,
+      "box_depth_mm": 560,
+      "carcass_mm": 18,
+      "back_mm": 6,
+      "shutter_mm": 18,
+      "partition_mm": 18,
+      "bay_widths_mm": [
+        582,
+        564
+      ],
+      "shelves": [
+        {
+          "bay": 0,
+          "qty": 3,
+          "depth_mm": 530,
+          "total_clearance_mm": 2
+        }
+      ],
+      "partition_depth_mm": 530,
+      "doors": 2,
+      "side_reveal_mm": 2,
+      "end_reveal_mm": 2,
+      "meeting_gap_mm": 2,
+      "hinges_per_leaf": [
+        5,
+        5
+      ],
+      "handles_per_leaf": 1,
+      "optional_accessories": {
+        "wardrobe_rail": 1,
+        "sensor_light": 1
+      }
+    },
+    "expected": {
+      "front_m2": 2.52,
+      "bom": {
+        "side": {
+          "qty": 2,
+          "dimensions_mm": [
+            2100,
+            560
+          ]
+        },
+        "top_bottom": {
+          "qty": 2,
+          "dimensions_mm": [
+            1164,
+            560
+          ]
+        },
+        "back": {
+          "qty": 1,
+          "dimensions_mm": [
+            1200,
+            2100
+          ]
+        },
+        "partition": {
+          "qty": 1,
+          "dimensions_mm": [
+            2064,
+            530
+          ]
+        },
+        "shelf_1": {
+          "qty": 3,
+          "dimensions_mm": [
+            580,
+            530
+          ]
+        },
+        "shutter": {
+          "qty": 2,
+          "dimensions_mm": [
+            2096,
+            597
+          ]
+        },
+        "hinge": {
+          "qty": 10
+        },
+        "plate": {
+          "qty": 10
+        },
+        "handle": {
+          "qty": 2
+        },
+        "decorative_hpl": {
+          "qty": 2.502624
+        },
+        "balancing_hpl": {
+          "qty": 2.502624
+        },
+        "shutter_edge": {
+          "qty": 10.772
+        },
+        "labour": {
+          "qty": null
+        },
+        "plywood_order": {
+          "qty": null
+        },
+        "wardrobe_rail": {
+          "qty": 1
+        },
+        "sensor_light": {
+          "qty": 1
+        }
+      },
+      "box_plus_back_depth_mm": 566
+    }
+  },
+  {
+    "id": "single_bay_without_approved_hardware",
+    "inputs": {
+      "width_mm": 600,
+      "height_mm": 1800,
+      "box_depth_mm": 550,
+      "carcass_mm": 18,
+      "back_mm": 6,
+      "shutter_mm": 18,
+      "partition_mm": 18,
+      "bay_widths_mm": [
+        564
+      ],
+      "shelves": [],
+      "doors": 1,
+      "side_reveal_mm": 2,
+      "end_reveal_mm": 2,
+      "meeting_gap_mm": 0,
+      "optional_accessories": {}
+    },
+    "expected": {
+      "front_m2": 1.08,
+      "bom": {
+        "side": {
+          "qty": 2
+        },
+        "top_bottom": {
+          "dimensions_mm": [
+            564,
+            550
+          ]
+        },
+        "back": {
+          "dimensions_mm": [
+            600,
+            1800
+          ]
+        },
+        "partition": {
+          "qty": 0
+        },
+        "shutter": {
+          "dimensions_mm": [
+            1796,
+            596
+          ]
+        },
+        "hinge": {
+          "qty": null
+        },
+        "plate": {
+          "qty": null
+        },
+        "handle": {
+          "qty": null
+        },
+        "shutter_edge": {
+          "qty": 4.784
+        }
+      }
+    }
+  },
+  {
+    "id": "invalid_bay_geometry",
+    "base": "paired_two_bay",
+    "override": {
+      "bay_widths_mm": [
+        582,
+        565
+      ]
+    },
+    "error": "Bay widths"
+  },
+  {
+    "id": "nonpositive_leaf",
+    "base": "single_bay_without_approved_hardware",
+    "override": {
+      "side_reveal_mm": 300
+    },
+    "error": "Shutter dimensions"
+  },
+  {
+    "id": "invalid_hinge_count",
+    "base": "paired_two_bay",
+    "override": {
+      "hinges_per_leaf": [
+        5
+      ]
+    },
+    "error": "one positive integer"
+  },
+  {
+    "id": "enteriors_wardrobe_worked_example",
+    "operation": "enteriors_quote",
+    "inputs": {
+      "width_ft": 8,
+      "height_ft": 7,
+      "rate_inr_per_ft2": 1400,
+      "fittings_inr": 0,
+      "gst_fraction": 0.18
+    },
+    "expected": {
+      "area_ft2": 56,
+      "subtotal_inr": 78400,
+      "gst_inr": 14112,
+      "total_inr": 92512
+    }
+  },
+  {
+    "id": "cpwd_shutter_basis",
+    "operation": "cpwd_shutter",
+    "inputs": {
+      "width_m": 1.1,
+      "height_m": 2
+    },
+    "expected": {
+      "net_m2": 2.2,
+      "board_m2": 2.31,
+      "edge_m": 6.2,
+      "carpenter_days": 0.4,
+      "beldar_days": 0.4
+    }
+  },
+  {
+    "id": "approved_labour_and_cut_plan",
+    "base": "single_bay_without_approved_hardware",
+    "override": {
+      "approved_labour": [
+        {
+          "operation": "shop",
+          "qty": 4,
+          "hours_per_unit": 0.5
+        },
+        {
+          "operation": "fit",
+          "qty": 2,
+          "hours_per_unit": 1.25
+        }
+      ],
+      "approved_stock_plan": {
+        "plywood.carcass@18mm": {
+          "sheets": 2,
+          "length_mm": 2440,
+          "width_mm": 1220,
+          "reusable_offcut_m2": 2
+        },
+        "plywood.back@6mm": {
+          "sheets": 1,
+          "length_mm": 2440,
+          "width_mm": 1220,
+          "reusable_offcut_m2": 1.5
+        },
+        "plywood.shutter@18mm": {
+          "sheets": 1,
+          "length_mm": 2440,
+          "width_mm": 1220,
+          "reusable_offcut_m2": 1.5
+        }
+      }
+    },
+    "expected": {
+      "bom": {
+        "labour": {
+          "qty": 4.5
+        },
+        "plywood_order": {
+          "qty": 4
+        },
+        "wastage": {
+          "qty": 2.156384
+        }
+      },
+      "stock_plan_by_role": {
+        "plywood.carcass@18mm": {
+          "unallocated_m2": 3.3532,
+          "reusable_offcut_m2": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "reject_underfunded_stock_plan",
+    "base": "single_bay_without_approved_hardware",
+    "override": {
+      "approved_stock_plan": {}
+    },
+    "error": "Cover every net plywood stock role"
+  }
+]

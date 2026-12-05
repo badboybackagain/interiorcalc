@@ -1,0 +1,911 @@
+{
+  "inputs": {
+    "customer": [
+      {
+        "id": "overall_wall_width_height",
+        "unit": "mm",
+        "use": "Site measure at multiple points and establish available clearance",
+        "sources": [
+          {
+            "source_id": "enteriors-wardrobe",
+            "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+            "location": "Size and doors; Rates behind the calculator; default estimate"
+          }
+        ]
+      },
+      {
+        "id": "available_depth_and_swing",
+        "unit": "mm",
+        "use": "Record door swing, skirting, obstructions and wall access",
+        "sources": [
+          {
+            "source_id": "enteriors-wardrobe",
+            "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+            "location": "Size and doors; Rates behind the calculator; default estimate"
+          }
+        ]
+      },
+      {
+        "id": "doors_layout_finish_accessories",
+        "unit": "selection",
+        "use": "Door count, wardrobe uses and internal fit-out preferences",
+        "sources": [
+          {
+            "source_id": "enteriors-wardrobe",
+            "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+            "location": "Size and doors; Rates behind the calculator; default estimate"
+          }
+        ]
+      }
+    ],
+    "fabrication": [
+      {
+        "ids": [
+          "width_mm",
+          "height_mm",
+          "box_depth_mm",
+          "carcass_mm",
+          "partition_mm",
+          "back_mm",
+          "shutter_mm"
+        ],
+        "unit": "mm",
+        "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+        "formula_ids": [
+          "sides",
+          "top_bottom",
+          "applied_back",
+          "partition"
+        ]
+      },
+      {
+        "ids": [
+          "bay_widths_mm",
+          "partition_depth_mm",
+          "shelves"
+        ],
+        "unit": "mm, count and bay index",
+        "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+        "formula_ids": [
+          "bay_width_check",
+          "bay_shelf"
+        ]
+      },
+      {
+        "ids": [
+          "doors",
+          "side_reveal_mm",
+          "end_reveal_mm",
+          "meeting_gap_mm"
+        ],
+        "unit": "each, mm",
+        "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+        "formula_ids": [
+          "shutter_leaf"
+        ]
+      },
+      {
+        "ids": [
+          "hinges_per_leaf",
+          "handles_per_leaf",
+          "optional_accessories"
+        ],
+        "unit": "each",
+        "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+        "formula_ids": [
+          "hinges_and_plates",
+          "pulls"
+        ]
+      },
+      {
+        "ids": [
+          "approved_labour",
+          "approved_stock_plan"
+        ],
+        "unit": "operation unit, person-hour, mm, m2, sheet",
+        "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+        "formula_ids": [
+          "approved_labour_hours",
+          "nesting_wastage"
+        ]
+      }
+    ]
+  },
+  "bom_template": [
+    {
+      "id": "side",
+      "unit": "each",
+      "formula_ids": [
+        "sides",
+        "board_net"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "top_bottom",
+      "unit": "each",
+      "formula_ids": [
+        "top_bottom",
+        "board_net"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "back",
+      "unit": "each",
+      "formula_ids": [
+        "applied_back",
+        "board_net"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "partition",
+      "unit": "each",
+      "formula_ids": [
+        "partition",
+        "board_net"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "shelf",
+      "unit": "each",
+      "formula_ids": [
+        "bay_shelf",
+        "board_net"
+      ],
+      "status": "calculated",
+      "pending": "One row per shelf group; IDs are shelf_1, shelf_2, etc."
+    },
+    {
+      "id": "shutter",
+      "unit": "each",
+      "formula_ids": [
+        "shutter_leaf",
+        "board_net"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "decorative_hpl",
+      "unit": "m2",
+      "formula_ids": [
+        "finished_surface_laminate"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "balancing_hpl",
+      "unit": "m2",
+      "formula_ids": [
+        "finished_surface_laminate"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "shutter_edge",
+      "unit": "m",
+      "formula_ids": [
+        "shutter_edge_band"
+      ],
+      "status": "calculated"
+    },
+    {
+      "id": "hinge",
+      "unit": "each",
+      "formula_ids": [
+        "hinges_and_plates"
+      ],
+      "status": "approved_quantity_input"
+    },
+    {
+      "id": "plate",
+      "unit": "each",
+      "formula_ids": [
+        "hinges_and_plates"
+      ],
+      "status": "approved_quantity_input"
+    },
+    {
+      "id": "handle",
+      "unit": "each",
+      "formula_ids": [
+        "pulls"
+      ],
+      "status": "approved_quantity_input"
+    },
+    {
+      "id": "carcass_finish",
+      "unit": "m2",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+    },
+    {
+      "id": "carcass_edge",
+      "unit": "m",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Specify each exposed edge and edging treatment."
+    },
+    {
+      "id": "shelf_supports",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Specify fixed joinery or pin/cleat SKU and approved support count."
+    },
+    {
+      "id": "carcass_fasteners",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+    },
+    {
+      "id": "hinge_fasteners",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Use exact hinge and mounting-plate fixing schedule."
+    },
+    {
+      "id": "wall_fixing",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Confirm substrate, fixing points and anti-tip requirements."
+    },
+    {
+      "id": "plinth_or_levelers",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Specify site support and adjustability."
+    },
+    {
+      "id": "adhesive",
+      "unit": "kg",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+    },
+    {
+      "id": "rail_supports",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Select rail and manufacturer-approved end and intermediate supports."
+    },
+    {
+      "id": "labour",
+      "unit": "person-hour",
+      "formula_ids": [
+        "approved_labour_hours"
+      ],
+      "status": "designer_input_required",
+      "pending": "Use an approved shop/site operation schedule. CPWD references remain item-specific."
+    },
+    {
+      "id": "plywood_order",
+      "unit": "sheet",
+      "formula_ids": [
+        "nesting_wastage"
+      ],
+      "status": "designer_input_required",
+      "pending": "Group by SKU, thickness and grain; nest with trim, kerf and reusable offcuts."
+    },
+    {
+      "id": "hpl_order",
+      "unit": "sheet",
+      "formula_ids": [],
+      "status": "designer_input_required",
+      "pending": "Nest decorative and balancing materials by SKU and pattern direction."
+    },
+    {
+      "id": "wastage",
+      "unit": "m2",
+      "formula_ids": [
+        "nesting_wastage"
+      ],
+      "status": "designer_input_required",
+      "pending": "Use a verified cut plan and account for reusable offcuts separately."
+    },
+    {
+      "id": "wardrobe_rail",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "trouser_pullout",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "jewellery_drawer",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "internal_drawers",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "shoe_insert",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "sensor_light",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "mirror",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "pull_down_hanger",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "tie_belt_organiser",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    },
+    {
+      "id": "lock_or_safe",
+      "unit": "each",
+      "formula_ids": [],
+      "status": "selectable"
+    }
+  ],
+  "material-mapping": [
+    {
+      "id": "plywood.carcass",
+      "role": "box and shelf substrate",
+      "candidate": "MR plywood for dry use",
+      "thickness_input": "carcass_mm",
+      "stock_unit": "sheet",
+      "sources": [
+        {
+          "source_id": "greenply-jansathi",
+          "source_url": "https://www.greenply.com/product/plywood-blockboard/jansathi-mr-plywood",
+          "location": "Jansathi MR plywood product page, thickness and IS 303"
+        },
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "Master Bedroom / Hinged Wardrobe row"
+        }
+      ]
+    },
+    {
+      "id": "plywood.partition",
+      "role": "vertical divider substrate",
+      "candidate": "Confirm matching board grade and thickness",
+      "thickness_input": "partition_mm",
+      "stock_unit": "sheet",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        }
+      ]
+    },
+    {
+      "id": "plywood.back",
+      "role": "structural backing of applied profile",
+      "candidate": "Grade and SKU pending; 6 mm fixture input",
+      "thickness_input": "back_mm",
+      "stock_unit": "sheet",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "plywood.shutter",
+      "role": "door substrate, dry room",
+      "candidate": "18 mm MR is competitor reference; verify actual thickness",
+      "thickness_input": "shutter_mm",
+      "stock_unit": "sheet",
+      "sources": [
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "Master Bedroom / Hinged Wardrobe row"
+        }
+      ]
+    },
+    {
+      "id": "hpl.decorative",
+      "role": "shutter decorative face",
+      "candidate": "Approve SKU and thickness with matched substrate and backer",
+      "stock_unit": "sheet",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "formica-guide",
+          "source_url": "https://business.formica.com/b2b/b2bCOSI/EVL_ENG.pdf#page=23",
+          "location": "Formica National Product Guide, October 2026, printed and PDF p. 23, Backing Sheets compatibility chart"
+        }
+      ]
+    },
+    {
+      "id": "hpl.balancing",
+      "role": "shutter reverse face",
+      "candidate": "Approve system with front and substrate",
+      "stock_unit": "sheet",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "formica-guide",
+          "source_url": "https://business.formica.com/b2b/b2bCOSI/EVL_ENG.pdf#page=23",
+          "location": "Formica National Product Guide, October 2026, printed and PDF p. 23, Backing Sheets compatibility chart"
+        }
+      ]
+    },
+    {
+      "id": "edge.pvc",
+      "role": "shutter edge finish",
+      "candidate": "PVC, width/thickness depend on selected shutter build-up",
+      "stock_unit": "m",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        }
+      ]
+    },
+    {
+      "id": "hinge.concealed",
+      "role": "hinge plus compatible plate",
+      "candidate": "Verify exact overlay and finished door load",
+      "stock_unit": "each",
+      "sources": [
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        }
+      ]
+    },
+    {
+      "id": "rail.oval_30x15",
+      "role": "hanging rail and matched supports",
+      "candidate": "Hettich Amari type A compatibility example",
+      "stock_unit": "each",
+      "sources": [
+        {
+          "source_id": "hettich-amari",
+          "source_url": "https://shop.hettich.com/pl_EN/Further-products/Fitting-systems-for-interior-design/Amari-200-shelf-system/Amari-200-wardrobe-rail-supports-type-A/p/9132970",
+          "location": "Product 9132970, product details"
+        }
+      ]
+    }
+  ],
+  "compatibility-rules": [
+    {
+      "id": "dry_mr",
+      "status": "designer_pending",
+      "rule": "Approve grade for the substrate exposure and actual board thickness",
+      "sources": [
+        {
+          "source_id": "greenply-jansathi",
+          "source_url": "https://www.greenply.com/product/plywood-blockboard/jansathi-mr-plywood",
+          "location": "Jansathi MR plywood product page, thickness and IS 303"
+        }
+      ]
+    },
+    {
+      "id": "hinge_selection",
+      "status": "designer_pending",
+      "rule": "Check total finished leaf weight, height, width, drilling, plate, overlay/reveal, swing and interference. Manufacturer chart uses 600 mm standard reference width.",
+      "sources": [
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "blum-110",
+          "source_url": "https://publications.blum.com/2024/catalogue/en/76/",
+          "location": "2024/2025 catalogue, printed p. 76, standard application order information"
+        }
+      ]
+    },
+    {
+      "id": "laminate_balance",
+      "status": "designer_pending",
+      "rule": "Match decorative face and balancing back with specified conditioning, adhesive and substrate.",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        }
+      ]
+    },
+    {
+      "id": "rail_support",
+      "status": "designer_pending",
+      "rule": "Amari Type A is for 30 × 15 mm tube profile; validate cut-length deductions, load, span and intermediate support for actual SKU.",
+      "sources": [
+        {
+          "source_id": "hettich-amari",
+          "source_url": "https://shop.hettich.com/pl_EN/Further-products/Fitting-systems-for-interior-design/Amari-200-shelf-system/Amari-200-wardrobe-rail-supports-type-A/p/9132970",
+          "location": "Product 9132970, product details"
+        }
+      ]
+    },
+    {
+      "id": "fit_and_sag",
+      "status": "designer_pending",
+      "rule": "Validate usable shelf span, load, support and vertical stacking independently of panel fit.",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        }
+      ]
+    },
+    {
+      "id": "accessory_clearance",
+      "status": "designer_pending",
+      "rule": "Validate selected fittings inside clear bay including hinge protrusion, door swing, cable route and outlet access.",
+      "sources": [
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "enteriors-wardrobe",
+          "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+          "location": "Size and doors; Rates behind the calculator; default estimate"
+        }
+      ]
+    }
+  ],
+  "unresolved-conflicts": [
+    {
+      "id": "back_geometry",
+      "type": "construction_conflict",
+      "status": "candidate_selected_shop_pending",
+      "resolution": "Candidate uses full W × H applied back. Inset, relieved and grooved backs need separate profiles.",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/dimensions.ts#L19-L33",
+          "location": "src/engine/geometry/dimensions.ts L19-L33, computeDimensions",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "computeDimensions",
+          "file": "src/engine/geometry/dimensions.ts"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    },
+    {
+      "id": "top_construction",
+      "type": "construction_conflict",
+      "status": "candidate_selected_shop_pending",
+      "resolution": "Use full top and bottom in this candidate. Cabinet Drafter's top stretchers and ladder base belong to its own build.",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "internal_geometry",
+      "type": "construction_conflict",
+      "status": "designer_pending",
+      "resolution": "Approve clear bay widths, partition-to-top/bottom joints, shelf depths, support and any fixed mid-shelf. Reference models use different setbacks and fixed-shelf policies.",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "door_gaps_hardware",
+      "type": "construction_conflict",
+      "status": "designer_pending",
+      "resolution": "Cabinet Drafter frameless reveals and WoodworkingShop face-frame dimensions apply to different mounting geometries. Approve overlay, bore, reveal, SKU and hinges per leaf from actual door weight.",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1709-L1714",
+          "location": "index.html L1709-L1714, frontRect",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "frontRect",
+          "file": "index.html"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/cabinet-door.ts#L117-L151",
+          "location": "src/engine/geometry/cabinet-door.ts L117-L151, calculateCabinetDoor",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "calculateCabinetDoor",
+          "file": "src/engine/geometry/cabinet-door.ts"
+        },
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        }
+      ]
+    },
+    {
+      "id": "cpwd_scope",
+      "type": "material_labour_conflict",
+      "status": "benchmark_only",
+      "resolution": "19 mm factory-prelaminated BWP and cement-bonded shelf coefficients represent scheduled items. Approve actual shop/site labour and laminate/plywood cuts.",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=714",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, printed p. 705 / PDF p. 714, item 9.166.1"
+        },
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "Master Bedroom / Hinged Wardrobe row"
+        }
+      ]
+    },
+    {
+      "id": "competing_price_bases",
+      "type": "price_scope_difference",
+      "status": "reference_only",
+      "resolution": "Enteriors publishes different prices for two calculators with different setups. Keep both with city/date/scope. Use project rate inputs after validation.",
+      "sources": [
+        {
+          "source_id": "enteriors-wardrobe",
+          "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+          "location": "Size and doors; Rates behind the calculator; default estimate"
+        },
+        {
+          "source_id": "enteriors-home",
+          "source_url": "https://enteriors.in/calculators/home-interior-quote/",
+          "location": "FAQ: How is each line priced?; quote builder section"
+        }
+      ]
+    },
+    {
+      "id": "purchase_and_waste",
+      "type": "missing_shop_data",
+      "status": "designer_pending",
+      "resolution": "Approve stock formats, grain, trim, kerf, spare policy and offcut credit. CPWD 5% applies only to cited scheduled analyses.",
+      "sources": [
+        {
+          "source_id": "panelizer",
+          "source_url": "https://github.com/pelletier197/panelizer/blob/5c6b91d6b338ab2d447d36883720592188c1f737/src/lib/nesting.ts#L249-L353",
+          "location": "src/lib/nesting.ts L249-L353, generateCutlist; usedArea",
+          "commit": "5c6b91d6b338ab2d447d36883720592188c1f737",
+          "function": "generateCutlist; usedArea",
+          "file": "src/lib/nesting.ts"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        }
+      ]
+    },
+    {
+      "id": "finish_and_support_schedule",
+      "type": "missing_shop_data",
+      "status": "designer_pending",
+      "resolution": "Confirm back grade/thickness, edge build-up, face finish schedule, fasteners, plinth or levelers, wall fixing, rail support and accessory recipes.",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        }
+      ]
+    },
+    {
+      "id": "official_editions",
+      "type": "source_access_gap",
+      "status": "open",
+      "resolution": "Check official CPWD DSR and DAR files and correction slips when direct access is available. Keep current public reference results versioned.",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, printed p. 706 / PDF p. 715, item 9.167"
+        }
+      ]
+    }
+  ],
+  "expansion_queue": [
+    {
+      "id": "wardrobe.sliding",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "wardrobe.loft",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "kitchen.base",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "kitchen.wall",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "kitchen.tall",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.tv_unit",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.bed",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.study_table",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.dressing_unit",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.crockery_unit",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.pooja_unit",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "furniture.shoe_rack",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "finish.wall_panelling",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "finish.false_ceiling",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "finish.painting",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "finish.flooring",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "services.electrical",
+      "status": "queued_after_hinged_review"
+    },
+    {
+      "id": "partition.glass",
+      "status": "queued_after_hinged_review"
+    }
+  ]
+}

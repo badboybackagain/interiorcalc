@@ -1,0 +1,211 @@
+{
+  "schema_version": "3.0.0",
+  "records": [
+    {
+      "id": "scope_and_customer_inputs",
+      "status": "pending",
+      "applies_to": "all works",
+      "request": "Approve customer-visible dimensions and variants, measurement basis, prefill values, and corner/opening deductions where applicable."
+    },
+    {
+      "id": "rate_book_and_inclusions",
+      "status": "pending",
+      "applies_to": "all works",
+      "request": "Supply current price SKUs, material variants, effective dates, quantities, inclusions, scope exclusions, and adjustment/tax policy."
+    },
+    {
+      "id": "hinged_wardrobe_profile",
+      "status": "pending",
+      "applies_to": "wardrobe.hinged",
+      "request": "Approve construction, reveals, shelf support, hardware, finish, procurement yield and labour records.",
+      "legacy_conflict_ids": [
+        "back_geometry",
+        "top_construction",
+        "internal_geometry",
+        "door_gaps_hardware",
+        "cpwd_scope",
+        "competing_price_bases",
+        "purchase_and_waste",
+        "finish_and_support_schedule",
+        "official_editions"
+      ]
+    },
+    {
+      "id": "wardrobe.sliding",
+      "status": "pending",
+      "applies_to": "wardrobe.sliding",
+      "profile_id": "research.sliding.topline_xl_9275787.v1",
+      "request": [
+        "Approve exact track, overlap, panel heights, hand of leading door, soft-close weight range, allowable opening and cabinet geometry.",
+        "Obtain order-specific section and cut deductions before shop calculation.",
+        "Track kit evidence does not establish panel construction or material consumption."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "wardrobe.loft",
+      "status": "pending",
+      "applies_to": "wardrobe.loft",
+      "profile_id": "research.loft.lift_up_hk_top.v1",
+      "request": [
+        "Select hinged or lift-up opening. Confirm overhead clearance, front thickness and fixing hardware, cabinet fixing, mechanism SKU and separate loft dimensions.",
+        "Overlapping power-factor ranges need exact hardware selection; no automatic kit default."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "kitchen.base",
+      "status": "pending",
+      "applies_to": "kitchen.base",
+      "profile_id": "research.kitchen_base.metod_90270889.v1",
+      "request": [
+        "Confirm base runs/corner policy, cabinet split, moisture zones, plinth, countertops, service openings, fillers, drawer clearance and sink-specific structure."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "kitchen.wall",
+      "status": "pending",
+      "applies_to": "kitchen.wall",
+      "profile_id": "research.kitchen_wall.metod_20271019.v1",
+      "request": [
+        "Confirm wall substrate and load, mounting rail, hood clearance, hinge versus lift-up, lighting routing and filler gaps."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "kitchen.tall",
+      "status": "pending",
+      "applies_to": "kitchen.tall",
+      "profile_id": "research.kitchen_tall.metod_appliance_50270966.v1",
+      "request": [
+        "Separate appliance tower vs pantry. Confirm appliance cutout/ventilation from selected appliance's instructions, reinforced shelves, load, rail/anchoring and pull-out clearance."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "furniture.tv_unit",
+      "status": "pending",
+      "applies_to": "furniture.tv_unit",
+      "profile_id": "research.tv_storage.besta_90294526.v1",
+      "request": [
+        "Separate panel, storage and media-device fit. Confirm TV load/support, floor supports or wall fixings, cable openings, equipment ventilation and drawer configuration."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "furniture.crockery_unit",
+      "status": "pending",
+      "applies_to": "furniture.crockery_unit",
+      "profile_id": "research.crockery.glass_havsta_60529263.v1",
+      "request": [
+        "Approve base, wall and tall variants separately. Confirm clearance and load for selected shelves and glass, door system, attachment and lighting."
+      ],
+      "evidence": null
+    },
+    {
+      "id": "furniture.shoe_rack",
+      "status": "pending",
+      "applies_to": "furniture.shoe_rack",
+      "profile_id": "research.shoe_rack.tilt_or_pullout.v1",
+      "request": [
+        "Select shallow tilt-out, fixed shelves, or pull-out. Confirm usable shoe depth, size mix, ventilation and wall fixing. Set finished-work quote basis and hardware scope."
+      ],
+      "evidence": null
+    }
+  ],
+  "signoff_fields": [
+    "status",
+    "reviewed_by",
+    "review_date",
+    "evidence",
+    "profile_revision"
+  ],
+  "phase3_records": [
+    {
+      "id": "approve_import_mapping",
+      "status": "pending",
+      "request": "Export real materials, purchase rates and work rates, stage validation, resolve missing pack/units and approve mappings."
+    },
+    {
+      "id": "approve_publication_policy",
+      "status": "pending",
+      "request": "Name authorized reviewers, choose revision-controlled selling strategies and rule out silent rate updates."
+    },
+    {
+      "id": "approve_commercial_and_scope_policy",
+      "status": "pending",
+      "request": "Approve inclusions, charge component taxonomy, physical asset identity, overhead, markup/margin, discount and tax."
+    },
+    {
+      "id": "finish.paint_wall",
+      "status": "pending",
+      "request": [
+        "Set opening deductions and surface prep policy. Approve conservative coverage within the documented range for actual substrate, primer/putty, coat count and pack mix."
+      ]
+    },
+    {
+      "id": "finish.paint_ceiling",
+      "status": "pending",
+      "request": [
+        "Select local ceiling product and separately approve primer, substrate, coat count and coverage for the specified film thickness."
+      ]
+    },
+    {
+      "id": "finish.wallpaper",
+      "status": "pending",
+      "request": [
+        "Choose the product, dye lot, trim, starting alignment and match. Require a strip layout for drop match or openings where offcuts may be reused."
+      ]
+    },
+    {
+      "id": "finish.flooring",
+      "status": "pending",
+      "request": [
+        "Approve room layout, orientation, grout joints, cut waste per layout, adhesive and grout coverage by selected product. Reconcile cartons with the cut plan."
+      ]
+    },
+    {
+      "id": "finish.skirting",
+      "status": "pending",
+      "request": [
+        "Supply installed straight lengths, itemized doorway deductions, piece lengths and measured cut/reuse yield. Avoid billing flooring stock twice for shared offcuts."
+      ]
+    },
+    {
+      "id": "finish.false_ceiling.gypsum",
+      "status": "pending",
+      "request": [
+        "Approve exposed face area and drops as separate quantities where applicable. Select system build-up, layers, stock orientation, channels, hangers, jointing and wastage from takeoff."
+      ]
+    },
+    {
+      "id": "finish.false_ceiling.pop",
+      "status": "pending",
+      "request": [
+        "Confirm POP system, mesh/frame, exact product, thickness and coverage, or use installer-approved measured procurement. Approve area basis for coves, drops and mouldings."
+      ]
+    },
+    {
+      "id": "finish.wall_panelling",
+      "status": "pending",
+      "request": [
+        "Approve gross cover width, panel orientation, supports/finish details, returns and opening treatment. Net area allowance does not guarantee panel yield."
+      ]
+    },
+    {
+      "id": "services.electrical",
+      "status": "pending",
+      "request": [
+        "Use electrician-approved point recipes for cable/conduit lengths, devices, boxes and labour. Define what a point includes. A module is a product component and does not imply a complete installed point."
+      ]
+    },
+    {
+      "id": "partition.glass",
+      "status": "pending",
+      "request": [
+        "Use approved individual pane dimensions, safety glass specification, supports, frame and doors. Confirm fabrication deductions, holes, applicable design requirements and site fixing with fabricator."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,281 @@
+{
+  "schema_version": "2.0.0",
+  "work_id": "wardrobe.hinged",
+  "profile_id": "frameless_full_sides_applied_back",
+  "records": [
+    {
+      "id": "dry_mr",
+      "status": "designer_pending",
+      "rule": "Approve grade for the substrate exposure and actual board thickness",
+      "sources": [
+        {
+          "source_id": "greenply-jansathi",
+          "source_url": "https://www.greenply.com/product/plywood-blockboard/jansathi-mr-plywood",
+          "location": "Jansathi MR plywood product page, thickness and IS 303"
+        }
+      ]
+    },
+    {
+      "id": "hinge_selection",
+      "status": "designer_pending",
+      "rule": "Check total finished leaf weight, height, width, drilling, plate, overlay/reveal, swing and interference. Manufacturer chart uses 600 mm standard reference width.",
+      "sources": [
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "blum-110",
+          "source_url": "https://publications.blum.com/2024/catalogue/en/76/",
+          "location": "2024/2025 catalogue, printed p. 76, standard application order information"
+        }
+      ]
+    },
+    {
+      "id": "laminate_balance",
+      "status": "designer_pending",
+      "rule": "Match decorative face and balancing back with specified conditioning, adhesive and substrate.",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        }
+      ]
+    },
+    {
+      "id": "rail_support",
+      "status": "designer_pending",
+      "rule": "Amari Type A is for 30 × 15 mm tube profile; validate cut-length deductions, load, span and intermediate support for actual SKU.",
+      "sources": [
+        {
+          "source_id": "hettich-amari",
+          "source_url": "https://shop.hettich.com/pl_EN/Further-products/Fitting-systems-for-interior-design/Amari-200-shelf-system/Amari-200-wardrobe-rail-supports-type-A/p/9132970",
+          "location": "Product 9132970, product details"
+        }
+      ]
+    },
+    {
+      "id": "fit_and_sag",
+      "status": "designer_pending",
+      "rule": "Validate usable shelf span, load, support and vertical stacking independently of panel fit.",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        }
+      ]
+    },
+    {
+      "id": "accessory_clearance",
+      "status": "designer_pending",
+      "rule": "Validate selected fittings inside clear bay including hinge protrusion, door swing, cable route and outlet access.",
+      "sources": [
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "enteriors-wardrobe",
+          "source_url": "https://enteriors.in/calculators/wardrobe-cost/",
+          "location": "Size and doors; Rates behind the calculator; default estimate"
+        }
+      ]
+    }
+  ],
+  "typed_checks": [
+    {
+      "id": "hettich.9275787.v1",
+      "work_ids": [
+        "wardrobe.sliding"
+      ],
+      "sku": "9275787",
+      "applicability": "Per finished wood door; check each leaf in this two-door kit. Completeness also requires track and soft-close order checks.",
+      "constraints": [
+        {
+          "field": "door_count",
+          "equals": 2
+        },
+        {
+          "field": "material",
+          "equals": "wood"
+        },
+        {
+          "field": "thickness_mm",
+          "min": 32,
+          "max": 40,
+          "unit": "mm"
+        },
+        {
+          "field": "door_width_mm",
+          "min": 600,
+          "max": 2000,
+          "unit": "mm"
+        },
+        {
+          "field": "weight_kg",
+          "max": 100,
+          "unit": "kg"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-hettich-topline",
+          "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+          "location": "Set comprises; Technical details; Essential accessories"
+        }
+      ]
+    },
+    {
+      "id": "hettich.9217067.v1",
+      "work_ids": [
+        "furniture.shoe_rack"
+      ],
+      "sku": "9217067",
+      "applicability": "Body width is the product's published nominal cabinet-body width. Verify finished side spacing, compatible runners and other clearances with the installation drawing.",
+      "constraints": [
+        {
+          "field": "nominal_body_width_mm",
+          "min": 600,
+          "max": 600,
+          "unit": "mm"
+        }
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-hettich-shoe",
+          "source_url": "https://shop.hettich.com/us_EN/Further-products/Interior-Fittings/Cargo-series-wire-products/Accessories-for-the-wardrobe/Cargo-pull-out-shoe-rack%2C-horizontal%2C-width-600-mm/p/9217067",
+          "location": "Cargo shoe rack order 9217067, Technical details and Essential accessories"
+        }
+      ]
+    }
+  ],
+  "contextual_approvals": [
+    {
+      "work_id": "wardrobe.sliding",
+      "profile_id": "research.sliding.topline_xl_9275787.v1",
+      "required": [
+        "Approve exact track, overlap, panel heights, hand of leading door, soft-close weight range, allowable opening and cabinet geometry.",
+        "Obtain order-specific section and cut deductions before shop calculation.",
+        "Track kit evidence does not establish panel construction or material consumption."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-hettich-topline",
+          "source_url": "https://shop.hettich.com/ec_EN/Sliding-door-systems/Sliding-door-systems-for-overlay-door-position/TopLine-XL-sliding-door-system/TopLine-XL,-Set-of-running-and-guide-components,-STB-19,-17-mm,-32---40-mm,-100-kg,-2-door/p/9275787",
+          "location": "Set comprises; Technical details; Essential accessories"
+        }
+      ]
+    },
+    {
+      "work_id": "wardrobe.loft",
+      "profile_id": "research.loft.lift_up_hk_top.v1",
+      "required": [
+        "Select hinged or lift-up opening. Confirm overhead clearance, front thickness and fixing hardware, cabinet fixing, mechanism SKU and separate loft dimensions.",
+        "Overlapping power-factor ranges need exact hardware selection; no automatic kit default."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-blum-hk-top",
+          "source_url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+          "location": "Order specification and power-factor chart, PDF page 2"
+        }
+      ]
+    },
+    {
+      "work_id": "kitchen.base",
+      "profile_id": "research.kitchen_base.metod_90270889.v1",
+      "required": [
+        "Confirm base runs/corner policy, cabinet split, moisture zones, plinth, countertops, service openings, fillers, drawer clearance and sink-specific structure."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-ikea-base",
+          "source_url": "https://www.ikea.com/in/en/p/metod-base-cabinet-white-90270889/",
+          "location": "India article 902.708.89, Measurements; Good to know"
+        }
+      ]
+    },
+    {
+      "work_id": "kitchen.wall",
+      "profile_id": "research.kitchen_wall.metod_20271019.v1",
+      "required": [
+        "Confirm wall substrate and load, mounting rail, hood clearance, hinge versus lift-up, lighting routing and filler gaps."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-ikea-wall",
+          "source_url": "https://www.ikea.com/in/en/p/metod-wall-cabinet-white-20271019/",
+          "location": "India article 202.710.19, Measurements; Good to know; Safety"
+        }
+      ]
+    },
+    {
+      "work_id": "kitchen.tall",
+      "profile_id": "research.kitchen_tall.metod_appliance_50270966.v1",
+      "required": [
+        "Separate appliance tower vs pantry. Confirm appliance cutout/ventilation from selected appliance's instructions, reinforced shelves, load, rail/anchoring and pull-out clearance."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-ikea-tall",
+          "source_url": "https://www.ikea.com/in/en/p/metod-high-cabinet-f-built-in-appliances-white-50270966/",
+          "location": "India article 502.709.66, Measurements; ventilation; Good to know"
+        }
+      ]
+    },
+    {
+      "work_id": "furniture.tv_unit",
+      "profile_id": "research.tv_storage.besta_90294526.v1",
+      "required": [
+        "Separate panel, storage and media-device fit. Confirm TV load/support, floor supports or wall fixings, cable openings, equipment ventilation and drawer configuration."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-ikea-tv",
+          "source_url": "https://www.ikea.com/in/en/p/besta-tv-bench-white-90294526/",
+          "location": "India article 902.945.26, Measurements and installation options"
+        }
+      ]
+    },
+    {
+      "work_id": "furniture.crockery_unit",
+      "profile_id": "research.crockery.glass_havsta_60529263.v1",
+      "required": [
+        "Approve base, wall and tall variants separately. Confirm clearance and load for selected shelves and glass, door system, attachment and lighting."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-ikea-crockery",
+          "source_url": "https://www.ikea.com/gb/en/p/havsta-glass-door-cabinet-white-60529263/",
+          "location": "UK HAVSTA article 605.292.63, Materials, Measurements and Safety"
+        }
+      ]
+    },
+    {
+      "work_id": "furniture.shoe_rack",
+      "profile_id": "research.shoe_rack.tilt_or_pullout.v1",
+      "required": [
+        "Select shallow tilt-out, fixed shelves, or pull-out. Confirm usable shoe depth, size mix, ventilation and wall fixing. Set finished-work quote basis and hardware scope."
+      ],
+      "sources": [
+        {
+          "source_id": "phase2-ikea-shoe",
+          "source_url": "https://www.ikea.com/in/en/p/bissa-shoe-cabinet-with-3-compartments-black-brown-40530210/",
+          "location": "India article 405.302.10, Safety and Measurements"
+        }
+      ]
+    }
+  ]
+}

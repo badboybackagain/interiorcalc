@@ -1,0 +1,4981 @@
+{
+  "status": "arithmetic_checked_designer_pending",
+  "cases": [
+    {
+      "id": "paired_two_bay",
+      "inputs": {
+        "width_mm": 1200,
+        "height_mm": 2100,
+        "box_depth_mm": 560,
+        "carcass_mm": 18,
+        "back_mm": 6,
+        "shutter_mm": 18,
+        "partition_mm": 18,
+        "bay_widths_mm": [
+          582,
+          564
+        ],
+        "shelves": [
+          {
+            "bay": 0,
+            "qty": 3,
+            "depth_mm": 530,
+            "total_clearance_mm": 2
+          }
+        ],
+        "partition_depth_mm": 530,
+        "doors": 2,
+        "side_reveal_mm": 2,
+        "end_reveal_mm": 2,
+        "meeting_gap_mm": 2,
+        "hinges_per_leaf": [
+          5,
+          5
+        ],
+        "handles_per_leaf": 1,
+        "optional_accessories": {
+          "wardrobe_rail": 1,
+          "sensor_light": 1
+        }
+      },
+      "expected": {
+        "front_m2": 2.52,
+        "bom": {
+          "side": {
+            "qty": 2,
+            "dimensions_mm": [
+              2100,
+              560
+            ]
+          },
+          "top_bottom": {
+            "qty": 2,
+            "dimensions_mm": [
+              1164,
+              560
+            ]
+          },
+          "back": {
+            "qty": 1,
+            "dimensions_mm": [
+              1200,
+              2100
+            ]
+          },
+          "partition": {
+            "qty": 1,
+            "dimensions_mm": [
+              2064,
+              530
+            ]
+          },
+          "shelf_1": {
+            "qty": 3,
+            "dimensions_mm": [
+              580,
+              530
+            ]
+          },
+          "shutter": {
+            "qty": 2,
+            "dimensions_mm": [
+              2096,
+              597
+            ]
+          },
+          "hinge": {
+            "qty": 10
+          },
+          "plate": {
+            "qty": 10
+          },
+          "handle": {
+            "qty": 2
+          },
+          "decorative_hpl": {
+            "qty": 2.502624
+          },
+          "balancing_hpl": {
+            "qty": 2.502624
+          },
+          "shutter_edge": {
+            "qty": 10.772
+          },
+          "labour": {
+            "qty": null
+          },
+          "plywood_order": {
+            "qty": null
+          },
+          "wardrobe_rail": {
+            "qty": 1
+          },
+          "sensor_light": {
+            "qty": 1
+          }
+        },
+        "box_plus_back_depth_mm": 566
+      },
+      "actual": {
+        "front_m2": 2.52,
+        "front_ft2": 27.125054250108498,
+        "box_plus_back_depth_mm": 566,
+        "board_net_m2_by_role": {
+          "plywood.carcass@18mm": 4.5778799999999995,
+          "plywood.back@6mm": 2.52,
+          "plywood.partition@18mm": 1.09392,
+          "plywood.shutter@18mm": 2.502624
+        },
+        "stock_plan_by_role": {},
+        "labour_operations": [],
+        "bom": {
+          "side": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              2100,
+              560
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 2.352
+          },
+          "top_bottom": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              1164,
+              560
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 1.30368
+          },
+          "back": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              1200,
+              2100
+            ],
+            "thickness_mm": 6,
+            "material_id": "plywood.back",
+            "net_area_m2": 2.52
+          },
+          "partition": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              2064,
+              530
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.partition",
+            "net_area_m2": 1.09392
+          },
+          "shelf_1": {
+            "qty": 3,
+            "unit": "each",
+            "dimensions_mm": [
+              580,
+              530
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 0.9222
+          },
+          "shutter": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              2096,
+              597.0
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.shutter",
+            "net_area_m2": 2.502624,
+            "note": "Finished target dimensions. Approve substrate cuts after edge-band and fabrication allowance."
+          },
+          "decorative_hpl": {
+            "qty": 2.502624,
+            "unit": "m2",
+            "note": "Net geometry, one face per leaf"
+          },
+          "balancing_hpl": {
+            "qty": 2.502624,
+            "unit": "m2",
+            "note": "Net geometry, one reverse face per leaf"
+          },
+          "shutter_edge": {
+            "qty": 10.772,
+            "unit": "m",
+            "note": "Net perimeter"
+          },
+          "hinge": {
+            "qty": 10,
+            "unit": "each",
+            "note": "Input supplied for arithmetic; verify exact hinge against finished door"
+          },
+          "plate": {
+            "qty": 10,
+            "unit": "each",
+            "note": "For hinge family requiring separate plates"
+          },
+          "handle": {
+            "qty": 2,
+            "unit": "each"
+          },
+          "carcass_finish": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+          },
+          "carcass_edge": {
+            "qty": null,
+            "unit": "m",
+            "note": "Specify each exposed edge and edging treatment."
+          },
+          "shelf_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify fixed joinery or pin/cleat SKU and approved support count."
+          },
+          "carcass_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+          },
+          "hinge_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Use exact hinge and mounting-plate fixing schedule."
+          },
+          "wall_fixing": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm substrate, fixing points and anti-tip requirements."
+          },
+          "plinth_or_levelers": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify site support and adjustability."
+          },
+          "adhesive": {
+            "qty": null,
+            "unit": "kg",
+            "note": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+          },
+          "rail_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Select rail and manufacturer-approved end and intermediate supports."
+          },
+          "labour": {
+            "qty": null,
+            "unit": "person-hour",
+            "note": "Use an approved shop/site operation schedule. CPWD references remain item-specific."
+          },
+          "plywood_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Group by SKU, thickness and grain; nest with trim, kerf and reusable offcuts."
+          },
+          "hpl_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Nest decorative and balancing materials by SKU and pattern direction."
+          },
+          "wastage": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Use a verified cut plan and account for reusable offcuts separately."
+          },
+          "internal_drawers": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "jewellery_drawer": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "lock_or_safe": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "mirror": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "pull_down_hanger": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "sensor_light": {
+            "qty": 1,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "shoe_insert": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "tie_belt_organiser": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "trouser_pullout": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "wardrobe_rail": {
+            "qty": 1,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "single_bay_without_approved_hardware",
+      "inputs": {
+        "width_mm": 600,
+        "height_mm": 1800,
+        "box_depth_mm": 550,
+        "carcass_mm": 18,
+        "back_mm": 6,
+        "shutter_mm": 18,
+        "partition_mm": 18,
+        "bay_widths_mm": [
+          564
+        ],
+        "shelves": [],
+        "doors": 1,
+        "side_reveal_mm": 2,
+        "end_reveal_mm": 2,
+        "meeting_gap_mm": 0,
+        "optional_accessories": {}
+      },
+      "expected": {
+        "front_m2": 1.08,
+        "bom": {
+          "side": {
+            "qty": 2
+          },
+          "top_bottom": {
+            "dimensions_mm": [
+              564,
+              550
+            ]
+          },
+          "back": {
+            "dimensions_mm": [
+              600,
+              1800
+            ]
+          },
+          "partition": {
+            "qty": 0
+          },
+          "shutter": {
+            "dimensions_mm": [
+              1796,
+              596
+            ]
+          },
+          "hinge": {
+            "qty": null
+          },
+          "plate": {
+            "qty": null
+          },
+          "handle": {
+            "qty": null
+          },
+          "shutter_edge": {
+            "qty": 4.784
+          }
+        }
+      },
+      "actual": {
+        "front_m2": 1.08,
+        "front_ft2": 11.6250232500465,
+        "box_plus_back_depth_mm": 556,
+        "board_net_m2_by_role": {
+          "plywood.carcass@18mm": 2.6004,
+          "plywood.back@6mm": 1.08,
+          "plywood.shutter@18mm": 1.070416
+        },
+        "stock_plan_by_role": {},
+        "labour_operations": [],
+        "bom": {
+          "side": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              1800,
+              550
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 1.98
+          },
+          "top_bottom": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              564,
+              550
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 0.6204
+          },
+          "back": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              600,
+              1800
+            ],
+            "thickness_mm": 6,
+            "material_id": "plywood.back",
+            "net_area_m2": 1.08
+          },
+          "partition": {
+            "qty": 0,
+            "unit": "each"
+          },
+          "shutter": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              1796,
+              596.0
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.shutter",
+            "net_area_m2": 1.070416,
+            "note": "Finished target dimensions. Approve substrate cuts after edge-band and fabrication allowance."
+          },
+          "decorative_hpl": {
+            "qty": 1.070416,
+            "unit": "m2",
+            "note": "Net geometry, one face per leaf"
+          },
+          "balancing_hpl": {
+            "qty": 1.070416,
+            "unit": "m2",
+            "note": "Net geometry, one reverse face per leaf"
+          },
+          "shutter_edge": {
+            "qty": 4.784,
+            "unit": "m",
+            "note": "Net perimeter"
+          },
+          "hinge": {
+            "qty": null,
+            "unit": "each",
+            "note": "Input supplied for arithmetic; verify exact hinge against finished door"
+          },
+          "plate": {
+            "qty": null,
+            "unit": "each",
+            "note": "For hinge family requiring separate plates"
+          },
+          "handle": {
+            "qty": null,
+            "unit": "each"
+          },
+          "carcass_finish": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+          },
+          "carcass_edge": {
+            "qty": null,
+            "unit": "m",
+            "note": "Specify each exposed edge and edging treatment."
+          },
+          "shelf_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify fixed joinery or pin/cleat SKU and approved support count."
+          },
+          "carcass_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+          },
+          "hinge_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Use exact hinge and mounting-plate fixing schedule."
+          },
+          "wall_fixing": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm substrate, fixing points and anti-tip requirements."
+          },
+          "plinth_or_levelers": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify site support and adjustability."
+          },
+          "adhesive": {
+            "qty": null,
+            "unit": "kg",
+            "note": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+          },
+          "rail_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Select rail and manufacturer-approved end and intermediate supports."
+          },
+          "labour": {
+            "qty": null,
+            "unit": "person-hour",
+            "note": "Use an approved shop/site operation schedule. CPWD references remain item-specific."
+          },
+          "plywood_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Group by SKU, thickness and grain; nest with trim, kerf and reusable offcuts."
+          },
+          "hpl_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Nest decorative and balancing materials by SKU and pattern direction."
+          },
+          "wastage": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Use a verified cut plan and account for reusable offcuts separately."
+          },
+          "internal_drawers": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "jewellery_drawer": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "lock_or_safe": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "mirror": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "pull_down_hanger": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "sensor_light": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "shoe_insert": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "tie_belt_organiser": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "trouser_pullout": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "wardrobe_rail": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "invalid_bay_geometry",
+      "base": "paired_two_bay",
+      "override": {
+        "bay_widths_mm": [
+          582,
+          565
+        ]
+      },
+      "error": "Bay widths",
+      "actual": {
+        "error": "Bay widths plus partition thicknesses must equal the clear width"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "nonpositive_leaf",
+      "base": "single_bay_without_approved_hardware",
+      "override": {
+        "side_reveal_mm": 300
+      },
+      "error": "Shutter dimensions",
+      "actual": {
+        "error": "Shutter dimensions must be positive"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "invalid_hinge_count",
+      "base": "paired_two_bay",
+      "override": {
+        "hinges_per_leaf": [
+          5
+        ]
+      },
+      "error": "one positive integer",
+      "actual": {
+        "error": "Specify one positive integer hinge count per leaf"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "enteriors_wardrobe_worked_example",
+      "operation": "enteriors_quote",
+      "inputs": {
+        "width_ft": 8,
+        "height_ft": 7,
+        "rate_inr_per_ft2": 1400,
+        "fittings_inr": 0,
+        "gst_fraction": 0.18
+      },
+      "expected": {
+        "area_ft2": 56,
+        "subtotal_inr": 78400,
+        "gst_inr": 14112,
+        "total_inr": 92512
+      },
+      "actual": {
+        "area_ft2": 56,
+        "subtotal_inr": 78400,
+        "gst_inr": 14112.0,
+        "total_inr": 92512.0
+      },
+      "status": "passed"
+    },
+    {
+      "id": "cpwd_shutter_basis",
+      "operation": "cpwd_shutter",
+      "inputs": {
+        "width_m": 1.1,
+        "height_m": 2
+      },
+      "expected": {
+        "net_m2": 2.2,
+        "board_m2": 2.31,
+        "edge_m": 6.2,
+        "carpenter_days": 0.4,
+        "beldar_days": 0.4
+      },
+      "actual": {
+        "net_m2": 2.2,
+        "board_m2": 2.3100000000000005,
+        "edge_m": 6.2,
+        "carpenter_days": 0.4,
+        "beldar_days": 0.4
+      },
+      "status": "passed"
+    },
+    {
+      "id": "approved_labour_and_cut_plan",
+      "base": "single_bay_without_approved_hardware",
+      "override": {
+        "approved_labour": [
+          {
+            "operation": "shop",
+            "qty": 4,
+            "hours_per_unit": 0.5
+          },
+          {
+            "operation": "fit",
+            "qty": 2,
+            "hours_per_unit": 1.25
+          }
+        ],
+        "approved_stock_plan": {
+          "plywood.carcass@18mm": {
+            "sheets": 2,
+            "length_mm": 2440,
+            "width_mm": 1220,
+            "reusable_offcut_m2": 2
+          },
+          "plywood.back@6mm": {
+            "sheets": 1,
+            "length_mm": 2440,
+            "width_mm": 1220,
+            "reusable_offcut_m2": 1.5
+          },
+          "plywood.shutter@18mm": {
+            "sheets": 1,
+            "length_mm": 2440,
+            "width_mm": 1220,
+            "reusable_offcut_m2": 1.5
+          }
+        }
+      },
+      "expected": {
+        "bom": {
+          "labour": {
+            "qty": 4.5
+          },
+          "plywood_order": {
+            "qty": 4
+          },
+          "wastage": {
+            "qty": 2.156384
+          }
+        },
+        "stock_plan_by_role": {
+          "plywood.carcass@18mm": {
+            "unallocated_m2": 3.3532,
+            "reusable_offcut_m2": 2
+          }
+        }
+      },
+      "actual": {
+        "front_m2": 1.08,
+        "front_ft2": 11.6250232500465,
+        "box_plus_back_depth_mm": 556,
+        "board_net_m2_by_role": {
+          "plywood.carcass@18mm": 2.6004,
+          "plywood.back@6mm": 1.08,
+          "plywood.shutter@18mm": 1.070416
+        },
+        "stock_plan_by_role": {
+          "plywood.carcass@18mm": {
+            "sheets": 2,
+            "purchased_m2": 5.9536,
+            "unallocated_m2": 3.3531999999999997,
+            "reusable_offcut_m2": 2,
+            "wastage_m2": 1.3531999999999997
+          },
+          "plywood.back@6mm": {
+            "sheets": 1,
+            "purchased_m2": 2.9768,
+            "unallocated_m2": 1.8967999999999998,
+            "reusable_offcut_m2": 1.5,
+            "wastage_m2": 0.3967999999999998
+          },
+          "plywood.shutter@18mm": {
+            "sheets": 1,
+            "purchased_m2": 2.9768,
+            "unallocated_m2": 1.9063839999999999,
+            "reusable_offcut_m2": 1.5,
+            "wastage_m2": 0.40638399999999986
+          }
+        },
+        "labour_operations": [
+          {
+            "operation": "shop",
+            "person_hours": 2.0
+          },
+          {
+            "operation": "fit",
+            "person_hours": 2.5
+          }
+        ],
+        "bom": {
+          "side": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              1800,
+              550
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 1.98
+          },
+          "top_bottom": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              564,
+              550
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 0.6204
+          },
+          "back": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              600,
+              1800
+            ],
+            "thickness_mm": 6,
+            "material_id": "plywood.back",
+            "net_area_m2": 1.08
+          },
+          "partition": {
+            "qty": 0,
+            "unit": "each"
+          },
+          "shutter": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              1796,
+              596.0
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.shutter",
+            "net_area_m2": 1.070416,
+            "note": "Finished target dimensions. Approve substrate cuts after edge-band and fabrication allowance."
+          },
+          "decorative_hpl": {
+            "qty": 1.070416,
+            "unit": "m2",
+            "note": "Net geometry, one face per leaf"
+          },
+          "balancing_hpl": {
+            "qty": 1.070416,
+            "unit": "m2",
+            "note": "Net geometry, one reverse face per leaf"
+          },
+          "shutter_edge": {
+            "qty": 4.784,
+            "unit": "m",
+            "note": "Net perimeter"
+          },
+          "hinge": {
+            "qty": null,
+            "unit": "each",
+            "note": "Input supplied for arithmetic; verify exact hinge against finished door"
+          },
+          "plate": {
+            "qty": null,
+            "unit": "each",
+            "note": "For hinge family requiring separate plates"
+          },
+          "handle": {
+            "qty": null,
+            "unit": "each"
+          },
+          "carcass_finish": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+          },
+          "carcass_edge": {
+            "qty": null,
+            "unit": "m",
+            "note": "Specify each exposed edge and edging treatment."
+          },
+          "shelf_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify fixed joinery or pin/cleat SKU and approved support count."
+          },
+          "carcass_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+          },
+          "hinge_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Use exact hinge and mounting-plate fixing schedule."
+          },
+          "wall_fixing": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm substrate, fixing points and anti-tip requirements."
+          },
+          "plinth_or_levelers": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify site support and adjustability."
+          },
+          "adhesive": {
+            "qty": null,
+            "unit": "kg",
+            "note": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+          },
+          "rail_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Select rail and manufacturer-approved end and intermediate supports."
+          },
+          "labour": {
+            "qty": 4.5,
+            "unit": "person-hour",
+            "note": "Calculated from supplied shop and installation norms"
+          },
+          "plywood_order": {
+            "qty": 4,
+            "unit": "sheet",
+            "note": "From the supplied shop nesting plan"
+          },
+          "hpl_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Nest decorative and balancing materials by SKU and pattern direction."
+          },
+          "wastage": {
+            "qty": 2.156383999999999,
+            "unit": "m2",
+            "note": "Plywood area outside net parts and credited reusable offcuts"
+          },
+          "internal_drawers": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "jewellery_drawer": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "lock_or_safe": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "mirror": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "pull_down_hanger": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "sensor_light": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "shoe_insert": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "tie_belt_organiser": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "trouser_pullout": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "wardrobe_rail": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "reject_underfunded_stock_plan",
+      "base": "single_bay_without_approved_hardware",
+      "override": {
+        "approved_stock_plan": {}
+      },
+      "error": "Cover every net plywood stock role",
+      "actual": {
+        "error": "Cover every net plywood stock role in the approved plan"
+      },
+      "status": "passed"
+    }
+  ],
+  "schema_version": "3.0.0",
+  "phase2_cases": [
+    {
+      "id": "bom_scope_prices_gross_stock_and_labour",
+      "inputs": [
+        {
+          "mode": "BOM_BASED",
+          "work_id": "wardrobe.hinged",
+          "fabrication_inputs": {
+            "width_mm": 600,
+            "height_mm": 1800,
+            "box_depth_mm": 550,
+            "carcass_mm": 18,
+            "back_mm": 6,
+            "shutter_mm": 18,
+            "partition_mm": 18,
+            "bay_widths_mm": [
+              564
+            ],
+            "shelves": [],
+            "doors": 1,
+            "side_reveal_mm": 2,
+            "end_reveal_mm": 2,
+            "meeting_gap_mm": 0,
+            "optional_accessories": {},
+            "approved_labour": [
+              {
+                "operation": "shop",
+                "qty": 4,
+                "hours_per_unit": 0.5
+              },
+              {
+                "operation": "fit",
+                "qty": 2,
+                "hours_per_unit": 1.25
+              }
+            ],
+            "approved_stock_plan": {
+              "plywood.carcass@18mm": {
+                "sheets": 2,
+                "length_mm": 2440,
+                "width_mm": 1220,
+                "reusable_offcut_m2": 2
+              },
+              "plywood.back@6mm": {
+                "sheets": 1,
+                "length_mm": 2440,
+                "width_mm": 1220,
+                "reusable_offcut_m2": 1.5
+              },
+              "plywood.shutter@18mm": {
+                "sheets": 1,
+                "length_mm": 2440,
+                "width_mm": 1220,
+                "reusable_offcut_m2": 1.5
+              }
+            }
+          },
+          "rates": [
+            {
+              "id": "stock",
+              "revision": 1,
+              "purpose": "material_purchase",
+              "variant_id": "18mm",
+              "unit": "sheet",
+              "amount": "1250",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "purchase.carcass"
+              ]
+            },
+            {
+              "id": "labour",
+              "revision": 1,
+              "purpose": "labour",
+              "variant_id": "shop_install",
+              "unit": "person-hour",
+              "amount": "200",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "labour.shop_fit"
+              ]
+            }
+          ],
+          "required_charge_components": [
+            {
+              "scope_id": "wardrobe-1",
+              "component": "purchase.carcass"
+            },
+            {
+              "scope_id": "wardrobe-1",
+              "component": "labour.shop_fit"
+            }
+          ],
+          "lines": [
+            {
+              "id": "stock",
+              "scope_id": "wardrobe-1",
+              "variant_id": "18mm",
+              "rate_ref": {
+                "id": "stock",
+                "revision": 1
+              },
+              "quantity_source": {
+                "kind": "gross_stock",
+                "key": "plywood.carcass@18mm"
+              }
+            },
+            {
+              "id": "labour",
+              "scope_id": "wardrobe-1",
+              "variant_id": "shop_install",
+              "rate_ref": {
+                "id": "labour",
+                "revision": 1
+              },
+              "quantity_source": {
+                "kind": "bom_line",
+                "key": "labour"
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0.10",
+            "markup_fraction": "0.20",
+            "discount_fraction": "0.05",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "known_subtotal": "3400.00",
+        "total": "5031.05",
+        "adjustments": {
+          "overhead": "340.00",
+          "markup": "748.00",
+          "discount": "224.40",
+          "tax": "767.45"
+        }
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "BOM_BASED",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "stock",
+            "quantity": {
+              "value": 2,
+              "unit": "sheet"
+            },
+            "rate_ref": {
+              "id": "stock",
+              "revision": 1
+            },
+            "amount": "2500.00"
+          },
+          {
+            "line_id": "labour",
+            "quantity": {
+              "value": 4.5,
+              "unit": "person-hour"
+            },
+            "rate_ref": {
+              "id": "labour",
+              "revision": 1
+            },
+            "amount": "900.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "3400.00",
+        "total": "5031.05",
+        "adjustments": {
+          "overhead": "340.00",
+          "markup": "748.00",
+          "discount": "224.40",
+          "tax": "767.45"
+        },
+        "bom": {
+          "front_m2": 1.08,
+          "front_ft2": 11.6250232500465,
+          "box_plus_back_depth_mm": 556,
+          "board_net_m2_by_role": {
+            "plywood.carcass@18mm": 2.6004,
+            "plywood.back@6mm": 1.08,
+            "plywood.shutter@18mm": 1.070416
+          },
+          "stock_plan_by_role": {
+            "plywood.carcass@18mm": {
+              "sheets": 2,
+              "purchased_m2": 5.9536,
+              "unallocated_m2": 3.3531999999999997,
+              "reusable_offcut_m2": 2,
+              "wastage_m2": 1.3531999999999997
+            },
+            "plywood.back@6mm": {
+              "sheets": 1,
+              "purchased_m2": 2.9768,
+              "unallocated_m2": 1.8967999999999998,
+              "reusable_offcut_m2": 1.5,
+              "wastage_m2": 0.3967999999999998
+            },
+            "plywood.shutter@18mm": {
+              "sheets": 1,
+              "purchased_m2": 2.9768,
+              "unallocated_m2": 1.9063839999999999,
+              "reusable_offcut_m2": 1.5,
+              "wastage_m2": 0.40638399999999986
+            }
+          },
+          "labour_operations": [
+            {
+              "operation": "shop",
+              "person_hours": 2.0
+            },
+            {
+              "operation": "fit",
+              "person_hours": 2.5
+            }
+          ],
+          "bom": {
+            "side": {
+              "qty": 2,
+              "unit": "each",
+              "dimensions_mm": [
+                1800,
+                550
+              ],
+              "thickness_mm": 18,
+              "material_id": "plywood.carcass",
+              "net_area_m2": 1.98
+            },
+            "top_bottom": {
+              "qty": 2,
+              "unit": "each",
+              "dimensions_mm": [
+                564,
+                550
+              ],
+              "thickness_mm": 18,
+              "material_id": "plywood.carcass",
+              "net_area_m2": 0.6204
+            },
+            "back": {
+              "qty": 1,
+              "unit": "each",
+              "dimensions_mm": [
+                600,
+                1800
+              ],
+              "thickness_mm": 6,
+              "material_id": "plywood.back",
+              "net_area_m2": 1.08
+            },
+            "partition": {
+              "qty": 0,
+              "unit": "each"
+            },
+            "shutter": {
+              "qty": 1,
+              "unit": "each",
+              "dimensions_mm": [
+                1796,
+                596.0
+              ],
+              "thickness_mm": 18,
+              "material_id": "plywood.shutter",
+              "net_area_m2": 1.070416,
+              "note": "Finished target dimensions. Approve substrate cuts after edge-band and fabrication allowance."
+            },
+            "decorative_hpl": {
+              "qty": 1.070416,
+              "unit": "m2",
+              "note": "Net geometry, one face per leaf"
+            },
+            "balancing_hpl": {
+              "qty": 1.070416,
+              "unit": "m2",
+              "note": "Net geometry, one reverse face per leaf"
+            },
+            "shutter_edge": {
+              "qty": 4.784,
+              "unit": "m",
+              "note": "Net perimeter"
+            },
+            "hinge": {
+              "qty": null,
+              "unit": "each",
+              "note": "Input supplied for arithmetic; verify exact hinge against finished door"
+            },
+            "plate": {
+              "qty": null,
+              "unit": "each",
+              "note": "For hinge family requiring separate plates"
+            },
+            "handle": {
+              "qty": null,
+              "unit": "each"
+            },
+            "carcass_finish": {
+              "qty": null,
+              "unit": "m2",
+              "note": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+            },
+            "carcass_edge": {
+              "qty": null,
+              "unit": "m",
+              "note": "Specify each exposed edge and edging treatment."
+            },
+            "shelf_supports": {
+              "qty": null,
+              "unit": "each",
+              "note": "Specify fixed joinery or pin/cleat SKU and approved support count."
+            },
+            "carcass_fasteners": {
+              "qty": null,
+              "unit": "each",
+              "note": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+            },
+            "hinge_fasteners": {
+              "qty": null,
+              "unit": "each",
+              "note": "Use exact hinge and mounting-plate fixing schedule."
+            },
+            "wall_fixing": {
+              "qty": null,
+              "unit": "each",
+              "note": "Confirm substrate, fixing points and anti-tip requirements."
+            },
+            "plinth_or_levelers": {
+              "qty": null,
+              "unit": "each",
+              "note": "Specify site support and adjustability."
+            },
+            "adhesive": {
+              "qty": null,
+              "unit": "kg",
+              "note": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+            },
+            "rail_supports": {
+              "qty": null,
+              "unit": "each",
+              "note": "Select rail and manufacturer-approved end and intermediate supports."
+            },
+            "labour": {
+              "qty": 4.5,
+              "unit": "person-hour",
+              "note": "Calculated from supplied shop and installation norms"
+            },
+            "plywood_order": {
+              "qty": 4,
+              "unit": "sheet",
+              "note": "From the supplied shop nesting plan"
+            },
+            "hpl_order": {
+              "qty": null,
+              "unit": "sheet",
+              "note": "Nest decorative and balancing materials by SKU and pattern direction."
+            },
+            "wastage": {
+              "qty": 2.156383999999999,
+              "unit": "m2",
+              "note": "Plywood area outside net parts and credited reusable offcuts"
+            },
+            "internal_drawers": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "jewellery_drawer": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "lock_or_safe": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "mirror": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "pull_down_hanger": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "sensor_light": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "shoe_insert": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "tie_belt_organiser": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "trouser_pullout": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "wardrobe_rail": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            }
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bom_missing_approved_nest",
+      "inputs": [
+        {
+          "mode": "BOM_BASED",
+          "work_id": "wardrobe.hinged",
+          "fabrication_inputs": {
+            "width_mm": 600,
+            "height_mm": 1800,
+            "box_depth_mm": 550,
+            "carcass_mm": 18,
+            "back_mm": 6,
+            "shutter_mm": 18,
+            "partition_mm": 18,
+            "bay_widths_mm": [
+              564
+            ],
+            "shelves": [],
+            "doors": 1,
+            "side_reveal_mm": 2,
+            "end_reveal_mm": 2,
+            "meeting_gap_mm": 0,
+            "optional_accessories": {},
+            "approved_labour": [
+              {
+                "operation": "shop",
+                "qty": 4,
+                "hours_per_unit": 0.5
+              },
+              {
+                "operation": "fit",
+                "qty": 2,
+                "hours_per_unit": 1.25
+              }
+            ]
+          },
+          "rates": [
+            {
+              "id": "stock",
+              "revision": 1,
+              "purpose": "material_purchase",
+              "variant_id": "18mm",
+              "unit": "sheet",
+              "amount": "1250",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "purchase.carcass"
+              ]
+            },
+            {
+              "id": "labour",
+              "revision": 1,
+              "purpose": "labour",
+              "variant_id": "shop_install",
+              "unit": "person-hour",
+              "amount": "200",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "labour.shop_fit"
+              ]
+            }
+          ],
+          "required_charge_components": [
+            {
+              "scope_id": "wardrobe-1",
+              "component": "purchase.carcass"
+            },
+            {
+              "scope_id": "wardrobe-1",
+              "component": "labour.shop_fit"
+            }
+          ],
+          "lines": [
+            {
+              "id": "stock",
+              "scope_id": "wardrobe-1",
+              "variant_id": "18mm",
+              "rate_ref": {
+                "id": "stock",
+                "revision": 1
+              },
+              "quantity_source": {
+                "kind": "gross_stock",
+                "key": "plywood.carcass@18mm"
+              }
+            },
+            {
+              "id": "labour",
+              "scope_id": "wardrobe-1",
+              "variant_id": "shop_install",
+              "rate_ref": {
+                "id": "labour",
+                "revision": 1
+              },
+              "quantity_source": {
+                "kind": "bom_line",
+                "key": "labour"
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0.10",
+            "markup_fraction": "0.20",
+            "discount_fraction": "0.05",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "status": "incomplete",
+        "known_subtotal": "900.00",
+        "total": null
+      },
+      "actual": {
+        "status": "incomplete",
+        "mode": "BOM_BASED",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "stock",
+            "quantity": null,
+            "rate_ref": {
+              "id": "stock",
+              "revision": 1
+            },
+            "amount": null
+          },
+          {
+            "line_id": "labour",
+            "quantity": {
+              "value": 4.5,
+              "unit": "person-hour"
+            },
+            "rate_ref": {
+              "id": "labour",
+              "revision": 1
+            },
+            "amount": "900.00"
+          }
+        ],
+        "missing": [
+          {
+            "line_id": "stock",
+            "reason": "missing_quantity"
+          }
+        ],
+        "known_subtotal": "900.00",
+        "total": null,
+        "adjustments": null,
+        "bom": {
+          "front_m2": 1.08,
+          "front_ft2": 11.6250232500465,
+          "box_plus_back_depth_mm": 556,
+          "board_net_m2_by_role": {
+            "plywood.carcass@18mm": 2.6004,
+            "plywood.back@6mm": 1.08,
+            "plywood.shutter@18mm": 1.070416
+          },
+          "stock_plan_by_role": {},
+          "labour_operations": [
+            {
+              "operation": "shop",
+              "person_hours": 2.0
+            },
+            {
+              "operation": "fit",
+              "person_hours": 2.5
+            }
+          ],
+          "bom": {
+            "side": {
+              "qty": 2,
+              "unit": "each",
+              "dimensions_mm": [
+                1800,
+                550
+              ],
+              "thickness_mm": 18,
+              "material_id": "plywood.carcass",
+              "net_area_m2": 1.98
+            },
+            "top_bottom": {
+              "qty": 2,
+              "unit": "each",
+              "dimensions_mm": [
+                564,
+                550
+              ],
+              "thickness_mm": 18,
+              "material_id": "plywood.carcass",
+              "net_area_m2": 0.6204
+            },
+            "back": {
+              "qty": 1,
+              "unit": "each",
+              "dimensions_mm": [
+                600,
+                1800
+              ],
+              "thickness_mm": 6,
+              "material_id": "plywood.back",
+              "net_area_m2": 1.08
+            },
+            "partition": {
+              "qty": 0,
+              "unit": "each"
+            },
+            "shutter": {
+              "qty": 1,
+              "unit": "each",
+              "dimensions_mm": [
+                1796,
+                596.0
+              ],
+              "thickness_mm": 18,
+              "material_id": "plywood.shutter",
+              "net_area_m2": 1.070416,
+              "note": "Finished target dimensions. Approve substrate cuts after edge-band and fabrication allowance."
+            },
+            "decorative_hpl": {
+              "qty": 1.070416,
+              "unit": "m2",
+              "note": "Net geometry, one face per leaf"
+            },
+            "balancing_hpl": {
+              "qty": 1.070416,
+              "unit": "m2",
+              "note": "Net geometry, one reverse face per leaf"
+            },
+            "shutter_edge": {
+              "qty": 4.784,
+              "unit": "m",
+              "note": "Net perimeter"
+            },
+            "hinge": {
+              "qty": null,
+              "unit": "each",
+              "note": "Input supplied for arithmetic; verify exact hinge against finished door"
+            },
+            "plate": {
+              "qty": null,
+              "unit": "each",
+              "note": "For hinge family requiring separate plates"
+            },
+            "handle": {
+              "qty": null,
+              "unit": "each"
+            },
+            "carcass_finish": {
+              "qty": null,
+              "unit": "m2",
+              "note": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+            },
+            "carcass_edge": {
+              "qty": null,
+              "unit": "m",
+              "note": "Specify each exposed edge and edging treatment."
+            },
+            "shelf_supports": {
+              "qty": null,
+              "unit": "each",
+              "note": "Specify fixed joinery or pin/cleat SKU and approved support count."
+            },
+            "carcass_fasteners": {
+              "qty": null,
+              "unit": "each",
+              "note": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+            },
+            "hinge_fasteners": {
+              "qty": null,
+              "unit": "each",
+              "note": "Use exact hinge and mounting-plate fixing schedule."
+            },
+            "wall_fixing": {
+              "qty": null,
+              "unit": "each",
+              "note": "Confirm substrate, fixing points and anti-tip requirements."
+            },
+            "plinth_or_levelers": {
+              "qty": null,
+              "unit": "each",
+              "note": "Specify site support and adjustability."
+            },
+            "adhesive": {
+              "qty": null,
+              "unit": "kg",
+              "note": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+            },
+            "rail_supports": {
+              "qty": null,
+              "unit": "each",
+              "note": "Select rail and manufacturer-approved end and intermediate supports."
+            },
+            "labour": {
+              "qty": 4.5,
+              "unit": "person-hour",
+              "note": "Calculated from supplied shop and installation norms"
+            },
+            "plywood_order": {
+              "qty": null,
+              "unit": "sheet",
+              "note": "Group by SKU, thickness and grain; nest with trim, kerf and reusable offcuts."
+            },
+            "hpl_order": {
+              "qty": null,
+              "unit": "sheet",
+              "note": "Nest decorative and balancing materials by SKU and pattern direction."
+            },
+            "wastage": {
+              "qty": null,
+              "unit": "m2",
+              "note": "Use a verified cut plan and account for reusable offcuts separately."
+            },
+            "internal_drawers": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "jewellery_drawer": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "lock_or_safe": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "mirror": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "pull_down_hanger": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "sensor_light": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "shoe_insert": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "tie_belt_organiser": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "trouser_pullout": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            },
+            "wardrobe_rail": {
+              "qty": 0,
+              "unit": "each",
+              "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+            }
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "bom_rejects_net_area_as_purchase",
+      "inputs": [
+        {
+          "mode": "BOM_BASED",
+          "work_id": "wardrobe.hinged",
+          "fabrication_inputs": {
+            "width_mm": 600,
+            "height_mm": 1800,
+            "box_depth_mm": 550,
+            "carcass_mm": 18,
+            "back_mm": 6,
+            "shutter_mm": 18,
+            "partition_mm": 18,
+            "bay_widths_mm": [
+              564
+            ],
+            "shelves": [],
+            "doors": 1,
+            "side_reveal_mm": 2,
+            "end_reveal_mm": 2,
+            "meeting_gap_mm": 0,
+            "optional_accessories": {},
+            "approved_labour": [
+              {
+                "operation": "shop",
+                "qty": 4,
+                "hours_per_unit": 0.5
+              },
+              {
+                "operation": "fit",
+                "qty": 2,
+                "hours_per_unit": 1.25
+              }
+            ],
+            "approved_stock_plan": {
+              "plywood.carcass@18mm": {
+                "sheets": 2,
+                "length_mm": 2440,
+                "width_mm": 1220,
+                "reusable_offcut_m2": 2
+              },
+              "plywood.back@6mm": {
+                "sheets": 1,
+                "length_mm": 2440,
+                "width_mm": 1220,
+                "reusable_offcut_m2": 1.5
+              },
+              "plywood.shutter@18mm": {
+                "sheets": 1,
+                "length_mm": 2440,
+                "width_mm": 1220,
+                "reusable_offcut_m2": 1.5
+              }
+            }
+          },
+          "rates": [
+            {
+              "id": "stock",
+              "revision": 1,
+              "purpose": "material_purchase",
+              "variant_id": "18mm",
+              "unit": "sheet",
+              "amount": "1250",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "purchase.carcass"
+              ]
+            },
+            {
+              "id": "labour",
+              "revision": 1,
+              "purpose": "labour",
+              "variant_id": "shop_install",
+              "unit": "person-hour",
+              "amount": "200",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "labour.shop_fit"
+              ]
+            }
+          ],
+          "required_charge_components": [
+            {
+              "scope_id": "wardrobe-1",
+              "component": "purchase.carcass"
+            },
+            {
+              "scope_id": "wardrobe-1",
+              "component": "labour.shop_fit"
+            }
+          ],
+          "lines": [
+            {
+              "id": "stock",
+              "scope_id": "wardrobe-1",
+              "variant_id": "18mm",
+              "rate_ref": {
+                "id": "stock",
+                "revision": 1
+              },
+              "quantity_source": {
+                "kind": "bom_line",
+                "key": "side"
+              }
+            },
+            {
+              "id": "labour",
+              "scope_id": "wardrobe-1",
+              "variant_id": "shop_install",
+              "rate_ref": {
+                "id": "labour",
+                "revision": 1
+              },
+              "quantity_source": {
+                "kind": "bom_line",
+                "key": "labour"
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0.10",
+            "markup_fraction": "0.20",
+            "discount_fraction": "0.05",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "error": "gross quantity evidence"
+      },
+      "actual": {
+        "error": "Material purchases require gross quantity evidence"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "area_conversion",
+      "inputs": [
+        {
+          "value": "1",
+          "unit": "ft2"
+        },
+        "m2"
+      ],
+      "expected": "0.09290304",
+      "actual": "0.09290304",
+      "status": "passed"
+    },
+    {
+      "id": "length_conversion",
+      "inputs": [
+        {
+          "value": 304.8,
+          "unit": "mm"
+        },
+        "ft"
+      ],
+      "expected": "1",
+      "actual": "1",
+      "status": "passed"
+    },
+    {
+      "id": "running_length_multiple",
+      "inputs": [
+        "work.running_length.v1",
+        {
+          "length": {
+            "value": 3,
+            "unit": "ft"
+          },
+          "quantity": 2
+        }
+      ],
+      "expected": {
+        "value": "1.8288",
+        "unit": "m"
+      },
+      "actual": {
+        "value": "1.8288",
+        "unit": "m"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "surface_area_from_dimensions",
+      "inputs": [
+        "work.surface_area.v1",
+        {
+          "width": {
+            "value": 2,
+            "unit": "m"
+          },
+          "height": {
+            "value": 3,
+            "unit": "m"
+          },
+          "quantity": 2
+        }
+      ],
+      "expected": {
+        "value": "12",
+        "unit": "m2"
+      },
+      "actual": {
+        "value": "12",
+        "unit": "m2"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "rectangular_parts_area",
+      "inputs": [
+        [
+          {
+            "width": {
+              "value": 1800,
+              "unit": "mm"
+            },
+            "height": {
+              "value": 560,
+              "unit": "mm"
+            },
+            "quantity": 2
+          },
+          {
+            "width": {
+              "value": 600,
+              "unit": "mm"
+            },
+            "height": {
+              "value": 560,
+              "unit": "mm"
+            },
+            "quantity": 1
+          }
+        ]
+      ],
+      "expected": {
+        "value": "2.352",
+        "unit": "m2"
+      },
+      "actual": {
+        "value": "2.352",
+        "unit": "m2"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "blum_lift_power_factor",
+      "inputs": [
+        {
+          "cabinet_height_mm": 500,
+          "front_weight_without_handle_kg": "5.4",
+          "handle_weight_kg": "0.3"
+        }
+      ],
+      "expected": "3000",
+      "actual": "3000",
+      "status": "passed"
+    },
+    {
+      "id": "no_unapproved_profile_default",
+      "inputs": [
+        "wardrobe.hinged"
+      ],
+      "expected": {
+        "error": "No matching construction profile"
+      },
+      "actual": {
+        "error": "No matching construction profile for wardrobe.hinged"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "net_wall_openings",
+      "inputs": [
+        "work.net_wall_area.v1",
+        {
+          "width": {
+            "value": 5,
+            "unit": "m"
+          },
+          "height": {
+            "value": 3,
+            "unit": "m"
+          },
+          "openings": [
+            {
+              "width": {
+                "value": 1,
+                "unit": "m"
+              },
+              "height": {
+                "value": 2,
+                "unit": "m"
+              }
+            }
+          ],
+          "quantity": 2
+        }
+      ],
+      "expected": {
+        "value": "26",
+        "unit": "m2"
+      },
+      "actual": {
+        "value": "26",
+        "unit": "m2"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "invalid_dimensions",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": -1,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "error": "positive"
+      },
+      "actual": {
+        "error": "width must be finite and positive"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "missing_price_keeps_total_unknown",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": null
+            },
+            {
+              "id": "mirror",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.per_unit.v1",
+              "inputs": {
+                "quantity": 1
+              },
+              "variant_id": "mirror",
+              "rate_ref": {
+                "id": "mirror",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "status": "incomplete",
+        "known_subtotal": "1000.00",
+        "total": null
+      },
+      "actual": {
+        "status": "incomplete",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "quantity": {
+              "value": "5.20257024",
+              "unit": "m2"
+            },
+            "rate_ref": null,
+            "amount": null
+          },
+          {
+            "line_id": "mirror",
+            "quantity": {
+              "value": "1",
+              "unit": "each"
+            },
+            "rate_ref": {
+              "id": "mirror",
+              "revision": 1
+            },
+            "amount": "1000.00"
+          }
+        ],
+        "missing": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "reason": "missing_rate"
+          }
+        ],
+        "known_subtotal": "1000.00",
+        "total": null,
+        "adjustments": null
+      },
+      "status": "passed"
+    },
+    {
+      "id": "incompatible_hardware_material",
+      "inputs": [
+        "hettich.9275787.v1",
+        {
+          "door_count": 2,
+          "thickness_mm": 36,
+          "door_width_mm": 800,
+          "weight_kg": 82,
+          "material": "glass"
+        }
+      ],
+      "expected": {
+        "error": "wood"
+      },
+      "actual": {
+        "error": "material must equal wood for this hardware SKU"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "compatible_hardware_input",
+      "inputs": [
+        "hettich.9275787.v1",
+        {
+          "door_count": 2,
+          "thickness_mm": 36,
+          "door_width_mm": 800,
+          "weight_kg": 82,
+          "material": "wood"
+        }
+      ],
+      "expected": {
+        "compatible": true
+      },
+      "actual": {
+        "compatible": true
+      },
+      "status": "passed"
+    },
+    {
+      "id": "material_variant_change",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "acrylic",
+              "rate_ref": {
+                "id": "wardrobe-acrylic",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "total": "132160.00"
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "quantity": {
+              "value": "5.20257024",
+              "unit": "m2"
+            },
+            "rate_ref": {
+              "id": "wardrobe-acrylic",
+              "revision": 1
+            },
+            "amount": "112000.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "112000.00",
+        "total": "132160.00",
+        "adjustments": {
+          "overhead": "0.00",
+          "markup": "0.00",
+          "discount": "0.00",
+          "tax": "20160.00"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "variant_requires_matching_rate",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "acrylic",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "error": "variant"
+      },
+      "actual": {
+        "error": "Rate variant does not match selected variant"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "original_rate_snapshot",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "total": "92512.00"
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "quantity": {
+              "value": "5.20257024",
+              "unit": "m2"
+            },
+            "rate_ref": {
+              "id": "wardrobe",
+              "revision": 1
+            },
+            "amount": "78400.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "78400.00",
+        "total": "92512.00",
+        "adjustments": {
+          "overhead": "0.00",
+          "markup": "0.00",
+          "discount": "0.00",
+          "tax": "14112.00"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "revised_rate_snapshot",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 2
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "total": "99120.00"
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "quantity": {
+              "value": "5.20257024",
+              "unit": "m2"
+            },
+            "rate_ref": {
+              "id": "wardrobe",
+              "revision": 2
+            },
+            "amount": "84000.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "84000.00",
+        "total": "99120.00",
+        "adjustments": {
+          "overhead": "0.00",
+          "markup": "0.00",
+          "discount": "0.00",
+          "tax": "15120.00"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "optional_accessory",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            },
+            {
+              "id": "mirror",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.per_unit.v1",
+              "inputs": {
+                "quantity": 1
+              },
+              "variant_id": "mirror",
+              "rate_ref": {
+                "id": "mirror",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "known_subtotal": "79400.00",
+        "total": "93692.00"
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "quantity": {
+              "value": "5.20257024",
+              "unit": "m2"
+            },
+            "rate_ref": {
+              "id": "wardrobe",
+              "revision": 1
+            },
+            "amount": "78400.00"
+          },
+          {
+            "line_id": "mirror",
+            "quantity": {
+              "value": "1",
+              "unit": "each"
+            },
+            "rate_ref": {
+              "id": "mirror",
+              "revision": 1
+            },
+            "amount": "1000.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "79400.00",
+        "total": "93692.00",
+        "adjustments": {
+          "overhead": "0.00",
+          "markup": "0.00",
+          "discount": "0.00",
+          "tax": "14292.00"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "duplicate_semantic_charge",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            },
+            {
+              "id": "mirror",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.per_unit.v1",
+              "inputs": {
+                "quantity": 1
+              },
+              "variant_id": "mirror",
+              "rate_ref": {
+                "id": "mirror",
+                "revision": 1
+              }
+            },
+            {
+              "id": "duplicate-mirror",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.per_unit.v1",
+              "inputs": {
+                "quantity": 1
+              },
+              "variant_id": "mirror",
+              "rate_ref": {
+                "id": "mirror",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "error": "Duplicate charge"
+      },
+      "actual": {
+        "error": "Duplicate charge in bedroom1-unit1: accessory.mirror"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "decimal_line_rounding",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "mirror",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.per_unit.v1",
+              "inputs": {
+                "quantity": 1
+              },
+              "variant_id": "mirror",
+              "rate_ref": {
+                "id": "mirror",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "known_subtotal": "1000.00",
+        "total": "1180.00"
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "mirror",
+            "quantity": {
+              "value": "1",
+              "unit": "each"
+            },
+            "rate_ref": {
+              "id": "mirror",
+              "revision": 1
+            },
+            "amount": "1000.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "1000.00",
+        "total": "1180.00",
+        "adjustments": {
+          "overhead": "0.00",
+          "markup": "0.00",
+          "discount": "0.00",
+          "tax": "180.00"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "multiple_identical_units",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 2
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "total": "185024.00"
+      },
+      "actual": {
+        "status": "calculated",
+        "mode": "WORK_RATE",
+        "currency": "INR",
+        "lines": [
+          {
+            "line_id": "bedroom-wardrobe",
+            "quantity": {
+              "value": "10.40514048",
+              "unit": "m2"
+            },
+            "rate_ref": {
+              "id": "wardrobe",
+              "revision": 1
+            },
+            "amount": "156800.00"
+          }
+        ],
+        "missing": [],
+        "known_subtotal": "156800.00",
+        "total": "185024.00",
+        "adjustments": {
+          "overhead": "0.00",
+          "markup": "0.00",
+          "discount": "0.00",
+          "tax": "28224.00"
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "same_unit_wrong_measurement_basis",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.surface_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "error": "measurement basis"
+      },
+      "actual": {
+        "error": "Rate measurement basis does not match the formula"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "cross_mode_rate_rejected",
+      "inputs": [
+        {
+          "mode": "WORK_RATE",
+          "rates": [
+            {
+              "id": "wardrobe",
+              "revision": 1,
+              "purpose": "material_purchase",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1400",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe",
+              "revision": 2,
+              "purpose": "finished_work",
+              "variant_id": "laminate",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "1500",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "wardrobe-acrylic",
+              "revision": 1,
+              "purpose": "finished_work",
+              "variant_id": "acrylic",
+              "formula_id": "work.front_area.v1",
+              "unit": "ft2",
+              "amount": "2000",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "materials",
+                "labour",
+                "installation"
+              ]
+            },
+            {
+              "id": "mirror",
+              "revision": 1,
+              "purpose": "accessory",
+              "variant_id": "mirror",
+              "formula_id": "work.per_unit.v1",
+              "unit": "each",
+              "amount": "999.995",
+              "currency": "INR",
+              "tax_basis": "exclusive",
+              "includes": [
+                "accessory.mirror"
+              ]
+            }
+          ],
+          "lines": [
+            {
+              "id": "bedroom-wardrobe",
+              "scope_id": "bedroom1-unit1",
+              "formula_id": "work.front_area.v1",
+              "inputs": {
+                "width": {
+                  "value": 8,
+                  "unit": "ft"
+                },
+                "height": {
+                  "value": 7,
+                  "unit": "ft"
+                },
+                "quantity": 1
+              },
+              "variant_id": "laminate",
+              "rate_ref": {
+                "id": "wardrobe",
+                "revision": 1
+              }
+            }
+          ],
+          "adjustments": {
+            "overhead_fraction": "0",
+            "markup_fraction": "0",
+            "discount_fraction": "0",
+            "tax_fraction": "0.18"
+          }
+        }
+      ],
+      "expected": {
+        "error": "pricing mode"
+      },
+      "actual": {
+        "error": "Rate wardrobe is outside WORK_RATE pricing mode"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "unapproved_default_blocks_bom",
+      "inputs": [
+        {
+          "id": "profile.wardrobe_hinged.applied_back.v1",
+          "work_id": "wardrobe.hinged",
+          "phase1_profile_id": "frameless_full_sides_applied_back",
+          "profile_revision": 1,
+          "status": "executable_research_candidate",
+          "formula_id": "bom.hinged_wardrobe.v1",
+          "approval": {
+            "status": "designer_pending",
+            "reviewed_by": null,
+            "review_date": null,
+            "evidence": null
+          },
+          "internal_fabrication_inputs": [
+            {
+              "ids": [
+                "width_mm",
+                "height_mm",
+                "box_depth_mm",
+                "carcass_mm",
+                "partition_mm",
+                "back_mm",
+                "shutter_mm"
+              ],
+              "unit": "mm",
+              "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+              "formula_ids": [
+                "sides",
+                "top_bottom",
+                "applied_back",
+                "partition"
+              ]
+            },
+            {
+              "ids": [
+                "bay_widths_mm",
+                "partition_depth_mm",
+                "shelves"
+              ],
+              "unit": "mm, count and bay index",
+              "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+              "formula_ids": [
+                "bay_width_check",
+                "bay_shelf"
+              ]
+            },
+            {
+              "ids": [
+                "doors",
+                "side_reveal_mm",
+                "end_reveal_mm",
+                "meeting_gap_mm"
+              ],
+              "unit": "each, mm",
+              "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+              "formula_ids": [
+                "shutter_leaf"
+              ]
+            },
+            {
+              "ids": [
+                "hinges_per_leaf",
+                "handles_per_leaf",
+                "optional_accessories"
+              ],
+              "unit": "each",
+              "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+              "formula_ids": [
+                "hinges_and_plates",
+                "pulls"
+              ]
+            },
+            {
+              "ids": [
+                "approved_labour",
+                "approved_stock_plan"
+              ],
+              "unit": "operation unit, person-hour, mm, m2, sheet",
+              "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+              "formula_ids": [
+                "approved_labour_hours",
+                "nesting_wastage"
+              ]
+            }
+          ],
+          "legacy_rule_ids": [
+            "sides",
+            "top_bottom",
+            "applied_back",
+            "partition",
+            "bay_shelf",
+            "bay_width_check",
+            "shutter_leaf",
+            "board_net",
+            "finished_surface_laminate",
+            "shutter_edge_band",
+            "hinges_and_plates",
+            "pulls",
+            "nesting_wastage",
+            "approved_labour_hours",
+            "box_plus_applied_back_depth"
+          ],
+          "bom_template_ref": "master/work-catalogue.json#/works/0/bom_template",
+          "compatibility_checks": []
+        },
+        {
+          "width_mm": 1200,
+          "height_mm": 2100,
+          "box_depth_mm": 560,
+          "carcass_mm": 18,
+          "back_mm": 6,
+          "shutter_mm": 18,
+          "partition_mm": 18,
+          "bay_widths_mm": [
+            582,
+            564
+          ],
+          "shelves": [
+            {
+              "bay": 0,
+              "qty": 3,
+              "depth_mm": 530,
+              "total_clearance_mm": 2
+            }
+          ],
+          "partition_depth_mm": 530,
+          "doors": 2,
+          "side_reveal_mm": 2,
+          "end_reveal_mm": 2,
+          "meeting_gap_mm": 2,
+          "hinges_per_leaf": [
+            5,
+            5
+          ],
+          "handles_per_leaf": 1,
+          "optional_accessories": {
+            "wardrobe_rail": 1,
+            "sensor_light": 1
+          }
+        }
+      ],
+      "expected": {
+        "error": "approval"
+      },
+      "actual": {
+        "error": "Construction profile requires designer approval"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "candidate_bom_preserves_geometry",
+      "inputs": [
+        {
+          "id": "profile.wardrobe_hinged.applied_back.v1",
+          "work_id": "wardrobe.hinged",
+          "phase1_profile_id": "frameless_full_sides_applied_back",
+          "profile_revision": 1,
+          "status": "executable_research_candidate",
+          "formula_id": "bom.hinged_wardrobe.v1",
+          "approval": {
+            "status": "designer_pending",
+            "reviewed_by": null,
+            "review_date": null,
+            "evidence": null
+          },
+          "internal_fabrication_inputs": [
+            {
+              "ids": [
+                "width_mm",
+                "height_mm",
+                "box_depth_mm",
+                "carcass_mm",
+                "partition_mm",
+                "back_mm",
+                "shutter_mm"
+              ],
+              "unit": "mm",
+              "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+              "formula_ids": [
+                "sides",
+                "top_bottom",
+                "applied_back",
+                "partition"
+              ]
+            },
+            {
+              "ids": [
+                "bay_widths_mm",
+                "partition_depth_mm",
+                "shelves"
+              ],
+              "unit": "mm, count and bay index",
+              "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+              "formula_ids": [
+                "bay_width_check",
+                "bay_shelf"
+              ]
+            },
+            {
+              "ids": [
+                "doors",
+                "side_reveal_mm",
+                "end_reveal_mm",
+                "meeting_gap_mm"
+              ],
+              "unit": "each, mm",
+              "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+              "formula_ids": [
+                "shutter_leaf"
+              ]
+            },
+            {
+              "ids": [
+                "hinges_per_leaf",
+                "handles_per_leaf",
+                "optional_accessories"
+              ],
+              "unit": "each",
+              "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+              "formula_ids": [
+                "hinges_and_plates",
+                "pulls"
+              ]
+            },
+            {
+              "ids": [
+                "approved_labour",
+                "approved_stock_plan"
+              ],
+              "unit": "operation unit, person-hour, mm, m2, sheet",
+              "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+              "formula_ids": [
+                "approved_labour_hours",
+                "nesting_wastage"
+              ]
+            }
+          ],
+          "legacy_rule_ids": [
+            "sides",
+            "top_bottom",
+            "applied_back",
+            "partition",
+            "bay_shelf",
+            "bay_width_check",
+            "shutter_leaf",
+            "board_net",
+            "finished_surface_laminate",
+            "shutter_edge_band",
+            "hinges_and_plates",
+            "pulls",
+            "nesting_wastage",
+            "approved_labour_hours",
+            "box_plus_applied_back_depth"
+          ],
+          "bom_template_ref": "master/work-catalogue.json#/works/0/bom_template",
+          "compatibility_checks": []
+        },
+        {
+          "width_mm": 1200,
+          "height_mm": 2100,
+          "box_depth_mm": 560,
+          "carcass_mm": 18,
+          "back_mm": 6,
+          "shutter_mm": 18,
+          "partition_mm": 18,
+          "bay_widths_mm": [
+            582,
+            564
+          ],
+          "shelves": [
+            {
+              "bay": 0,
+              "qty": 3,
+              "depth_mm": 530,
+              "total_clearance_mm": 2
+            }
+          ],
+          "partition_depth_mm": 530,
+          "doors": 2,
+          "side_reveal_mm": 2,
+          "end_reveal_mm": 2,
+          "meeting_gap_mm": 2,
+          "hinges_per_leaf": [
+            5,
+            5
+          ],
+          "handles_per_leaf": 1,
+          "optional_accessories": {
+            "wardrobe_rail": 1,
+            "sensor_light": 1
+          }
+        }
+      ],
+      "expected": {
+        "front_m2": 2.52
+      },
+      "actual": {
+        "front_m2": 2.52,
+        "front_ft2": 27.125054250108498,
+        "box_plus_back_depth_mm": 566,
+        "board_net_m2_by_role": {
+          "plywood.carcass@18mm": 4.5778799999999995,
+          "plywood.back@6mm": 2.52,
+          "plywood.partition@18mm": 1.09392,
+          "plywood.shutter@18mm": 2.502624
+        },
+        "stock_plan_by_role": {},
+        "labour_operations": [],
+        "bom": {
+          "side": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              2100,
+              560
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 2.352
+          },
+          "top_bottom": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              1164,
+              560
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 1.30368
+          },
+          "back": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              1200,
+              2100
+            ],
+            "thickness_mm": 6,
+            "material_id": "plywood.back",
+            "net_area_m2": 2.52
+          },
+          "partition": {
+            "qty": 1,
+            "unit": "each",
+            "dimensions_mm": [
+              2064,
+              530
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.partition",
+            "net_area_m2": 1.09392
+          },
+          "shelf_1": {
+            "qty": 3,
+            "unit": "each",
+            "dimensions_mm": [
+              580,
+              530
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.carcass",
+            "net_area_m2": 0.9222
+          },
+          "shutter": {
+            "qty": 2,
+            "unit": "each",
+            "dimensions_mm": [
+              2096,
+              597.0
+            ],
+            "thickness_mm": 18,
+            "material_id": "plywood.shutter",
+            "net_area_m2": 2.502624,
+            "note": "Finished target dimensions. Approve substrate cuts after edge-band and fabrication allowance."
+          },
+          "decorative_hpl": {
+            "qty": 2.502624,
+            "unit": "m2",
+            "note": "Net geometry, one face per leaf"
+          },
+          "balancing_hpl": {
+            "qty": 2.502624,
+            "unit": "m2",
+            "note": "Net geometry, one reverse face per leaf"
+          },
+          "shutter_edge": {
+            "qty": 10.772,
+            "unit": "m",
+            "note": "Net perimeter"
+          },
+          "hinge": {
+            "qty": 10,
+            "unit": "each",
+            "note": "Input supplied for arithmetic; verify exact hinge against finished door"
+          },
+          "plate": {
+            "qty": 10,
+            "unit": "each",
+            "note": "For hinge family requiring separate plates"
+          },
+          "handle": {
+            "qty": 2,
+            "unit": "each"
+          },
+          "carcass_finish": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Specify each finished face and stock system, including backing panels, shelves and partitions."
+          },
+          "carcass_edge": {
+            "qty": null,
+            "unit": "m",
+            "note": "Specify each exposed edge and edging treatment."
+          },
+          "shelf_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify fixed joinery or pin/cleat SKU and approved support count."
+          },
+          "carcass_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm fasteners by joint, mounting substrate and fixing schedule."
+          },
+          "hinge_fasteners": {
+            "qty": null,
+            "unit": "each",
+            "note": "Use exact hinge and mounting-plate fixing schedule."
+          },
+          "wall_fixing": {
+            "qty": null,
+            "unit": "each",
+            "note": "Confirm substrate, fixing points and anti-tip requirements."
+          },
+          "plinth_or_levelers": {
+            "qty": null,
+            "unit": "each",
+            "note": "Specify site support and adjustability."
+          },
+          "adhesive": {
+            "qty": null,
+            "unit": "kg",
+            "note": "Specify compatible adhesive SKU and spread rate for each substrate/finish."
+          },
+          "rail_supports": {
+            "qty": null,
+            "unit": "each",
+            "note": "Select rail and manufacturer-approved end and intermediate supports."
+          },
+          "labour": {
+            "qty": null,
+            "unit": "person-hour",
+            "note": "Use an approved shop/site operation schedule. CPWD references remain item-specific."
+          },
+          "plywood_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Group by SKU, thickness and grain; nest with trim, kerf and reusable offcuts."
+          },
+          "hpl_order": {
+            "qty": null,
+            "unit": "sheet",
+            "note": "Nest decorative and balancing materials by SKU and pattern direction."
+          },
+          "wastage": {
+            "qty": null,
+            "unit": "m2",
+            "note": "Use a verified cut plan and account for reusable offcuts separately."
+          },
+          "internal_drawers": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "jewellery_drawer": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "lock_or_safe": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "mirror": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "pull_down_hanger": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "sensor_light": {
+            "qty": 1,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "shoe_insert": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "tie_belt_organiser": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "trouser_pullout": {
+            "qty": 0,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          },
+          "wardrobe_rail": {
+            "qty": 1,
+            "unit": "each",
+            "note": "Selected allowance count; confirm fitting dimensions and component recipe"
+          }
+        }
+      },
+      "status": "passed"
+    },
+    {
+      "id": "incomplete_profile_rejected",
+      "inputs": [
+        {
+          "id": "profile.wardrobe_hinged.applied_back.v1",
+          "work_id": "wardrobe.hinged",
+          "phase1_profile_id": "frameless_full_sides_applied_back",
+          "profile_revision": 1,
+          "status": "executable_research_candidate",
+          "formula_id": null,
+          "approval": {
+            "status": "designer_pending",
+            "reviewed_by": null,
+            "review_date": null,
+            "evidence": null
+          },
+          "internal_fabrication_inputs": [
+            {
+              "ids": [
+                "width_mm",
+                "height_mm",
+                "box_depth_mm",
+                "carcass_mm",
+                "partition_mm",
+                "back_mm",
+                "shutter_mm"
+              ],
+              "unit": "mm",
+              "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+              "formula_ids": [
+                "sides",
+                "top_bottom",
+                "applied_back",
+                "partition"
+              ]
+            },
+            {
+              "ids": [
+                "bay_widths_mm",
+                "partition_depth_mm",
+                "shelves"
+              ],
+              "unit": "mm, count and bay index",
+              "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+              "formula_ids": [
+                "bay_width_check",
+                "bay_shelf"
+              ]
+            },
+            {
+              "ids": [
+                "doors",
+                "side_reveal_mm",
+                "end_reveal_mm",
+                "meeting_gap_mm"
+              ],
+              "unit": "each, mm",
+              "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+              "formula_ids": [
+                "shutter_leaf"
+              ]
+            },
+            {
+              "ids": [
+                "hinges_per_leaf",
+                "handles_per_leaf",
+                "optional_accessories"
+              ],
+              "unit": "each",
+              "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+              "formula_ids": [
+                "hinges_and_plates",
+                "pulls"
+              ]
+            },
+            {
+              "ids": [
+                "approved_labour",
+                "approved_stock_plan"
+              ],
+              "unit": "operation unit, person-hour, mm, m2, sheet",
+              "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+              "formula_ids": [
+                "approved_labour_hours",
+                "nesting_wastage"
+              ]
+            }
+          ],
+          "legacy_rule_ids": [
+            "sides",
+            "top_bottom",
+            "applied_back",
+            "partition",
+            "bay_shelf",
+            "bay_width_check",
+            "shutter_leaf",
+            "board_net",
+            "finished_surface_laminate",
+            "shutter_edge_band",
+            "hinges_and_plates",
+            "pulls",
+            "nesting_wastage",
+            "approved_labour_hours",
+            "box_plus_applied_back_depth"
+          ],
+          "bom_template_ref": "master/work-catalogue.json#/works/0/bom_template",
+          "compatibility_checks": []
+        },
+        {
+          "width_mm": 1200,
+          "height_mm": 2100,
+          "box_depth_mm": 560,
+          "carcass_mm": 18,
+          "back_mm": 6,
+          "shutter_mm": 18,
+          "partition_mm": 18,
+          "bay_widths_mm": [
+            582,
+            564
+          ],
+          "shelves": [
+            {
+              "bay": 0,
+              "qty": 3,
+              "depth_mm": 530,
+              "total_clearance_mm": 2
+            }
+          ],
+          "partition_depth_mm": 530,
+          "doors": 2,
+          "side_reveal_mm": 2,
+          "end_reveal_mm": 2,
+          "meeting_gap_mm": 2,
+          "hinges_per_leaf": [
+            5,
+            5
+          ],
+          "handles_per_leaf": 1,
+          "optional_accessories": {
+            "wardrobe_rail": 1,
+            "sensor_light": 1
+          }
+        }
+      ],
+      "expected": {
+        "error": "executable"
+      },
+      "actual": {
+        "error": "Construction profile has no executable BOM formula"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "incomplete_fabrication_rejected",
+      "inputs": [
+        {
+          "id": "profile.wardrobe_hinged.applied_back.v1",
+          "work_id": "wardrobe.hinged",
+          "phase1_profile_id": "frameless_full_sides_applied_back",
+          "profile_revision": 1,
+          "status": "executable_research_candidate",
+          "formula_id": "bom.hinged_wardrobe.v1",
+          "approval": {
+            "status": "designer_pending",
+            "reviewed_by": null,
+            "review_date": null,
+            "evidence": null
+          },
+          "internal_fabrication_inputs": [
+            {
+              "ids": [
+                "width_mm",
+                "height_mm",
+                "box_depth_mm",
+                "carcass_mm",
+                "partition_mm",
+                "back_mm",
+                "shutter_mm"
+              ],
+              "unit": "mm",
+              "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+              "formula_ids": [
+                "sides",
+                "top_bottom",
+                "applied_back",
+                "partition"
+              ]
+            },
+            {
+              "ids": [
+                "bay_widths_mm",
+                "partition_depth_mm",
+                "shelves"
+              ],
+              "unit": "mm, count and bay index",
+              "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+              "formula_ids": [
+                "bay_width_check",
+                "bay_shelf"
+              ]
+            },
+            {
+              "ids": [
+                "doors",
+                "side_reveal_mm",
+                "end_reveal_mm",
+                "meeting_gap_mm"
+              ],
+              "unit": "each, mm",
+              "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+              "formula_ids": [
+                "shutter_leaf"
+              ]
+            },
+            {
+              "ids": [
+                "hinges_per_leaf",
+                "handles_per_leaf",
+                "optional_accessories"
+              ],
+              "unit": "each",
+              "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+              "formula_ids": [
+                "hinges_and_plates",
+                "pulls"
+              ]
+            },
+            {
+              "ids": [
+                "approved_labour",
+                "approved_stock_plan"
+              ],
+              "unit": "operation unit, person-hour, mm, m2, sheet",
+              "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+              "formula_ids": [
+                "approved_labour_hours",
+                "nesting_wastage"
+              ]
+            }
+          ],
+          "legacy_rule_ids": [
+            "sides",
+            "top_bottom",
+            "applied_back",
+            "partition",
+            "bay_shelf",
+            "bay_width_check",
+            "shutter_leaf",
+            "board_net",
+            "finished_surface_laminate",
+            "shutter_edge_band",
+            "hinges_and_plates",
+            "pulls",
+            "nesting_wastage",
+            "approved_labour_hours",
+            "box_plus_applied_back_depth"
+          ],
+          "bom_template_ref": "master/work-catalogue.json#/works/0/bom_template",
+          "compatibility_checks": []
+        },
+        {
+          "width_mm": 1000
+        }
+      ],
+      "expected": {
+        "error": "Missing fabrication"
+      },
+      "actual": {
+        "error": "Missing fabrication inputs: back_mm, bay_widths_mm, box_depth_mm, carcass_mm, doors, end_reveal_mm, height_mm, meeting_gap_mm, partition_mm, shelves, shutter_mm, side_reveal_mm"
+      },
+      "status": "passed"
+    }
+  ],
+  "phase2_fixture_rates": "Synthetic except for the archived 8 x 7 standalone illustration; never seed.",
+  "phase3_cases": [
+    {
+      "id": "empty_quote",
+      "expected": {
+        "error_contains": "empty"
+      },
+      "actual": "An empty quotation cannot be priced",
+      "status": "passed"
+    },
+    {
+      "id": "approved_quote",
+      "expected": "250.00",
+      "actual": "250.00",
+      "status": "passed"
+    },
+    {
+      "id": "inactive_rate",
+      "expected": {
+        "error_contains": "inactive"
+      },
+      "actual": "Rate is inactive",
+      "status": "passed"
+    },
+    {
+      "id": "unapproved_rate",
+      "expected": {
+        "error_contains": "approval"
+      },
+      "actual": "Recorded rate approval is required",
+      "status": "passed"
+    },
+    {
+      "id": "wrong_rate_work",
+      "expected": {
+        "error_contains": "work_id"
+      },
+      "actual": "Rate does not match the configured work_id",
+      "status": "passed"
+    },
+    {
+      "id": "wrong_rate_offer",
+      "expected": {
+        "error_contains": "offer_id"
+      },
+      "actual": "Rate does not match the configured offer_id",
+      "status": "passed"
+    },
+    {
+      "id": "wrong_rate_variant",
+      "expected": {
+        "error_contains": "variant_id"
+      },
+      "actual": "Rate does not match the configured variant_id",
+      "status": "passed"
+    },
+    {
+      "id": "wrong_rate_formula",
+      "expected": {
+        "error_contains": "formula_id"
+      },
+      "actual": "Rate does not match the configured formula_id",
+      "status": "passed"
+    },
+    {
+      "id": "future_rate",
+      "expected": {
+        "error_contains": "effective"
+      },
+      "actual": "Rate is outside its effective period",
+      "status": "passed"
+    },
+    {
+      "id": "exclusive_end_rate",
+      "expected": {
+        "error_contains": "effective"
+      },
+      "actual": "Rate is outside its effective period",
+      "status": "passed"
+    },
+    {
+      "id": "bad_rate_dates",
+      "expected": {
+        "error_contains": "effective_from"
+      },
+      "actual": "Invalid effective_from: expected YYYY-MM-DD",
+      "status": "passed"
+    },
+    {
+      "id": "reject_reference_rate",
+      "expected": {
+        "error_contains": "approved rate book"
+      },
+      "actual": "Rate is outside the approved rate book",
+      "status": "passed"
+    },
+    {
+      "id": "reject_fixture_rate",
+      "expected": {
+        "error_contains": "approved rate book"
+      },
+      "actual": "Rate is outside the approved rate book",
+      "status": "passed"
+    },
+    {
+      "id": "wrong_line_work",
+      "expected": {
+        "error_contains": "work_id"
+      },
+      "actual": "Selected work_id does not match the offer",
+      "status": "passed"
+    },
+    {
+      "id": "server_scope_alias_duplicate",
+      "expected": {
+        "error_contains": "Duplicate charge"
+      },
+      "actual": "Duplicate charge: same offer on the same physical scope",
+      "status": "passed"
+    },
+    {
+      "id": "client_scope_injection",
+      "expected": {
+        "error_contains": "server"
+      },
+      "actual": "Each line's scope and rate are server controlled",
+      "status": "passed"
+    },
+    {
+      "id": "client_rate_injection",
+      "expected": {
+        "error_contains": "server"
+      },
+      "actual": "Rates, scope and pricing parameters are server controlled",
+      "status": "passed"
+    },
+    {
+      "id": "mutually_exclusive_strategies",
+      "expected": {
+        "error_contains": "strategy"
+      },
+      "actual": "Exactly one configured pricing strategy is permitted per line",
+      "status": "passed"
+    },
+    {
+      "id": "production_cannot_omit_required_offer_cost",
+      "expected": {
+        "error_contains": "server"
+      },
+      "actual": "Rates, scope and pricing parameters are server controlled",
+      "status": "passed"
+    },
+    {
+      "id": "active_new_revision",
+      "expected": "315.00",
+      "actual": "315.00",
+      "status": "passed"
+    },
+    {
+      "id": "historical_replay_after_activation_change",
+      "expected": "250.00",
+      "actual": "250.00",
+      "status": "passed"
+    },
+    {
+      "id": "canonical_work_must_exist",
+      "expected": {
+        "error_contains": "canonical catalogue"
+      },
+      "actual": "Offer work_id is outside the canonical catalogue",
+      "status": "passed"
+    },
+    {
+      "id": "incomplete_required_offer_scope",
+      "expected": null,
+      "actual": null,
+      "status": "passed"
+    },
+    {
+      "id": "oversize_opening",
+      "expected": {
+        "error_contains": "wall bounds"
+      },
+      "actual": "Opening extends outside the wall bounds",
+      "status": "passed"
+    },
+    {
+      "id": "overlap",
+      "expected": {
+        "error_contains": "overlap"
+      },
+      "actual": "Rectangular openings overlap",
+      "status": "passed"
+    },
+    {
+      "id": "touching_openings",
+      "expected": {
+        "value": "11",
+        "unit": "m2"
+      },
+      "actual": {
+        "value": "11",
+        "unit": "m2"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "unlocated_multiple_openings",
+      "expected": {
+        "error_contains": "position"
+      },
+      "actual": "Provide x and y positions for all openings when testing overlap",
+      "status": "passed"
+    },
+    {
+      "id": "offset_opening_outside",
+      "expected": {
+        "error_contains": "wall bounds"
+      },
+      "actual": "Opening extends outside the wall bounds",
+      "status": "passed"
+    },
+    {
+      "id": "component_draft_rate",
+      "expected": [
+        "8.00",
+        "draft"
+      ],
+      "actual": [
+        "8.00",
+        "draft"
+      ],
+      "status": "passed"
+    },
+    {
+      "id": "material_update_marks_dependent_draft",
+      "expected": true,
+      "actual": true,
+      "status": "passed"
+    },
+    {
+      "id": "recalculate_work_rate",
+      "expected": "13.00",
+      "actual": "13.00",
+      "status": "passed"
+    },
+    {
+      "id": "draft_cannot_publish_without_policy",
+      "expected": {
+        "error_contains": "policy"
+      },
+      "actual": "An explicit publication policy is required",
+      "status": "passed"
+    },
+    {
+      "id": "stale_draft_cannot_publish",
+      "expected": {
+        "error_contains": "stale"
+      },
+      "actual": "Component draft is stale",
+      "status": "passed"
+    },
+    {
+      "id": "approved_new_revision",
+      "expected": true,
+      "actual": true,
+      "status": "passed"
+    },
+    {
+      "id": "published_component_offer",
+      "expected": "80.00",
+      "actual": "80.00",
+      "status": "passed"
+    },
+    {
+      "id": "component_draft_is_not_quotable",
+      "expected": {
+        "error_contains": "approved rate book"
+      },
+      "actual": "Rate is outside the approved rate book",
+      "status": "passed"
+    },
+    {
+      "id": "no_approval_before_publish",
+      "expected": {
+        "error_contains": "approval"
+      },
+      "actual": "Recorded rate approval is required",
+      "status": "passed"
+    },
+    {
+      "id": "publication_cannot_replace_revision",
+      "expected": {
+        "error_contains": "increasing"
+      },
+      "actual": "Supply a new increasing immutable rate revision",
+      "status": "passed"
+    },
+    {
+      "id": "bom_markup",
+      "expected": "2940.00",
+      "actual": "2940.00",
+      "status": "passed"
+    },
+    {
+      "id": "bom_profit_margin",
+      "expected": "3062.50",
+      "actual": "3062.50",
+      "status": "passed"
+    },
+    {
+      "id": "bom_rejects_markup_and_margin",
+      "expected": {
+        "error_contains": "mutually exclusive"
+      },
+      "actual": "Markup and profit margin are mutually exclusive; margin must be below one",
+      "status": "passed"
+    },
+    {
+      "id": "bom_missing_approved_cost_keeps_total_unknown",
+      "expected": null,
+      "actual": null,
+      "status": "passed"
+    },
+    {
+      "id": "bom_missing_mandatory_cost_definition",
+      "expected": {
+        "error_contains": "mandatory cost"
+      },
+      "actual": "BOM recipe is missing mandatory cost definitions",
+      "status": "passed"
+    },
+    {
+      "id": "bom_customer_cannot_override_fabrication",
+      "expected": {
+        "error_contains": "server controlled"
+      },
+      "actual": "BOM fabrication inputs are server controlled",
+      "status": "passed"
+    },
+    {
+      "id": "whole_pack_conversion",
+      "expected": 3,
+      "actual": 3,
+      "status": "passed"
+    },
+    {
+      "id": "pack_converts_millimetres",
+      "expected": {
+        "value": "2",
+        "unit": "m"
+      },
+      "actual": {
+        "value": "2",
+        "unit": "m"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "pack_unit_mismatch",
+      "expected": {
+        "error_contains": "Incompatible units"
+      },
+      "actual": "Incompatible units: l and kg",
+      "status": "passed"
+    },
+    {
+      "id": "material_import_fixture",
+      "expected": 1,
+      "actual": 1,
+      "status": "passed"
+    },
+    {
+      "id": "material_import_missing_rate",
+      "expected": {
+        "error_contains": "schema"
+      },
+      "actual": "Material import schema at rate: None is not valid under any of the given schemas",
+      "status": "passed"
+    },
+    {
+      "id": "paint_two_coat_coverage_whole_system",
+      "expected": {
+        "value": "2",
+        "unit": "l"
+      },
+      "actual": {
+        "value": "2",
+        "unit": "l"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "paint_system_validates_coat_basis",
+      "expected": {
+        "value": "2",
+        "unit": "l"
+      },
+      "actual": {
+        "value": "2",
+        "unit": "l"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "ceiling_paint_per_coat",
+      "expected": 4,
+      "actual": 4,
+      "status": "passed"
+    },
+    {
+      "id": "paint_sys_coats_mismatch",
+      "expected": {
+        "error_contains": "coating specification"
+      },
+      "actual": "Multi-coat coverage must match the requested coating specification",
+      "status": "passed"
+    },
+    {
+      "id": "tile_carton_explicit_waste",
+      "expected": 11,
+      "actual": 11,
+      "status": "passed"
+    },
+    {
+      "id": "gypsum_board_area_allowance",
+      "expected": 10,
+      "actual": 10,
+      "status": "passed"
+    },
+    {
+      "id": "glass_individually_measured_rectangles",
+      "expected": {
+        "value": "4.8",
+        "unit": "m2"
+      },
+      "actual": {
+        "value": "4.8",
+        "unit": "m2"
+      },
+      "status": "passed"
+    },
+    {
+      "id": "electrical_point_count_and_pack",
+      "expected": 2,
+      "actual": 2,
+      "status": "passed"
+    },
+    {
+      "id": "wallpaper_straight_repeat",
+      "expected": {
+        "drops": 6,
+        "drop_length_m": "2.5",
+        "rolls": 2
+      },
+      "actual": {
+        "drops": 6,
+        "drop_length_m": "2.5",
+        "rolls": 2
+      },
+      "status": "passed"
+    },
+    {
+      "id": "wallpaper_drop_match_requires_layout",
+      "expected": {
+        "error_contains": "layout"
+      },
+      "actual": "This match requires a manufacturer-specific strip layout",
+      "status": "passed"
+    },
+    {
+      "id": "skirting_explicit_deductions",
+      "expected": {
+        "value": "13",
+        "unit": "m"
+      },
+      "actual": {
+        "value": "13",
+        "unit": "m"
+      },
+      "status": "passed"
+    }
+  ],
+  "catalogue_integration": "master/catalogue-integration-results.json"
+}

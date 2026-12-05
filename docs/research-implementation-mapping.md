@@ -1,0 +1,42 @@
+# Phase 4 research-to-implementation mapping
+
+The Python research workspace is the source of truth for the port. The module and entity names below are proposed targets. The application workspace was empty at the start of the review.
+
+## Verified research baseline
+
+| Research inventory | Verified count |
+| --- | ---: |
+| Original work labels | 74 |
+| Canonical work items | 72 |
+| Unique source catalogue configurations | 90 |
+| Material roles | 50 |
+| Construction profiles | 9 |
+| Additional priority trade records | 10 |
+| Pricing strategies | 3 |
+| Phase 1, Phase 2 and Phase 3 validation cases | 9 + 29 + 60 |
+| Catalogue integration cases | 90 |
+| Total checks | 188 |
+
+The original Python validation and catalogue replay functions passed all 188 checks. Their write calls were intercepted in memory and Python bytecode writes were disabled. These results establish the Python baseline for a future JavaScript run.
+
+## Contracts and production targets
+
+Paths in the source column are relative to the read-only research workspace.
+
+| Research source | Proposed production module and data entities | Behavior and open requirements | Regression coverage |
+| --- | --- | --- | --- |
+| `master/full-work-catalogue.json`, `master/catalogue-integration-results.json`, `master/work-coverage-matrix.json`, `scripts/catalogue_integration.py` | Catalogue seed and repository. Work category, canonical work, room type, room configuration, offer and variant. | Preserve canonical codes, source row IDs, room context and source evidence. Keep archived prices in reference data. Replay uses one package for the Deep Cleaning offer and rounds the exact extended amount directly to whole INR. Verify client-ready variants and accessory scope separately. | All 90 archived rows, including Deep Cleaning and the original published line amounts. |
+| `master/calculation-families.json`, `master/customer-input-schemas.json`, `master/measurement-rules.json`, `scripts/calculation_engine.py` | `engine/measurement` and `engine/units`. Formula and measurement input definitions keyed to an allowlisted registry. | Preserve six executable work formulas for front area, surface area, running length, per-unit, fixed package and net wall area. Use dimension-safe conversions and separate count units. Rectangular openings must fit and may touch at the edges. Multiple openings require wall-local coordinates. Irregular takeoffs and deduction policy need designer approval. | `area_conversion`, `length_conversion`, `running_length_multiple`, `surface_area_from_dimensions`, `net_wall_openings`, `oversize_opening`, `overlap`, `touching_openings`. |
+| `master/work-coverage-matrix.json`, `sources/phase3-trade-evidence.json`, `scripts/trade_measurements.py` | Trade measurement and procurement under `engine/measurement` and `engine/materials`. SKU specifications, coverage and procurement rules. | Preserve coverage allowances, paint coat basis, wallpaper full drops, runs with explicit deductions and approved pane rectangles. Apply coverage and yield only to the applicable product and installation. Framing, POP thickness, layout, waste and electrical recipes still need approved inputs where applicable. | `paint_two_coat_coverage_whole_system`, `ceiling_paint_per_coat`, `tile_carton_explicit_waste`, `gypsum_board_area_allowance`, `glass_individually_measured_rectangles`, `electrical_point_count_and_pack`, `wallpaper_straight_repeat`, `skirting_explicit_deductions`. |
+| `master/construction-profiles.json`, `master/compatibility-rules.json`, `master/consumption-formulas.json`, `sources/wardrobe-design.json`, `scripts/validate.py` | `engine/bom` and compatibility validation. Construction profile and revision, mandatory cost definition, approved fabrication inputs and procurement rules. | Port the applied-back hinged candidate and exact hardware checks. Track net geometry, approved gross stock and approved operation quantities separately. The other eight profiles have no executable BOM. The approved-default registry is empty. Missing required quantities or rates leave the total unset. | Original wardrobe cases, `candidate_bom_preserves_geometry`, `no_unapproved_profile_default`, `incomplete_profile_rejected`, `bom_scope_prices_gross_stock_and_labour`, `bom_missing_mandatory_cost_definition`. |
+| `master/pricing-rules.json`, `master/work-rate-dependencies.json`, `scripts/material_pricing.py`, `scripts/calculation_engine.py` | `engine/pricing` and transactional publication service. Rate, rate revision, recipe revision, recipe term, dependency, approval and commercial policy. | Preserve `APPROVED_WORK_RATE`, `COMPONENT_RATE` and `BOM_COST_PLUS`. Match currency, tax basis, effective period, approval and exact offer binding. Preserve half-up rounding, explicit discount and tax, and mutually exclusive markup and margin. Changing an input makes dependent drafts stale. A published rate stays selected until an authorized update. Prevent overlapping revisions for the same price binding. | `decimal_line_rounding`, `inactive_rate`, `unapproved_rate`, `exclusive_end_rate`, `component_draft_rate`, `material_update_marks_dependent_draft`, `stale_draft_cannot_publish`, `approved_new_revision`, `bom_markup`, `bom_profit_margin`. |
+| `master/material-role-mapping.json`, `master/material-import-schema.json`, `architecture/material-pricing-integration.md`, `sources/fixtures/phase3-fixture.json` | `engine/materials` and normalized import dry run. Material, variant, alias, role, role mapping, supplier SKU, purchase rate revision and provenance. | Retain explicit units and separate pack contents. Check duplicate identities, missing values and ambiguous mappings. Stage source rows pending approval. Real source columns and revisions are unverified. The research contains zero approved client bindings and zero client pricing records. Reject empty batches at the application boundary. | `material_import_fixture`, `material_import_missing_rate`, `whole_pack_conversion`, `pack_converts_millimetres`, `pack_unit_mismatch`. |
+| `master/quotation-rules.json`, `architecture/calculation-engine-specification.md`, `scripts/quotation_engine.py` | `engine/quotation` and authorized project and quotation services. Project, room, physical asset, asset alias, allowed offer, quotation line, immutable snapshot and status history. | Authorize the project first and resolve canonical physical scope and rates on the server. Detect duplicate offers and cost components across aliases. Save selected bindings, quantities, revisions, policies and frozen results transactionally. Research runs accept work-rate offers together or price one BOM asset. Mixed-mode aggregation across assets requires its own contract and tests. Physical overlap between independently registered assets requires trusted takeoff controls. | `empty_quote`, `server_scope_alias_duplicate`, `client_scope_injection`, `client_rate_injection`, `production_cannot_omit_required_offer_cost`, `historical_replay_after_activation_change`. |
+| `master/unresolved-conflicts.json`, `master/designer-approval-checklist.json`, `research-report-phase-3.md` | Approval workflow, audit records and release documentation. | Track site scope, material and rate sign-off, fabrication defaults and procurement, commercial policy and source evidence gaps. Keep synthetic data explicitly identified and enforce its production exclusion in the backend. | Production demo rejection, authorization, import-batch validation, storage constraints and snapshot immutability require application tests. |
+
+## Files to carry forward
+
+- Preserve the relevant master catalogue, contracts, approval records, versioned formula definitions and their embedded source citations.
+- Preserve expected values and case IDs from `master/validation-cases.json` and `master/catalogue-integration-results.json`. Port the case builders in `scripts/phase2_checks.py` and `scripts/phase3_checks.py`. Phase 3's saved result rows omit executable inputs, and some Phase 2 cases require wrapper configuration.
+- Include the wardrobe cases and design inputs, Phase 3 fixture, trade evidence and source provenance records needed for independent verification. Preserve original commit references and licensing attribution from the research reports and source registry.
+- Keep the source PDFs, captured pages, downloaded code repositories and Python environment in the research workspace. The application should be able to build, seed and run tests using its own repository.

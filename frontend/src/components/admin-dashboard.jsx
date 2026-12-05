@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { EstimatorIcon } from "@/components/estimator-icon";
+import { adminNavigation, whatsappPage } from "@/lib/admin-navigation";
+import { AdminLogout } from "@/components/admin-login";
+
+function Navigation({ path }) {
+  return <nav aria-label="Dashboard navigation">
+    <ul className="admin-menu">
+      {adminNavigation.map(({ href, label }) => {
+        const active = path === href || (href === "/admin/settings/integrations" && path === whatsappPage);
+        return <li key={href}><Link href={href} prefetch={false} aria-current={active ? "page" : undefined}>{label}</Link></li>;
+      })}
+    </ul>
+  </nav>;
+}
+
+export function AdminFrame({ path, children }) {
+  return <div className="admin-frame">
+    <a className="admin-skip" href="#admin-content">Skip to main content</a>
+    <aside className="admin-sidebar">
+      <Link href="/admin" className="admin-brand">
+        <span className="admin-brand-mark"><EstimatorIcon name="brand" size={21} /></span>
+        <span>InteriorCalculator<small>Super Admin</small></span>
+      </Link>
+      <div className="admin-desktop-nav"><Navigation path={path} /></div>
+      <details className="admin-mobile-nav"><summary>Dashboard menu</summary><Navigation path={path} /></details>
+    </aside>
+    <div className="admin-workspace">
+      <header className="admin-header">
+        <div className="admin-header-location"><span>Workspace</span><strong>{adminNavigation.find(item => item.href === path)?.label ?? "WhatsApp"}</strong></div>
+        <div><Link href="/calculator">View estimator</Link><AdminLogout /></div>
+      </header>
+      <main id="admin-content" tabIndex={-1} className="admin-content">{children}</main>
+    </div>
+  </div>;
+}
+
+export function AdminHeading({ section, title, description }) {
+  return <div className="admin-page-heading">
+    <p className="admin-eyebrow">{section}</p><h1>{title}</h1>{description && <p>{description}</p>}
+  </div>;
+}
+
+export function WhatsAppLink() {
+  return <Link href={whatsappPage} prefetch={false} className="admin-card admin-connection-link">
+    <div><h2>WhatsApp Gateway</h2><p>Configure WASMSNext for customer OTP verification and administrator test messages.</p></div>
+    <EstimatorIcon name="right" size={21} />
+  </Link>;
+}

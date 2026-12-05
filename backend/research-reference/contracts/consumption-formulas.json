@@ -1,0 +1,876 @@
+{
+  "schema_version": "2.0.0",
+  "work_id": "wardrobe.hinged",
+  "profile_id": "frameless_full_sides_applied_back",
+  "construction": [
+    {
+      "id": "sides",
+      "rule_type": "documented",
+      "formula": "2 pieces of H × D",
+      "inputs": [
+        {
+          "name": "H",
+          "unit": "mm"
+        },
+        {
+          "name": "D",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "each; mm × mm",
+      "applicability": "Full-height continuous side panels",
+      "assumptions": [
+        "D is carcass depth exclusive of surface-applied back and shutters"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    },
+    {
+      "id": "top_bottom",
+      "rule_type": "documented",
+      "formula": "2 pieces of (W - 2t) × D",
+      "inputs": [
+        {
+          "name": "W",
+          "unit": "mm"
+        },
+        {
+          "name": "t",
+          "unit": "mm"
+        },
+        {
+          "name": "D",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "each; mm × mm",
+      "applicability": "Full top and bottom fit between sides",
+      "assumptions": [
+        "Same thickness for both side panels"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    },
+    {
+      "id": "applied_back",
+      "rule_type": "documented",
+      "formula": "1 piece of W × H",
+      "inputs": [
+        {
+          "name": "W",
+          "unit": "mm"
+        },
+        {
+          "name": "H",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "each; mm × mm",
+      "applicability": "Full overlay back applied to rear of complete box",
+      "assumptions": [
+        "No rebates, grooves, setback or splices; back thickness is independent"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    },
+    {
+      "id": "partition",
+      "rule_type": "derived",
+      "formula": "n pieces of (H - 2t) × P",
+      "inputs": [
+        {
+          "name": "n",
+          "unit": "each"
+        },
+        {
+          "name": "H",
+          "unit": "mm"
+        },
+        {
+          "name": "t",
+          "unit": "mm"
+        },
+        {
+          "name": "P",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "each; mm × mm",
+      "applicability": "Full-height vertical partitions between top and bottom",
+      "assumptions": [
+        "P supplied by designer; joint, position and stock verified separately"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/dimensions.ts#L19-L33",
+          "location": "src/engine/geometry/dimensions.ts L19-L33, computeDimensions",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "computeDimensions",
+          "file": "src/engine/geometry/dimensions.ts"
+        }
+      ]
+    },
+    {
+      "id": "bay_shelf",
+      "rule_type": "derived",
+      "formula": "For each bay, qi pieces of (Bi - Ci) × Si",
+      "inputs": [
+        {
+          "name": "qi",
+          "unit": "each"
+        },
+        {
+          "name": "Bi",
+          "unit": "mm"
+        },
+        {
+          "name": "Ci",
+          "unit": "mm"
+        },
+        {
+          "name": "Si",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "each; mm × mm",
+      "applicability": "Shelf fits a single approved bay",
+      "assumptions": [
+        "Bi is clear opening; Ci is combined side clearance; support type and sag checked by shop"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/dimensions.ts#L19-L33",
+          "location": "src/engine/geometry/dimensions.ts L19-L33, computeDimensions",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "computeDimensions",
+          "file": "src/engine/geometry/dimensions.ts"
+        }
+      ]
+    },
+    {
+      "id": "bay_width_check",
+      "rule_type": "derived",
+      "formula": "sum(Bi) + (number_of_bays - 1)*Tp = W - 2t",
+      "inputs": [
+        {
+          "name": "Bi",
+          "unit": "mm"
+        },
+        {
+          "name": "Tp",
+          "unit": "mm"
+        },
+        {
+          "name": "W",
+          "unit": "mm"
+        },
+        {
+          "name": "t",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "mm",
+      "applicability": "Every partition separates adjacent clear bays; no mounting gaps inside W",
+      "assumptions": [
+        "No horizontal mid-divider in candidate geometry"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    },
+    {
+      "id": "shutter_leaf",
+      "rule_type": "derived",
+      "formula": "Height H - 2E; width (W - 2R - (N - 1)G)/N",
+      "inputs": [
+        {
+          "name": "H",
+          "unit": "mm"
+        },
+        {
+          "name": "W",
+          "unit": "mm"
+        },
+        {
+          "name": "E",
+          "unit": "mm"
+        },
+        {
+          "name": "R",
+          "unit": "mm"
+        },
+        {
+          "name": "G",
+          "unit": "mm"
+        },
+        {
+          "name": "N",
+          "unit": "each"
+        }
+      ],
+      "output_unit": "mm × mm",
+      "applicability": "Equal-width frameless overlay fronts on one uninterrupted unit",
+      "assumptions": [
+        "Uniform side and top/bottom reveals; centre gap extended from pair to equal leaves; verify mounting plane, overlay, clear opening and band build-up"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1709-L1714",
+          "location": "index.html L1709-L1714, frontRect",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "frontRect",
+          "file": "index.html"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/cabinet-door.ts#L117-L151",
+          "location": "src/engine/geometry/cabinet-door.ts L117-L151, calculateCabinetDoor",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "calculateCabinetDoor",
+          "file": "src/engine/geometry/cabinet-door.ts"
+        }
+      ]
+    },
+    {
+      "id": "board_net",
+      "rule_type": "derived",
+      "formula": "sum(L * B * q) / 1000000, grouped by stock role",
+      "inputs": [
+        {
+          "name": "L",
+          "unit": "mm"
+        },
+        {
+          "name": "B",
+          "unit": "mm"
+        },
+        {
+          "name": "q",
+          "unit": "each"
+        }
+      ],
+      "output_unit": "m2",
+      "applicability": "Net rectangular blank area",
+      "assumptions": [
+        "Stock grouping must ultimately distinguish grade, actual thickness, grain and sheet SKU",
+        "Net shutter area uses finished target geometry. Approve actual substrate cuts before ordering."
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "panelizer",
+          "source_url": "https://github.com/pelletier197/panelizer/blob/5c6b91d6b338ab2d447d36883720592188c1f737/src/lib/nesting.ts#L249-L353",
+          "location": "src/lib/nesting.ts L249-L353, generateCutlist; usedArea",
+          "commit": "5c6b91d6b338ab2d447d36883720592188c1f737",
+          "function": "generateCutlist; usedArea",
+          "file": "src/lib/nesting.ts"
+        }
+      ]
+    },
+    {
+      "id": "finished_surface_laminate",
+      "rule_type": "derived",
+      "formula": "sum(L * B * q * coated_faces) / 1000000 per finish",
+      "inputs": [
+        {
+          "name": "L",
+          "unit": "mm"
+        },
+        {
+          "name": "B",
+          "unit": "mm"
+        },
+        {
+          "name": "q",
+          "unit": "each"
+        },
+        {
+          "name": "coated_faces",
+          "unit": "faces per piece"
+        }
+      ],
+      "output_unit": "m2",
+      "applicability": "Net face covering only",
+      "assumptions": [
+        "Candidate covers one decorative and one balancing face on each shutter; choose the HPL and backer system; other faces pending finish schedule; gross trim and matching excluded"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "arpa-thin-hpl",
+          "source_url": "https://www.formica.com/-/media/project/formica/north-america/product-images/arpa/arpa-technical-information-thin-hpl.pdf?rev=46b2a44f4a88493b81259b8ccc015250",
+          "location": "Arpa Thin HPL technical information, PDF p. 24, Preconditioning and balancing"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "panelizer",
+          "source_url": "https://github.com/pelletier197/panelizer/blob/5c6b91d6b338ab2d447d36883720592188c1f737/src/lib/nesting.ts#L249-L353",
+          "location": "src/lib/nesting.ts L249-L353, generateCutlist; usedArea",
+          "commit": "5c6b91d6b338ab2d447d36883720592188c1f737",
+          "function": "generateCutlist; usedArea",
+          "file": "src/lib/nesting.ts"
+        },
+        {
+          "source_id": "formica-guide",
+          "source_url": "https://business.formica.com/b2b/b2bCOSI/EVL_ENG.pdf#page=23",
+          "location": "Formica National Product Guide, October 2026, printed and PDF p. 23, Backing Sheets compatibility chart"
+        }
+      ]
+    },
+    {
+      "id": "shutter_edge_band",
+      "rule_type": "derived",
+      "formula": "2 * (L + B) * q / 1000",
+      "inputs": [
+        {
+          "name": "L",
+          "unit": "mm"
+        },
+        {
+          "name": "B",
+          "unit": "mm"
+        },
+        {
+          "name": "q",
+          "unit": "each"
+        }
+      ],
+      "output_unit": "m",
+      "applicability": "Rectangular shutter with all four edges banded",
+      "assumptions": [
+        "Net length; exact trim and raw blank reductions depend on fabrication"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/geometry/parts.ts#L113-L207",
+          "location": "src/engine/geometry/parts.ts L113-L207, _generateParts",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "_generateParts",
+          "file": "src/engine/geometry/parts.ts"
+        }
+      ]
+    },
+    {
+      "id": "hinges_and_plates",
+      "rule_type": "derived",
+      "formula": "sum(HingeCount_i); one matching plate per hinge",
+      "inputs": [
+        {
+          "name": "HingeCount_i",
+          "unit": "each per leaf"
+        }
+      ],
+      "output_unit": "each",
+      "applicability": "Approved two-piece concealed hinge with separate plate",
+      "assumptions": [
+        "Per-leaf selection from exact manufacturer/hinge system; quantity aggregation only"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "blum-hinges",
+          "source_url": "https://d2.blum.com/services/BEC003/clp0020-ep-393_ep_dok_bau_%24sen_%24aof_%24v2.pdf",
+          "location": "CLIP top technical brochure, PDF p. 35, Number of Hinges diagram"
+        },
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/hardware/hardware.ts#L71-L105",
+          "location": "src/engine/hardware/hardware.ts L71-L105, generateHardware",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "generateHardware",
+          "file": "src/engine/hardware/hardware.ts"
+        }
+      ]
+    },
+    {
+      "id": "pulls",
+      "rule_type": "derived",
+      "formula": "N * P",
+      "inputs": [
+        {
+          "name": "N",
+          "unit": "each"
+        },
+        {
+          "name": "P",
+          "unit": "pulls per leaf"
+        }
+      ],
+      "output_unit": "each",
+      "applicability": "Uniform specified pull count per leaf",
+      "assumptions": [
+        "Handleless layouts may have zero physical pulls"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "WoodworkingShop",
+          "source_url": "https://github.com/RajwanYair/WoodworkingShop/blob/c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21/src/engine/hardware/hardware.ts#L162-L171",
+          "location": "src/engine/hardware/hardware.ts L162-L171, generateHardware",
+          "commit": "c1322f0588e18a49fa8b6f5b3db3f19ea17c2f21",
+          "function": "generateHardware",
+          "file": "src/engine/hardware/hardware.ts"
+        }
+      ]
+    },
+    {
+      "id": "nesting_wastage",
+      "rule_type": "derived",
+      "formula": "Purchased area = sum(sheets * sheet_length * sheet_width / 1000000) per stock role; unallocated = purchased - used; wastage = unallocated - reusable offcut area",
+      "inputs": [
+        {
+          "name": "sheets",
+          "unit": "each"
+        },
+        {
+          "name": "sheet_length",
+          "unit": "mm"
+        },
+        {
+          "name": "sheet_width",
+          "unit": "mm"
+        },
+        {
+          "name": "used",
+          "unit": "m2"
+        },
+        {
+          "name": "reusable_offcut_area",
+          "unit": "m2"
+        }
+      ],
+      "output_unit": "m2",
+      "applicability": "Verified stock-group nesting plan; portion not allocated to parts",
+      "assumptions": [
+        "User supplies an approved nest summary per stock role. Layout, kerf, defects and grain are checked upstream.",
+        "One stock format per role in this proof of concept. Offcut credit is based on usable area."
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "panelizer",
+          "source_url": "https://github.com/pelletier197/panelizer/blob/5c6b91d6b338ab2d447d36883720592188c1f737/src/lib/nesting.ts#L249-L353",
+          "location": "src/lib/nesting.ts L249-L353, generateCutlist; usedArea",
+          "commit": "5c6b91d6b338ab2d447d36883720592188c1f737",
+          "function": "generateCutlist; usedArea",
+          "file": "src/lib/nesting.ts"
+        }
+      ]
+    },
+    {
+      "id": "approved_labour_hours",
+      "rule_type": "derived",
+      "formula": "sum(operation_qty * approved person_hours_per_operation_unit)",
+      "inputs": [
+        {
+          "name": "operation_qty",
+          "unit": "operation-specific"
+        },
+        {
+          "name": "approved_norm",
+          "unit": "person-hour/operation unit"
+        }
+      ],
+      "output_unit": "person-hour",
+      "applicability": "Approved shop and site operation schedule",
+      "assumptions": [
+        "Project norms are explicit inputs. No CPWD area coefficients applied to casework or shop operations."
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "arched-9168",
+          "source_url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-168",
+          "location": "Arched's DAR 2023 transcription, item 9.168, inputs and rate build-up"
+        }
+      ]
+    },
+    {
+      "id": "box_plus_applied_back_depth",
+      "rule_type": "derived",
+      "formula": "box_depth_mm + back_mm",
+      "inputs": [
+        {
+          "name": "box_depth_mm",
+          "unit": "mm"
+        },
+        {
+          "name": "back_mm",
+          "unit": "mm"
+        }
+      ],
+      "output_unit": "mm",
+      "applicability": "Surface-applied back flush across rear face, excluding shutters and wall clearance",
+      "assumptions": [
+        "Box depth is panel cut depth."
+      ],
+      "validation_status": "arithmetic_verified_designer_pending",
+      "sources": [
+        {
+          "source_id": "cabinet-drafter",
+          "source_url": "https://github.com/andyseubert/cabinet-drafter/blob/e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35/index.html#L1904-L1910",
+          "location": "index.html L1904-L1910, buildParts",
+          "commit": "e7b71f3dd7e8cf60c6807cb53e846b720b8a4b35",
+          "function": "buildParts",
+          "file": "index.html"
+        },
+        {
+          "source_id": "Universal_DIY",
+          "source_url": "https://github.com/universal-simulation-ltd/Universal_DIY/blob/cd5d661fdcec12e0bdc7da73290f044238e1aa31/src/lib/panels.ts#L216-L236",
+          "location": "src/lib/panels.ts L216-L236, spanAlong",
+          "commit": "cd5d661fdcec12e0bdc7da73290f044238e1aa31",
+          "function": "spanAlong",
+          "file": "src/lib/panels.ts"
+        }
+      ]
+    }
+  ],
+  "benchmark_only": [
+    {
+      "id": "installed_shutter_reference",
+      "rule_type": "derived",
+      "formula": "Board = net shutter area × 1.05; edge band = perimeter; benchmark carpenter-days = net shutter area × (0.40/2.20); benchmark beldar-days = net shutter area * (0.40/2.20)",
+      "inputs": [
+        {
+          "name": "net_shutter_area",
+          "unit": "m2"
+        },
+        {
+          "name": "perimeter",
+          "unit": "m"
+        }
+      ],
+      "output_unit": "m2; m; carpenter-day; beldar-day",
+      "applicability": "CPWD item 9.168 only, 19 mm factory-prelaminated BWP; hinges paid separately",
+      "assumptions": [
+        "Linear scaling of documented 2.20 m2 labour basis is a derived estimating comparison; project labour withheld"
+      ],
+      "validation_status": "source_basis_verified",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        },
+        {
+          "source_id": "arched-9168",
+          "source_url": "https://arched.ai/resources/dar/wood-and-pvc-work/9-168",
+          "location": "Arched's DAR 2023 transcription, item 9.168, inputs and rate build-up"
+        }
+      ]
+    },
+    {
+      "id": "board_waste_reference",
+      "rule_type": "documented",
+      "formula": "Gross board area = net area × 1.05",
+      "inputs": [
+        {
+          "name": "net_area",
+          "unit": "m2"
+        }
+      ],
+      "output_unit": "m2",
+      "applicability": "Only CPWD 9.166.1 cement-bonded shelves or 9.168 prelaminated BWP shutter benchmark",
+      "assumptions": [
+        "No transfer to shop plywood, laminates or an already nested sheet order"
+      ],
+      "validation_status": "source_basis_verified",
+      "sources": [
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=714",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, printed p. 705 / PDF p. 714, item 9.166.1"
+        },
+        {
+          "source_id": "cpwd-dar-2023",
+          "source_url": "https://cpwd.gov.in/Publication/CPWD_DAR_Vol_I_14092023-Civil.pdf#page=715",
+          "location": "Delhi Analysis of Rates 2023, Civil Vol. I, Sub-head 9, printed p. 706 / PDF p. 715, item 9.168"
+        }
+      ]
+    }
+  ],
+  "typed_formulas": [
+    {
+      "id": "bom.hinged_wardrobe.v1",
+      "operation": "build_bom",
+      "parameters": [
+        {
+          "ids": [
+            "width_mm",
+            "height_mm",
+            "box_depth_mm",
+            "carcass_mm",
+            "partition_mm",
+            "back_mm",
+            "shutter_mm"
+          ],
+          "unit": "mm",
+          "use": "Approved box dimensions. Depth excludes applied back and shutters. Use actual board thickness.",
+          "formula_ids": [
+            "sides",
+            "top_bottom",
+            "applied_back",
+            "partition"
+          ]
+        },
+        {
+          "ids": [
+            "bay_widths_mm",
+            "partition_depth_mm",
+            "shelves"
+          ],
+          "unit": "mm, count and bay index",
+          "use": "Left-to-right clear widths; partition depth for divided case; shelf records use zero-based bay index, count, depth and combined lateral clearance.",
+          "formula_ids": [
+            "bay_width_check",
+            "bay_shelf"
+          ]
+        },
+        {
+          "ids": [
+            "doors",
+            "side_reveal_mm",
+            "end_reveal_mm",
+            "meeting_gap_mm"
+          ],
+          "unit": "each, mm",
+          "use": "Equal full-height leaf layout; separately confirm exact hinge geometry.",
+          "formula_ids": [
+            "shutter_leaf"
+          ]
+        },
+        {
+          "ids": [
+            "hinges_per_leaf",
+            "handles_per_leaf",
+            "optional_accessories"
+          ],
+          "unit": "each",
+          "use": "Optional approved counts. Select net finish faces and installation hardware after designer review.",
+          "formula_ids": [
+            "hinges_and_plates",
+            "pulls"
+          ]
+        },
+        {
+          "ids": [
+            "approved_labour",
+            "approved_stock_plan"
+          ],
+          "unit": "operation unit, person-hour, mm, m2, sheet",
+          "use": "Optional approved operation schedule and stock-role nesting summary. Each site or shop stage has a quantity and person-hours per unit.",
+          "formula_ids": [
+            "approved_labour_hours",
+            "nesting_wastage"
+          ]
+        }
+      ],
+      "output_units": [
+        "each",
+        "mm",
+        "m2",
+        "m",
+        "person-hour",
+        "sheet"
+      ],
+      "profile_id": "profile.wardrobe_hinged.applied_back.v1",
+      "legacy_doc_ids": [
+        "sides",
+        "top_bottom",
+        "applied_back",
+        "partition",
+        "bay_shelf",
+        "bay_width_check",
+        "shutter_leaf",
+        "board_net",
+        "finished_surface_laminate",
+        "shutter_edge_band",
+        "hinges_and_plates",
+        "pulls",
+        "nesting_wastage",
+        "approved_labour_hours",
+        "box_plus_applied_back_depth"
+      ],
+      "validation_status": "arithmetic_verified_designer_pending"
+    },
+    {
+      "id": "bom.rectangular_net_area.v1",
+      "operation": "rectangular_net_area",
+      "parameters": [
+        {
+          "name": "parts[]",
+          "fields": [
+            {
+              "name": "width",
+              "unit": "length"
+            },
+            {
+              "name": "height",
+              "unit": "length"
+            },
+            {
+              "name": "quantity",
+              "unit": "each"
+            }
+          ]
+        }
+      ],
+      "output_unit": "m2",
+      "legacy_doc_ids": [
+        "board_net"
+      ],
+      "documentation": "Sum area by approved part dimensions and multiplicity. Group material roles before purchase conversion.",
+      "validation_status": "arithmetic_verified_dimensions_pending"
+    },
+    {
+      "id": "hardware.blum_hk_top.power_factor.v1",
+      "operation": "lift_power_factor",
+      "inputs": [
+        {
+          "name": "cabinet_height_mm",
+          "unit": "mm"
+        },
+        {
+          "name": "front_weight_without_handle_kg",
+          "unit": "kg"
+        },
+        {
+          "name": "handle_weight_kg",
+          "unit": "kg"
+        }
+      ],
+      "output_unit": "kg*mm",
+      "documentation": "Cabinet height × (front mass without handle + twice the handle mass)",
+      "applicability": "Only Blum AVENTOS HK top selection guidance",
+      "assumptions": [
+        "Front mass includes all selected non-handle finished hardware attached to the front. Confirm the full application chart with Blum."
+      ],
+      "validation_status": "documented_arithmetic_approval_pending",
+      "sources": [
+        {
+          "source_id": "phase2-blum-hk-top",
+          "source_url": "https://d2.blum.com/services/BEC003/me171192_td_dok_bau_%24sen-ca_%24aof_%24v1.pdf",
+          "location": "Order specification and power-factor chart, PDF page 2"
+        }
+      ]
+    }
+  ],
+  "benchmark_execution": {
+    "installed_shutter_reference": "validate.cpwd_shutter",
+    "board_waste_reference": "documentation_for_cited_CPWD_items"
+  },
+  "strings_policy": "Human-readable formula text is evidence. Dispatch uses versioned identifiers and typed parameters."
+}

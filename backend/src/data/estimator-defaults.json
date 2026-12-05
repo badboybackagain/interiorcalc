@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "origin": "DEMO",
+  "assumptions": ["Synthetic estimating defaults for development. Site measurements and an approved price book are required for a project quote."],
+  "properties": {
+    "1-bhk": { "name": "1 BHK", "sector": "residential", "baseBhk": "1-bhk", "areas": [] },
+    "2-bhk": { "name": "2 BHK", "sector": "residential", "baseBhk": "2-bhk", "areas": [] },
+    "3-bhk": { "name": "3 BHK", "sector": "residential", "baseBhk": "3-bhk", "areas": [] },
+    "4-bhk-plus": { "name": "4 BHK & Above", "sector": "residential", "baseBhk": "4-bhk", "areas": [],
+      "assumptions": ["Synthetic four-bedroom reference layout. Bedrooms beyond four and any additional floors are outside this assumption."] },
+    "villa": { "name": "Villa", "sector": "residential", "baseBhk": "4-bhk", "areas": ["family-lounge", "guest-lounge"],
+      "assumptions": ["Synthetic four-bedroom villa with a family lounge and guest lounge. Exterior and additional floors are outside scope."] },
+    "bungalow": { "name": "Bungalow", "sector": "residential", "baseBhk": "3-bhk", "areas": ["family-lounge"],
+      "assumptions": ["Synthetic single-level three-bedroom bungalow with one family lounge. Exterior work is outside scope."] },
+    "penthouse": { "name": "Penthouse", "sector": "residential", "baseBhk": "3-bhk", "areas": ["penthouse-lounge"],
+      "assumptions": ["Synthetic three-bedroom penthouse with a larger lounge. Terrace and exterior work are outside scope."] },
+    "office": { "name": "Office", "sector": "commercial", "areas": ["reception", "work-area", "meeting-room", "whole-property"],
+      "assumptions": ["Synthetic small office area defaults. Workstations, data cabling and commercial systems are outside the priced reference catalogue."] },
+    "retail": { "name": "Retail", "sector": "commercial", "areas": ["sales-floor", "checkout", "stockroom", "whole-property"],
+      "assumptions": ["Synthetic small retail area defaults. Retail display fixtures and checkout cabinetry lack compatible published prices."] }
+  },
+  "scopes": {
+    "full-home": { "name": "Full home", "sector": "residential", "pick": "all" },
+    "kitchen-wardrobes": { "name": "Kitchen + wardrobes", "sector": "residential", "pick": "work", "workCodes": ["kitchen.base", "wardrobe.hinged"] },
+    "specific-rooms": { "name": "Specific rooms", "sector": "residential", "pick": "specific" },
+    "full-space": { "name": "Full Space", "sector": "commercial", "pick": "all" },
+    "specific-areas": { "name": "Specific Areas", "sector": "commercial", "pick": "specific" }
+  },
+  "packages": {
+    "essential": { "name": "Essential", "description": "Core finishes and services for the selected scope.",
+      "inclusions": ["Standard finish choices where mapped", "Scope-specific installation and services"], "offers": {} },
+    "premium": { "name": "Premium", "description": "Upgraded finishes where a compatible upgrade is available for the selected scope.",
+      "inclusions": ["BWR plywood in mapped wardrobes", "Scope-specific installation and services"],
+      "offers": { "primary-wardrobe": { "demo": "demo.wardrobe-bwr", "client": null },
+        "second-wardrobe": { "demo": "demo.catalogue.b2_wardrobe.bwr-laminate", "client": null } } },
+    "luxury": { "name": "Luxury", "description": "Acrylic wardrobe upgrades where mapped and additional finishes in eligible lounge scopes.",
+      "inclusions": ["Acrylic shutters in mapped wardrobes", "Selected lounge flooring when included in scope"],
+      "offers": { "primary-wardrobe": { "demo": "demo.wardrobe-gloss", "client": null },
+        "second-wardrobe": { "demo": "demo.catalogue.b2_wardrobe.bwr-acrylic", "client": null } } }
+  },
+  "locations": {
+    "pune": { "name": "Pune", "multiplier": "1.00", "description": "Development reference location." },
+    "mumbai": { "name": "Mumbai", "multiplier": "1.08", "description": "Uses an illustrative development adjustment." },
+    "elsewhere-india": { "name": "Elsewhere in India", "multiplier": "1.03", "description": "Uses an illustrative development adjustment." }
+  },
+  "range": { "lowerFactor": "0.90", "upperFactor": "1.10" },
+  "services": {
+    "flooring": { "name": "Ceramic flooring", "workCode": "finish.flooring", "configurationId": null, "formula": "work.surface_area.v1",
+      "inputs": { "area": { "value": "100", "unit": "ft2" }, "quantity": 1 }, "demoOfferId": "demo.flooring", "clientOfferId": null }
+  },
+  "areas": {
+    "family-lounge": { "name": "Family lounge", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "14", "unit": "ft" }, "height": { "value": "9", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 5 } },
+      { "id": "floor", "service": "flooring", "packages": ["luxury"], "inputs": { "area": { "value": "160", "unit": "ft2" }, "quantity": 1 } }
+    ] },
+    "guest-lounge": { "name": "Guest lounge", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "12", "unit": "ft" }, "height": { "value": "9", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 3 } }
+    ] },
+    "penthouse-lounge": { "name": "Penthouse lounge", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "18", "unit": "ft" }, "height": { "value": "10", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 6 } },
+      { "id": "floor", "service": "flooring", "packages": ["luxury"], "inputs": { "area": { "value": "225", "unit": "ft2" }, "quantity": 1 } }
+    ] },
+    "reception": { "name": "Reception finishes", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "12", "unit": "ft" }, "height": { "value": "9", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "floor", "service": "flooring" }, { "id": "electrical", "service": "electrical", "inputs": { "quantity": 3 } }
+    ] },
+    "work-area": { "name": "Open work area", "coverageGap": "Workstations and data cabling have no compatible approved estimator pricing.", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "20", "unit": "ft" }, "height": { "value": "10", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 8 } }
+    ] },
+    "meeting-room": { "name": "Meeting room finishes", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "12", "unit": "ft" }, "height": { "value": "9", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 4 } }
+    ] },
+    "sales-floor": { "name": "Sales floor", "coverageGap": "Retail display fixtures have no compatible approved estimator pricing.", "scopes": [
+      { "id": "floor", "service": "flooring", "inputs": { "area": { "value": "350", "unit": "ft2" }, "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 8 } }
+    ] },
+    "checkout": { "name": "Checkout", "coverageGap": "Checkout cabinetry has no compatible approved estimator pricing.", "scopes": [
+      { "id": "paint-wall", "service": "painting" }, { "id": "electrical", "service": "electrical", "inputs": { "quantity": 2 } }
+    ] },
+    "stockroom": { "name": "Stockroom finishes", "scopes": [
+      { "id": "paint-wall", "service": "painting", "inputs": { "width": { "value": "11", "unit": "ft" }, "height": { "value": "9", "unit": "ft" }, "openings": [], "quantity": 1 } },
+      { "id": "electrical", "service": "electrical", "inputs": { "quantity": 2 } }
+    ] },
+    "whole-property": { "name": "Whole property", "scopes": [{ "id": "final-clean", "service": "cleaning" }] }
+  }
+}

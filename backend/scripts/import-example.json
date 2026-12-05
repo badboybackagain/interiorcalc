@@ -1,0 +1,20 @@
+[
+  {
+    "kind":"MATERIAL_PURCHASE","sourceId":"source-tile-1","origin":"DEMO","supplier":"Sample supplier",
+    "approval":"DRAFT","provenance":{"document":"Sample supplier list","locator":"Tile row","capturedOn":"2026-12-02"},
+    "canonicalMaterialId":"sample.tile","materialName":"Ceramic tile","aliases":["600 mm ceramic"],
+    "roleIds":["floor.tile_carton"],"coverage":{"value":"1.44","unit":"m2"},
+    "row":{"material_id":"example-tile","source_record_id":"source-tile-1","category":"tile","brand":"Sample",
+      "grade":null,"thickness":{"value":"8","unit":"mm"},
+      "dimensions":{"length":{"value":"600","unit":"mm"},"width":{"value":"600","unit":"mm"}},
+      "purchase_unit":"carton","pack_size":{"value":"4","unit":"each"},"rate":"470.25","currency":"INR",
+      "effective_from":"2026-12-01","rate_revision":1,"active":true}
+  },
+  {
+    "kind":"FINISHED_WORK","sourceId":"sample-tile-installation-1","origin":"DEMO","approval":"DRAFT",
+    "provenance":{"document":"Sample selling rate book","locator":"Flooring tab","capturedOn":"2026-12-02"},
+    "offerId":"sample.tile-installation","workId":"finish.flooring","variantCode":"ceramic",
+    "formulaId":"work.surface_area.v1","strategy":"APPROVED_WORK_RATE","amount":"145.00",
+    "unit":"ft2","currency":"INR","effectiveFrom":"2026-12-01","revision":1,"active":true
+  }
+]

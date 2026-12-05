@@ -1,0 +1,2142 @@
+{
+  "schema_version": "3.0.0",
+  "attempted": 90,
+  "passed": 90,
+  "failed": 0,
+  "price_scope": "Published reference only; no approved pricing records were imported.",
+  "rounding": "Replay multiplies the converted quantity by the reference rate and rounds directly to whole INR HALF_UP, consistent with all archived display lines. Production quotes use two decimal places.",
+  "cases": [
+    {
+      "source_row_id": "lv_falseceiling",
+      "canonical_work_id": "finish.false_ceiling",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "area": {
+          "value": "280",
+          "unit": "ft2"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "26.0128512",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "28000",
+      "actual_amount": "28000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "100"
+    },
+    {
+      "source_row_id": "ot_falseceiling_other",
+      "canonical_work_id": "finish.false_ceiling",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "area": {
+          "value": "100",
+          "unit": "ft2"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "9.290304",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "10000",
+      "actual_amount": "10000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "100"
+    },
+    {
+      "source_row_id": "dn_base",
+      "canonical_work_id": "furniture.crockery_base",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "4",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.9290304",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "17500",
+      "actual_amount": "17500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "dn_tall",
+      "canonical_work_id": "furniture.crockery_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "1.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.97548192",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "18375",
+      "actual_amount": "18375",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "dn_wall",
+      "canonical_work_id": "furniture.crockery_wall",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "4",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.74322432",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "14000",
+      "actual_amount": "14000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "mb_dresser",
+      "canonical_work_id": "furniture.dressing_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2.75",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.78838352",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "29838",
+      "actual_amount": "29838",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1550"
+    },
+    {
+      "source_row_id": "b3_dresser",
+      "canonical_work_id": "furniture.dressing_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2.75",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.78838352",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "29838",
+      "actual_amount": "29838",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1550"
+    },
+    {
+      "source_row_id": "lv_tvbelow",
+      "canonical_work_id": "furniture.tv_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "1.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.97548192",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "18375",
+      "actual_amount": "18375",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "kt_base",
+      "canonical_work_id": "kitchen.base",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "13",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.0193488",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "63375",
+      "actual_amount": "63375",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1950"
+    },
+    {
+      "source_row_id": "kt_tall",
+      "canonical_work_id": "kitchen.tall",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.30064256",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "27300",
+      "actual_amount": "27300",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1950"
+    },
+    {
+      "source_row_id": "kt_wall",
+      "canonical_work_id": "kitchen.wall",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "10",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.8580608",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "35000",
+      "actual_amount": "35000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "mb_wardrobe",
+      "canonical_work_id": "wardrobe.hinged",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "4.55224896",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "88200",
+      "actual_amount": "88200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1800"
+    },
+    {
+      "source_row_id": "b2_wardrobe",
+      "canonical_work_id": "wardrobe.hinged",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.90192768",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "75600",
+      "actual_amount": "75600",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1800"
+    },
+    {
+      "source_row_id": "b3_wardrobe",
+      "canonical_work_id": "wardrobe.hinged",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.90192768",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "75600",
+      "actual_amount": "75600",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1800"
+    },
+    {
+      "source_row_id": "kd_wardrobe",
+      "canonical_work_id": "wardrobe.hinged",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.90192768",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "75600",
+      "actual_amount": "75600",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1800"
+    },
+    {
+      "source_row_id": "mb_loft",
+      "canonical_work_id": "wardrobe.loft",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.6258032",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "20475",
+      "actual_amount": "20475",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1170"
+    },
+    {
+      "source_row_id": "b2_loft",
+      "canonical_work_id": "wardrobe.loft",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.3935456",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "17550",
+      "actual_amount": "17550",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1170"
+    },
+    {
+      "source_row_id": "b3_loft",
+      "canonical_work_id": "wardrobe.loft",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.3935456",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "17550",
+      "actual_amount": "17550",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1170"
+    },
+    {
+      "source_row_id": "kd_loft",
+      "canonical_work_id": "wardrobe.loft",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.3935456",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "17550",
+      "actual_amount": "17550",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1170"
+    },
+    {
+      "source_row_id": "mb_panel",
+      "canonical_work_id": "work.bed_back_panel",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "8",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "4.45934592",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "56400",
+      "actual_amount": "56400",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1175"
+    },
+    {
+      "source_row_id": "b2_bookshelf",
+      "canonical_work_id": "work.book_shelf",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "3.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.65032128",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "8225",
+      "actual_amount": "8225",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1175"
+    },
+    {
+      "source_row_id": "kt_bottle",
+      "canonical_work_id": "work.bottle_pull_out_unit",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5800",
+      "actual_amount": "5800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5800"
+    },
+    {
+      "source_row_id": "kt_chimney",
+      "canonical_work_id": "work.chimney_hob_with_fitting",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "33850",
+      "actual_amount": "33850",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "33850"
+    },
+    {
+      "source_row_id": "kt_corner",
+      "canonical_work_id": "work.corner_unit_magic_corner",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "11500",
+      "actual_amount": "11500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "11500"
+    },
+    {
+      "source_row_id": "mb_cot",
+      "canonical_work_id": "work.cot_king_size_with_storage",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "6.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.62321856",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "58500",
+      "actual_amount": "58500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1500"
+    },
+    {
+      "source_row_id": "b2_cot",
+      "canonical_work_id": "work.cot_queen_size_with_storage",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "6.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.0193488",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "47125",
+      "actual_amount": "47125",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1450"
+    },
+    {
+      "source_row_id": "dn_cutlery_drawer",
+      "canonical_work_id": "work.crockery_unit_soft_close_drawers",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5200",
+      "actual_amount": "5200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5200"
+    },
+    {
+      "source_row_id": "lv_curtain",
+      "canonical_work_id": "work.curtain_rods_motorised_optional",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "6000",
+      "actual_amount": "6000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "6000"
+    },
+    {
+      "source_row_id": "mb_headboard",
+      "canonical_work_id": "work.cushioned_headboard",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "6",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 12
+      },
+      "calculated_quantity": {
+        "value": "13.37803776",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "159120",
+      "actual_amount": "159120",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1105"
+    },
+    {
+      "source_row_id": "b2_headboard",
+      "canonical_work_id": "work.cushioned_headboard",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 10
+      },
+      "calculated_quantity": {
+        "value": "9.290304",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "110500",
+      "actual_amount": "110500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1105"
+    },
+    {
+      "source_row_id": "ot_debris",
+      "canonical_work_id": "work.debris_removal",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "8000",
+      "actual_amount": "8000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "8000"
+    },
+    {
+      "source_row_id": "ot_cleaning",
+      "canonical_work_id": "work.deep_cleaning_service",
+      "calculation_family": "FIXED_PRICE",
+      "formula_id": "work.fixed_price.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "package"
+      },
+      "rate_unit": "package",
+      "expected_amount": "12000",
+      "actual_amount": "12000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "12000"
+    },
+    {
+      "source_row_id": "dn_table",
+      "canonical_work_id": "work.dining_table_with_6_chairs",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "68000",
+      "actual_amount": "68000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "68000"
+    },
+    {
+      "source_row_id": "lv_wallunit",
+      "canonical_work_id": "work.display_wall_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "4",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "2.60128512",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "49000",
+      "actual_amount": "49000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "mb_lighting",
+      "canonical_work_id": "work.dressing_bed_light_points",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "3450",
+      "actual_amount": "3450",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "3450"
+    },
+    {
+      "source_row_id": "ot_tarpaulin",
+      "canonical_work_id": "work.floor_covering_tarpaulin",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "8000",
+      "actual_amount": "8000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "8000"
+    },
+    {
+      "source_row_id": "lv_fluted",
+      "canonical_work_id": "work.fluted_wpc_panel",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "1",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "8",
+          "unit": "ft"
+        },
+        "quantity": 8
+      },
+      "calculated_quantity": {
+        "value": "5.94579456",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "67200",
+      "actual_amount": "67200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1050"
+    },
+    {
+      "source_row_id": "va_towelrod",
+      "canonical_work_id": "work.foldable_towel_rod",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2500",
+      "actual_amount": "2500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2500"
+    },
+    {
+      "source_row_id": "lv_shoe_pullout",
+      "canonical_work_id": "work.foyer_shoe_rack_pull_out",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4500",
+      "actual_amount": "4500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4500"
+    },
+    {
+      "source_row_id": "lv_foyer",
+      "canonical_work_id": "work.foyer_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "1.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.6967728",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "13125",
+      "actual_amount": "13125",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1750"
+    },
+    {
+      "source_row_id": "va_glassshelf",
+      "canonical_work_id": "work.glass_shelf_arc",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 2
+      },
+      "calculated_quantity": {
+        "value": "2",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2700",
+      "actual_amount": "2700",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "1350"
+    },
+    {
+      "source_row_id": "kt_granite",
+      "canonical_work_id": "work.granite_quartz_countertop",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "area": {
+          "value": "35",
+          "unit": "ft2"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.2516064",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "19250",
+      "actual_amount": "19250",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "550"
+    },
+    {
+      "source_row_id": "kt_handleless",
+      "canonical_work_id": "work.handle_less_profile",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "13000",
+      "actual_amount": "13000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "13000"
+    },
+    {
+      "source_row_id": "va_hanging",
+      "canonical_work_id": "work.hanging_cabinet",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.4645152",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "9750",
+      "actual_amount": "9750",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1950"
+    },
+    {
+      "source_row_id": "mb_drawers",
+      "canonical_work_id": "work.internal_soft_close_drawers_2_nos",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5200",
+      "actual_amount": "5200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5200"
+    },
+    {
+      "source_row_id": "b2_drawers",
+      "canonical_work_id": "work.internal_soft_close_drawers_2_nos",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5200",
+      "actual_amount": "5200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5200"
+    },
+    {
+      "source_row_id": "b3_drawers",
+      "canonical_work_id": "work.internal_soft_close_drawers_2_nos",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5200",
+      "actual_amount": "5200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5200"
+    },
+    {
+      "source_row_id": "kd_drawers",
+      "canonical_work_id": "work.internal_soft_close_drawers_2_nos",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5200",
+      "actual_amount": "5200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5200"
+    },
+    {
+      "source_row_id": "mb_jewel",
+      "canonical_work_id": "work.jewellery_drawer_with_lock",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "6500",
+      "actual_amount": "6500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "6500"
+    },
+    {
+      "source_row_id": "kt_loft",
+      "canonical_work_id": "work.kitchen_loft",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "15",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "3.483864",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "43875",
+      "actual_amount": "43875",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1170"
+    },
+    {
+      "source_row_id": "mb_locker",
+      "canonical_work_id": "work.locker_safe_provision",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4500",
+      "actual_amount": "4500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4500"
+    },
+    {
+      "source_row_id": "mb_mirror",
+      "canonical_work_id": "work.long_dressing_mirror",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "3850",
+      "actual_amount": "3850",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "3850"
+    },
+    {
+      "source_row_id": "b2_mirror",
+      "canonical_work_id": "work.mirror_panel",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.161288",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "6500",
+      "actual_amount": "6500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "520"
+    },
+    {
+      "source_row_id": "b3_mirror",
+      "canonical_work_id": "work.mirror_panel",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.161288",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "6500",
+      "actual_amount": "6500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "520"
+    },
+    {
+      "source_row_id": "kd_mirror",
+      "canonical_work_id": "work.mirror_panel",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1.161288",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "6500",
+      "actual_amount": "6500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "520"
+    },
+    {
+      "source_row_id": "va_mirror",
+      "canonical_work_id": "work.mirror_saint_gobain",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.37161216",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "2080",
+      "actual_amount": "2080",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "520"
+    },
+    {
+      "source_row_id": "kd_toy",
+      "canonical_work_id": "work.open_toy_storage_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "3",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.6967728",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "8813",
+      "actual_amount": "8813",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1175"
+    },
+    {
+      "source_row_id": "dn_lighting",
+      "canonical_work_id": "work.pendant_crockery_lighting",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2500",
+      "actual_amount": "2500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2500"
+    },
+    {
+      "source_row_id": "kd_pinboard",
+      "canonical_work_id": "work.pin_up_soft_board",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "1800",
+      "actual_amount": "1800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "1800"
+    },
+    {
+      "source_row_id": "kt_plate",
+      "canonical_work_id": "work.plate_thali_basket_ss",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4200",
+      "actual_amount": "4200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4200"
+    },
+    {
+      "source_row_id": "pj_bell_drawer",
+      "canonical_work_id": "work.pooja_drawer_soft_close",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2600",
+      "actual_amount": "2600",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2600"
+    },
+    {
+      "source_row_id": "pj_unit",
+      "canonical_work_id": "work.pooja_unit_box_door",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "1",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.4645152",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "7500",
+      "actual_amount": "7500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1500"
+    },
+    {
+      "source_row_id": "pj_lighting",
+      "canonical_work_id": "work.pooja_unit_lighting",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2875",
+      "actual_amount": "2875",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2875"
+    },
+    {
+      "source_row_id": "lv_lighting",
+      "canonical_work_id": "work.profile_strip_lighting_package",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "8500",
+      "actual_amount": "8500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "8500"
+    },
+    {
+      "source_row_id": "mb_pulldown",
+      "canonical_work_id": "work.pull_down_hanger_rod",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "8500",
+      "actual_amount": "8500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "8500"
+    },
+    {
+      "source_row_id": "mb_pullmirror",
+      "canonical_work_id": "work.pull_out_dressing_mirror",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5500",
+      "actual_amount": "5500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5500"
+    },
+    {
+      "source_row_id": "kt_wastebin",
+      "canonical_work_id": "work.pull_out_waste_bin",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "3600",
+      "actual_amount": "3600",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "3600"
+    },
+    {
+      "source_row_id": "kt_cutlery",
+      "canonical_work_id": "work.pvc_cutlery_tray",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "1300",
+      "actual_amount": "1300",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "1300"
+    },
+    {
+      "source_row_id": "kt_rolling",
+      "canonical_work_id": "work.rolling_shutter_unit",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "14500",
+      "actual_amount": "14500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "14500"
+    },
+    {
+      "source_row_id": "kt_sink",
+      "canonical_work_id": "work.sink_tap_fitting",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4200",
+      "actual_amount": "4200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4200"
+    },
+    {
+      "source_row_id": "lv_sofa_highlight",
+      "canonical_work_id": "work.sofa_wall_highlight",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "25000",
+      "actual_amount": "25000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "25000"
+    },
+    {
+      "source_row_id": "b2_study",
+      "canonical_work_id": "work.study_table",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "3",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.6967728",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "8813",
+      "actual_amount": "8813",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1175"
+    },
+    {
+      "source_row_id": "kd_study",
+      "canonical_work_id": "work.study_table_wall_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "3",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.55741824",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "7050",
+      "actual_amount": "7050",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1175"
+    },
+    {
+      "source_row_id": "mb_study",
+      "canonical_work_id": "work.study_work_table",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "3.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.8129016",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "10281",
+      "actual_amount": "10281",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1175"
+    },
+    {
+      "source_row_id": "kt_tandem",
+      "canonical_work_id": "work.tandem_pull_out_pot_pan",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 2
+      },
+      "calculated_quantity": {
+        "value": "2",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "11800",
+      "actual_amount": "11800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5900"
+    },
+    {
+      "source_row_id": "b2_tie",
+      "canonical_work_id": "work.tie_belt_organiser",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2400",
+      "actual_amount": "2400",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2400"
+    },
+    {
+      "source_row_id": "mb_tie",
+      "canonical_work_id": "work.tie_belt_scarf_organiser",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2400",
+      "actual_amount": "2400",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2400"
+    },
+    {
+      "source_row_id": "mb_trouser",
+      "canonical_work_id": "work.trouser_pull_out",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4800",
+      "actual_amount": "4800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4800"
+    },
+    {
+      "source_row_id": "b2_trouser",
+      "canonical_work_id": "work.trouser_pull_out",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4800",
+      "actual_amount": "4800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4800"
+    },
+    {
+      "source_row_id": "b3_trouser",
+      "canonical_work_id": "work.trouser_pull_out",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "4800",
+      "actual_amount": "4800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "4800"
+    },
+    {
+      "source_row_id": "lv_tvpanel",
+      "canonical_work_id": "work.tv_unit_panel",
+      "calculation_family": "SURFACE_AREA",
+      "formula_id": "work.surface_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "7",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "4",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "2.60128512",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "25200",
+      "actual_amount": "25200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "900"
+    },
+    {
+      "source_row_id": "kt_detergent",
+      "canonical_work_id": "work.under_sink_detergent_holder",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "2800",
+      "actual_amount": "2800",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "2800"
+    },
+    {
+      "source_row_id": "ot_unloading",
+      "canonical_work_id": "work.unloading_lift_charges",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "5000",
+      "actual_amount": "5000",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "5000"
+    },
+    {
+      "source_row_id": "va_vanity",
+      "canonical_work_id": "work.vanity_under_sink_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2.5",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.4645152",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "9750",
+      "actual_amount": "9750",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1950"
+    },
+    {
+      "source_row_id": "va_wallunit",
+      "canonical_work_id": "work.wall_unit",
+      "calculation_family": "FRONT_AREA",
+      "formula_id": "work.front_area.v1",
+      "measurement_inputs": {
+        "width": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "height": {
+          "value": "2",
+          "unit": "ft"
+        },
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "0.37161216",
+        "unit": "m2"
+      },
+      "rate_unit": "ft2",
+      "expected_amount": "7200",
+      "actual_amount": "7200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "ft2",
+      "reference_rate": "1800"
+    },
+    {
+      "source_row_id": "lv_wallpaper",
+      "canonical_work_id": "work.wallpaper_installation",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "9700",
+      "actual_amount": "9700",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "9700"
+    },
+    {
+      "source_row_id": "mb_sensorled",
+      "canonical_work_id": "work.wardrobe_sensor_led_strip",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "3200",
+      "actual_amount": "3200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "3200"
+    },
+    {
+      "source_row_id": "b2_sensorled",
+      "canonical_work_id": "work.wardrobe_sensor_led_strip",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "3200",
+      "actual_amount": "3200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "3200"
+    },
+    {
+      "source_row_id": "b3_sensorled",
+      "canonical_work_id": "work.wardrobe_sensor_led_strip",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "3200",
+      "actual_amount": "3200",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "3200"
+    },
+    {
+      "source_row_id": "kt_wicker",
+      "canonical_work_id": "work.wicker_basket",
+      "calculation_family": "PER_UNIT",
+      "formula_id": "work.per_unit.v1",
+      "measurement_inputs": {
+        "quantity": 1
+      },
+      "calculated_quantity": {
+        "value": "1",
+        "unit": "each"
+      },
+      "rate_unit": "each",
+      "expected_amount": "10500",
+      "actual_amount": "10500",
+      "passed": true,
+      "failure_reason": null,
+      "source_rate_unit": "each",
+      "reference_rate": "10500"
+    }
+  ]
+}

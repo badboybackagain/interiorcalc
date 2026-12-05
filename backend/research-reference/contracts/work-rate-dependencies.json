@@ -1,0 +1,63 @@
+{
+  "nodes": [
+    "approved material price revision",
+    "approved work contribution revision",
+    "approved labour/installation/configured cost revision",
+    "component recipe revision",
+    "calculated selling draft",
+    "published selling revision",
+    "historical quote snapshot"
+  ],
+  "edges": [
+    [
+      "approved source rate revision",
+      "component recipe term"
+    ],
+    [
+      "component recipe revision",
+      "draft"
+    ],
+    [
+      "draft",
+      "explicit approval/publication"
+    ],
+    [
+      "published selling revision",
+      "new quote snapshot"
+    ]
+  ],
+  "term_contract": {
+    "required": [
+      "resource_id",
+      "rate_ref",
+      "purpose",
+      "quantity_per_work_unit"
+    ],
+    "quantity_per_work_unit": {
+      "value": "explicit decimal",
+      "unit": "compatible source rate unit"
+    },
+    "sources": "Project-approved coefficients and rate mappings only"
+  },
+  "on_source_change": [
+    "mark affected drafts stale by exact dependency ID and revision",
+    "recalculate a new draft from selected effective source revisions",
+    "review inclusions, units, variant, commercial adjustments and approval policy",
+    "publish a new immutable effective revision only on explicit approval"
+  ],
+  "revision_policy": "Do not change existing quotes or silently replace a published selling revision. Review affected published revisions and update selected offers only after approval.",
+  "publication_contract": {
+    "status": "draft",
+    "required": [
+      "configured policy id",
+      "authorized reviewer",
+      "approved evidence",
+      "fresh dependency map",
+      "new increasing revision",
+      "effective_from"
+    ]
+  },
+  "production_dependency_records": [],
+  "implementation": "scripts/material_pricing.py",
+  "schema_version": "3.0.0"
+}

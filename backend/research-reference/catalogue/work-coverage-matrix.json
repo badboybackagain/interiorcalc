@@ -1,0 +1,1516 @@
+{
+  "scope": "72 archived canonical items plus separately identified research work",
+  "catalogue": [
+    {
+      "id": "finish.false_ceiling",
+      "name": "Living Room False Ceiling",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_falseceiling",
+        "ot_falseceiling_other"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "furniture.crockery_base",
+      "name": "Dining Base Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "dn_base"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "furniture.crockery_unit",
+      "name": "Crockery Tall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "dn_tall"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "furniture.crockery_wall",
+      "name": "Dining Wall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "dn_wall"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "furniture.dressing_unit",
+      "name": "Dressing Unit + Mirror",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_dresser",
+        "b3_dresser"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "furniture.tv_unit",
+      "name": "TV Below Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_tvbelow"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "kitchen.base",
+      "name": "Kitchen Base Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_base"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "kitchen.tall",
+      "name": "Kitchen Tall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_tall"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "kitchen.wall",
+      "name": "Kitchen Wall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_wall"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "wardrobe.hinged",
+      "name": "Hinged Wardrobe",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_wardrobe",
+        "b2_wardrobe",
+        "b3_wardrobe",
+        "kd_wardrobe"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "wardrobe.loft",
+      "name": "Wardrobe Loft",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_loft",
+        "b2_loft",
+        "b3_loft",
+        "kd_loft"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.bed_back_panel",
+      "name": "Bed Back Panel",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_panel"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.book_shelf",
+      "name": "Book Shelf",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "b2_bookshelf"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.bottle_pull_out_unit",
+      "name": "Bottle Pull-Out Unit",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_bottle"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.chimney_hob_with_fitting",
+      "name": "Chimney + Hob (with fitting)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_chimney"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.corner_unit_magic_corner",
+      "name": "Corner Unit (Magic Corner)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_corner"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.cot_king_size_with_storage",
+      "name": "Cot (King Size) with Storage",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_cot"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.cot_queen_size_with_storage",
+      "name": "Cot (Queen Size) with Storage",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "b2_cot"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.crockery_unit_soft_close_drawers",
+      "name": "Crockery Unit Soft-Close Drawers",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "dn_cutlery_drawer"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.curtain_rods_motorised_optional",
+      "name": "Curtain Rods (Motorised optional)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_curtain"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.cushioned_headboard",
+      "name": "Cushioned Headboard",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_headboard",
+        "b2_headboard"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.debris_removal",
+      "name": "Debris Removal",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "ot_debris"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.deep_cleaning_service",
+      "name": "Deep Cleaning Service",
+      "families": [
+        "FIXED_PRICE"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "ot_cleaning"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.dining_table_with_6_chairs",
+      "name": "Dining Table with 6 Chairs",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "dn_table"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.display_wall_unit",
+      "name": "Display / Wall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_wallunit"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.dressing_bed_light_points",
+      "name": "Dressing + Bed Light Points",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_lighting"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.floor_covering_tarpaulin",
+      "name": "Floor Covering (Tarpaulin)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "ot_tarpaulin"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.fluted_wpc_panel",
+      "name": "Fluted / WPC Panel",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_fluted"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.foldable_towel_rod",
+      "name": "Foldable Towel Rod",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "va_towelrod"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.foyer_shoe_rack_pull_out",
+      "name": "Foyer Shoe Rack Pull-Out",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_shoe_pullout"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.foyer_unit",
+      "name": "Foyer Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_foyer"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.glass_shelf_arc",
+      "name": "Glass Shelf (Arc)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "va_glassshelf"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.granite_quartz_countertop",
+      "name": "Granite / Quartz Countertop",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_granite"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.handle_less_profile",
+      "name": "Handle-less Profile",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_handleless"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.hanging_cabinet",
+      "name": "Hanging Cabinet",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "va_hanging"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.internal_soft_close_drawers_2_nos",
+      "name": "Internal Soft-Close Drawers (2 nos)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_drawers",
+        "b2_drawers",
+        "b3_drawers",
+        "kd_drawers"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.jewellery_drawer_with_lock",
+      "name": "Jewellery Drawer with Lock",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_jewel"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.kitchen_loft",
+      "name": "Kitchen Loft",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_loft"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.locker_safe_provision",
+      "name": "Locker / Safe Provision",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_locker"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.long_dressing_mirror",
+      "name": "Long Dressing Mirror",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_mirror"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.mirror_panel",
+      "name": "Mirror Panel",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "b2_mirror",
+        "b3_mirror",
+        "kd_mirror"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.mirror_saint_gobain",
+      "name": "Mirror (Saint Gobain)",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "va_mirror"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.open_toy_storage_unit",
+      "name": "Open Toy Storage Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kd_toy"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pendant_crockery_lighting",
+      "name": "Pendant / Crockery Lighting",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "dn_lighting"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pin_up_soft_board",
+      "name": "Pin-Up / Soft Board",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kd_pinboard"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.plate_thali_basket_ss",
+      "name": "Plate & Thali Basket (SS)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_plate"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pooja_drawer_soft_close",
+      "name": "Pooja Drawer (Soft-Close)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "pj_bell_drawer"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pooja_unit_box_door",
+      "name": "Pooja Unit (Box + Door)",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "pj_unit"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pooja_unit_lighting",
+      "name": "Pooja Unit Lighting",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "pj_lighting"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.profile_strip_lighting_package",
+      "name": "Profile / Strip Lighting Package",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_lighting"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pull_down_hanger_rod",
+      "name": "Pull-Down Hanger Rod",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_pulldown"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pull_out_dressing_mirror",
+      "name": "Pull-Out Dressing Mirror",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_pullmirror"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pull_out_waste_bin",
+      "name": "Pull-Out Waste Bin",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_wastebin"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.pvc_cutlery_tray",
+      "name": "PVC Cutlery Tray",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_cutlery"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.rolling_shutter_unit",
+      "name": "Rolling Shutter Unit",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_rolling"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.sink_tap_fitting",
+      "name": "Sink + Tap + Fitting",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_sink"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.sofa_wall_highlight",
+      "name": "Sofa Wall Highlight",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_sofa_highlight"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.study_table",
+      "name": "Study Table",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "b2_study"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.study_table_wall_unit",
+      "name": "Study Table + Wall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kd_study"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.study_work_table",
+      "name": "Study / Work Table",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_study"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.tandem_pull_out_pot_pan",
+      "name": "Tandem Pull-Out (Pot & Pan)",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_tandem"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.tie_belt_organiser",
+      "name": "Tie & Belt Organiser",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "b2_tie"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.tie_belt_scarf_organiser",
+      "name": "Tie, Belt & Scarf Organiser",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_tie"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.trouser_pull_out",
+      "name": "Trouser Pull-Out",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_trouser",
+        "b2_trouser",
+        "b3_trouser"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.tv_unit_panel",
+      "name": "TV Unit Panel",
+      "families": [
+        "SURFACE_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_tvpanel"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.under_sink_detergent_holder",
+      "name": "Under-Sink Detergent Holder",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_detergent"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.unloading_lift_charges",
+      "name": "Unloading / Lift Charges",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "ot_unloading"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.vanity_under_sink_unit",
+      "name": "Vanity Under-Sink Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "va_vanity"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.wall_unit",
+      "name": "Wall Unit",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "va_wallunit"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.wallpaper_installation",
+      "name": "Wallpaper + Installation",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "lv_wallpaper"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.wardrobe_sensor_led_strip",
+      "name": "Wardrobe Sensor LED Strip",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "mb_sensorled",
+        "b2_sensorled",
+        "b3_sensorled"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "work.wicker_basket",
+      "name": "Wicker Basket",
+      "families": [
+        "PER_UNIT"
+      ],
+      "scope": "captured_quote_builder",
+      "source_rows": [
+        "kt_wicker"
+      ],
+      "measurement_status": "benchmark_replayed",
+      "pricing_status": "reference_only"
+    },
+    {
+      "id": "wardrobe.sliding",
+      "families": [
+        "FRONT_AREA"
+      ],
+      "scope": "phase2_research_outside_captured_rows",
+      "pricing_status": "reference_or_scope_pending"
+    },
+    {
+      "id": "furniture.shoe_rack",
+      "families": [
+        "SPECIALIZED"
+      ],
+      "scope": "phase2_research_outside_captured_rows",
+      "pricing_status": "reference_or_scope_pending"
+    }
+  ],
+  "additional_trade_scope": [
+    {
+      "id": "finish.paint_wall",
+      "name": "Wall painting",
+      "family": "NET_WALL_AREA",
+      "material_rules": [
+        "trade.paint_purchase.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-paint-royale",
+          "url": "https://www.asianpaints.com/content/dam/asianpaints/website/products/pis-files-2/royale-luxury-emulsion.pdf",
+          "location": "Royale Luxury Emulsion PIS p. 1, masonry application coverage and packs"
+        }
+      ],
+      "product_facts": {
+        "product": "Asian Paints Royale Luxury Emulsion (archived PIS)",
+        "coverage": [
+          {
+            "surface": "normal masonry, brush/roller",
+            "coats": 1,
+            "range": [
+              270,
+              310
+            ],
+            "unit": "ft2/l"
+          },
+          {
+            "surface": "normal masonry, brush/roller",
+            "coats": 2,
+            "range": [
+              140,
+              160
+            ],
+            "unit": "ft2/l"
+          }
+        ],
+        "packs_l": [
+          1,
+          4,
+          10,
+          20
+        ]
+      },
+      "designer_pending": [
+        "Set opening deductions and surface prep policy. Approve conservative coverage within the documented range for actual substrate, primer/putty, coat count and pack mix."
+      ],
+      "roles": [
+        "paint.wall_topcoat",
+        "paint.primer",
+        "paint.putty"
+      ],
+      "formula_id": "work.net_wall_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-paint-royale": "verified_local"
+      }
+    },
+    {
+      "id": "finish.paint_ceiling",
+      "name": "Ceiling painting",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "trade.paint_purchase.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-ceiling-paint",
+          "url": "https://media.benjaminmoore.com/WebServices/prod/FinalProductAssets/production/SellSheets/Waterborne_Ceiling_Paint_Sell_Sheet_SB.pdf",
+          "location": "N508 ceiling paint sell sheet p. 1, approximate gallon coverage at film thickness"
+        }
+      ],
+      "product_facts": {
+        "product": "Benjamin Moore N508 US-market ceiling paint",
+        "coverage_range": [
+          400,
+          450
+        ],
+        "coverage_unit": "ft2/us_gal",
+        "basis": "recommended film thickness",
+        "pack_reference": {
+          "value": 1,
+          "unit": "us_gal"
+        }
+      },
+      "designer_pending": [
+        "Select local ceiling product and separately approve primer, substrate, coat count and coverage for the specified film thickness."
+      ],
+      "roles": [
+        "paint.ceiling_topcoat",
+        "paint.primer"
+      ],
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-ceiling-paint": "verified_local"
+      }
+    },
+    {
+      "id": "finish.wallpaper",
+      "name": "Wallpaper",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "trade.wallpaper_full_drops.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-york-wallpaper",
+          "url": "https://www.yorkwallcoverings.com/products/synchronized-wallpaper",
+          "location": "Product dimensions and straight match repeat"
+        },
+        {
+          "source_id": "phase3-york-install",
+          "url": "https://yorkwallcoverings.com/pages/installation-guide",
+          "location": "Preparation, trimming and pattern match"
+        }
+      ],
+      "product_facts": {
+        "product": "York Synchronized Wallpaper",
+        "roll_width": {
+          "value": 20.5,
+          "unit": "in"
+        },
+        "roll_length": {
+          "value": 20,
+          "unit": "ft"
+        },
+        "vertical_repeat": {
+          "value": 20.5,
+          "unit": "in"
+        },
+        "match": "straight",
+        "guide_trim": {
+          "value": 4,
+          "unit": "in",
+          "scope": "approximate total trim in manufacturer generic guide"
+        }
+      },
+      "designer_pending": [
+        "Choose the product, dye lot, trim, starting alignment and match. Require a strip layout for drop match or openings where offcuts may be reused."
+      ],
+      "roles": [
+        "wallpaper.roll",
+        "wallpaper.adhesive"
+      ],
+      "reference_catalogue_rows": [
+        "lv_wallpaper"
+      ],
+      "quote_scope": "Area when approved for custom work. The archived installation offer is a distinct per-unit package.",
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-york-wallpaper": "local_capture_blocked",
+        "phase3-york-install": "verified_local"
+      }
+    },
+    {
+      "id": "finish.flooring",
+      "name": "Flooring and tiles",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "trade.coverage_purchase.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-orientbell-tile",
+          "url": "https://www.orientbell.com/10201",
+          "location": "SKU 10201 other details, tile dimensions and box area"
+        }
+      ],
+      "product_facts": {
+        "product": "Orientbell 10201",
+        "nominal_tile_mm": [
+          600,
+          600
+        ],
+        "tiles_per_box": 4,
+        "coverage_m2_per_box": 1.44
+      },
+      "designer_pending": [
+        "Approve room layout, orientation, grout joints, cut waste per layout, adhesive and grout coverage by selected product. Reconcile cartons with the cut plan."
+      ],
+      "roles": [
+        "floor.tile_carton",
+        "floor.adhesive",
+        "floor.grout"
+      ],
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-orientbell-tile": "verified_local"
+      }
+    },
+    {
+      "id": "finish.skirting",
+      "name": "Skirting",
+      "family": "RUNNING_LENGTH",
+      "material_rules": [
+        "trade.net_run.v1",
+        "trade.pack_quantity.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-orientbell-skirting",
+          "url": "https://www.orientbell.com/blog/how-to-tile-a-floor/",
+          "location": "Floor tile installation, skirting and cuts"
+        }
+      ],
+      "product_facts": {
+        "basis": "Manufacturer installation guide treats skirting separately from field tiling and discusses cuts."
+      },
+      "designer_pending": [
+        "Supply installed straight lengths, itemized doorway deductions, piece lengths and measured cut/reuse yield. Avoid billing flooring stock twice for shared offcuts."
+      ],
+      "roles": [
+        "skirting.piece"
+      ],
+      "formula_id": "work.running_length.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-orientbell-skirting": "verified_local"
+      }
+    },
+    {
+      "id": "finish.false_ceiling.gypsum",
+      "name": "Gypsum false ceiling",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "trade.coverage_purchase.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-gyproc-plain",
+          "url": "https://www.gyproc.in/pdf/PB01_Gypboard%C2%AE%20Plain.pdf",
+          "location": "PB01 technical width, length and thickness table"
+        },
+        {
+          "source_id": "phase3-gyproc-ceilings",
+          "url": "https://www.gyproc.in/professionals/false-ceiling-solutions",
+          "location": "Ceiling systems and differences"
+        }
+      ],
+      "product_facts": {
+        "product": "Gyproc Gypboard Plain PB01",
+        "width_mm": 1219,
+        "lengths_mm": [
+          1829,
+          2438
+        ],
+        "nominal_thicknesses_mm": [
+          9.5,
+          12.5,
+          15
+        ]
+      },
+      "designer_pending": [
+        "Approve exposed face area and drops as separate quantities where applicable. Select system build-up, layers, stock orientation, channels, hangers, jointing and wastage from takeoff."
+      ],
+      "roles": [
+        "ceiling.gypsum_board",
+        "ceiling.suspension_system",
+        "ceiling.jointing"
+      ],
+      "parent_work_id": "finish.false_ceiling",
+      "reference_catalogue_rows": [
+        "lv_falseceiling",
+        "ot_falseceiling_other"
+      ],
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-gyproc-plain": "verified_local",
+        "phase3-gyproc-ceilings": "verified_local"
+      }
+    },
+    {
+      "id": "finish.false_ceiling.pop",
+      "name": "POP false ceiling",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "trade.coverage_purchase.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-gyproc-pop",
+          "url": "https://www.gyproc.in/homeowners/designer-false-ceiling",
+          "location": "Homeowner Gyproc guidance, POP versus gypsum"
+        },
+        {
+          "source_id": "phase3-gyproc-ceilings",
+          "url": "https://www.gyproc.in/professionals/false-ceiling-solutions",
+          "location": "Ceiling systems and differences"
+        }
+      ],
+      "product_facts": {
+        "basis": "Separate POP system and gypsum board ceiling variants. No approved generic kg/m² coefficient."
+      },
+      "designer_pending": [
+        "Confirm POP system, mesh/frame, exact product, thickness and coverage, or use installer-approved measured procurement. Approve area basis for coves, drops and mouldings."
+      ],
+      "roles": [
+        "ceiling.pop",
+        "ceiling.suspension_system"
+      ],
+      "parent_work_id": "finish.false_ceiling",
+      "reference_catalogue_rows": [
+        "lv_falseceiling",
+        "ot_falseceiling_other"
+      ],
+      "material_precondition": "Manufacturer coverage at the approved applied thickness or an approved procurement schedule.",
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-gyproc-pop": "verified_local",
+        "phase3-gyproc-ceilings": "verified_local"
+      }
+    },
+    {
+      "id": "finish.wall_panelling",
+      "name": "Wall panelling",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "trade.coverage_purchase.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-woodupp",
+          "url": "https://woodupp.com/wp-content/uploads/2025/01/Akupanel-Datasheet.pdf",
+          "location": "Akupanel technical sizes and mounting, PDF p. 6"
+        },
+        {
+          "source_id": "phase3-woodupp-product",
+          "url": "https://woodupp.com/products/akupanel-acoustic-panel-colored-oxide-grey-black-felt-240-x-60-cm",
+          "location": "Akupanel 240 × 60 cm product and installation notes"
+        }
+      ],
+      "product_facts": {
+        "product": "WoodUpp Akupanel 240 × 60 cm",
+        "nominal_panel_mm": [
+          2400,
+          600
+        ],
+        "fixing_reference": "15 screws per panel in manufacturer's stated screwed installation; only after approved system selection"
+      },
+      "designer_pending": [
+        "Approve gross cover width, panel orientation, supports/finish details, returns and opening treatment. Net area allowance does not guarantee panel yield."
+      ],
+      "roles": [
+        "wall_panelling.panel",
+        "wall_panelling.fixings"
+      ],
+      "reference_catalogue_rows": [
+        "lv_fluted",
+        "lv_tvpanel",
+        "mb_panel"
+      ],
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-woodupp": "local_capture_blocked",
+        "phase3-woodupp-product": "local_capture_blocked"
+      }
+    },
+    {
+      "id": "services.electrical",
+      "name": "Electrical points",
+      "family": "PER_UNIT",
+      "material_rules": [
+        "trade.pack_quantity.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-legrand",
+          "url": "https://cdn.legrand.co.in/legrand/public/PDF/downloads/switches-and-accessories/new/allzy.pdf",
+          "location": "Allzy India catalogue p. 16, 681100 module and pack hierarchy"
+        },
+        {
+          "source_id": "phase3-legrand-product",
+          "url": "https://shop.legrand.co.in/allzy-1-way-6a-switch",
+          "location": "Allzy 6 A single-pole one-way module, official shop"
+        }
+      ],
+      "product_facts": {
+        "product": "Legrand Allzy 681100",
+        "module_count": 1,
+        "switch_rating_a": 6,
+        "packing_hierarchy": [
+          1,
+          20,
+          200
+        ]
+      },
+      "designer_pending": [
+        "Use electrician-approved point recipes for cable/conduit lengths, devices, boxes and labour. Define what a point includes. A module is a product component and does not imply a complete installed point."
+      ],
+      "roles": [
+        "electrical.mechanism",
+        "electrical.box_plate",
+        "electrical.cable_conduit"
+      ],
+      "reference_catalogue_rows": [
+        "mb_lighting",
+        "lv_lighting"
+      ],
+      "formula_id": "work.per_unit.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-legrand": "local_capture_blocked",
+        "phase3-legrand-product": "verified_local"
+      }
+    },
+    {
+      "id": "partition.glass",
+      "name": "Glass partitions",
+      "family": "SURFACE_AREA",
+      "material_rules": [
+        "bom.rectangular_net_area.v1"
+      ],
+      "sources": [
+        {
+          "source_id": "phase3-sgg-sleek",
+          "url": "https://in.saint-gobain-glass.com/hardware-solutions/clipper-modular-glass-partitions/sg-clipper-sleek",
+          "location": "Sleek profile product data and glass thickness limit"
+        }
+      ],
+      "product_facts": {
+        "product": "Saint-Gobain Clipper Sleek",
+        "indexed_max_glass_thickness_mm": 13.52,
+        "scope": "profile capability, not an approved glass specification for a proposed panel"
+      },
+      "designer_pending": [
+        "Use approved individual pane dimensions, safety glass specification, supports, frame and doors. Confirm fabrication deductions, holes, applicable design requirements and site fixing with fabricator."
+      ],
+      "roles": [
+        "partition.glass_pane",
+        "partition.track_profile",
+        "partition.hardware"
+      ],
+      "formula_id": "work.surface_area.v1",
+      "scope": "researched_trade",
+      "pricing_status": "designer_rate_pending",
+      "measurement_status": "executable_with_approved_quantity_basis",
+      "material_status": "candidate_product_or_pending_takeoff",
+      "evidence_status": {
+        "phase3-sgg-sleek": "local_capture_blocked"
+      }
+    }
+  ],
+  "material_formula_specs": [
+    {
+      "id": "trade.coverage_purchase.v1",
+      "implementation": "trade_measurements.coverage_purchase",
+      "parameters": {
+        "area": "tagged area",
+        "area_per_pack": "tagged area/pack",
+        "pack_size": "positive amount/pack",
+        "pack_unit": "tagged purchase output unit",
+        "waste_fraction": "explicit nonnegative fraction"
+      },
+      "documentation": "net packs = area / coverage. Gross packs = ceil(net packs × (1 + waste)). Net and gross quantities are pack count × pack size.",
+      "applicability": "Area allowance for a known product/application, with supplier pack definition and project-verified yield."
+    },
+    {
+      "id": "trade.paint_purchase.v1",
+      "implementation": "trade_measurements.paint_purchase",
+      "parameters": {
+        "area": "tagged area",
+        "area_per_pack": "tagged area/pack",
+        "pack_size": "volume/pack",
+        "pack_unit": "volume unit",
+        "waste_fraction": "explicit fraction",
+        "coats": "positive integer",
+        "coverage_coats": "number represented in published coefficient (positive integer)"
+      },
+      "documentation": "For one-coat coverage use area × coats. A multi-coat coefficient applies once and only when its documented coat count matches the assembly.",
+      "applicability": "Same specified coat product and coverage basis, no automatic addition of primer, putty or differently specified layers."
+    },
+    {
+      "id": "trade.wallpaper_full_drops.v1",
+      "implementation": "trade_measurements.wallpaper_purchase",
+      "parameters": {
+        "wall_width": "length",
+        "wall_height": "length",
+        "roll_width": "length",
+        "roll_length": "length",
+        "repeat": "length",
+        "trim": "total extra length",
+        "match": "straight or random"
+      },
+      "documentation": "Drops = ceil(width / roll width). For straight match round each drop's length including trim up to a repeat. Whole rolls = ceil(drops / floor(roll length / drop length)).",
+      "applicability": "One rectangular uninterrupted wall, full-height strips, aligned roll starts, no reuse between walls. Approve layout for other matches and trimming."
+    },
+    {
+      "id": "trade.net_run.v1",
+      "implementation": "trade_measurements.net_run",
+      "parameters": {
+        "segments": "tagged lengths",
+        "deductions": "tagged lengths"
+      },
+      "documentation": "Add measured segments and subtract approved disjoint deductions.",
+      "applicability": "Skirting and other verified linear work, excludes duplicate deductions."
+    },
+    {
+      "id": "trade.pack_quantity.v1",
+      "implementation": "material_pricing.pack_quantity",
+      "parameters": {
+        "net": "tagged quantity",
+        "pack_size": "tagged quantity per pack"
+      },
+      "documentation": "Convert to contents unit and round up to whole packs.",
+      "applicability": "Compatible physical dimensions and verified purchase packaging."
+    }
+  ],
+  "schema_version": "3.0.0"
+}
