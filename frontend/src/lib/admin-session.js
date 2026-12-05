@@ -1,4 +1,5 @@
 import { adminNavigation, whatsappPage } from "./admin-navigation.js";
+import { backendUrl } from "./backend-url.js";
 import { normalizeWhatsAppNumber } from "./estimator-workflow.js";
 
 export const adminCookie = "ic_admin_session";
@@ -6,13 +7,8 @@ const cookieToken = /^[A-Za-z0-9._-]{1,3800}$/;
 const paths = new Set([...adminNavigation.map(item => item.href).filter(Boolean), whatsappPage]);
 export const loginTarget = value => paths.has(value) ? value : "/admin";
 
-const apiOrigin = () => (process.env.ADMIN_API_BASE_URL || process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api/v1").replace(/\/$/, "");
-
 export function adminUpstream(path, { method = "GET", body, token } = {}) {
-  const base = new URL(apiOrigin());
-  const local = ["localhost", "127.0.0.1", "[::1]"].includes(base.hostname);
-  if (base.protocol !== "https:" && !(local && base.protocol === "http:")) throw new Error("Invalid admin API address");
-  return fetch(base.href + path, {
+  return fetch(backendUrl(path), {
     method, body, cache: "no-store", redirect: "error", signal: AbortSignal.timeout(12000),
     headers: { Accept: "application/json", ...(body && { "Content-Type": "application/json" }),
       ...(token && { Authorization: "Bearer " + token }) },

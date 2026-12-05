@@ -1,9 +1,9 @@
 import { cache } from "react";
+import { backendUrl } from "./backend-url.js";
 import { websiteContent } from "./website-content";
 
 export function fetchWebsiteAsset(path) {
-  const base = (process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api/v1").replace(/\/$/, "");
-  return fetch(`${base}/website/${path}`, { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(3500) });
+  return fetch(backendUrl(`/website/${path}`), { cache: "no-store", redirect: "error", signal: AbortSignal.timeout(3500) });
 }
 
 export async function readWebsitePng(request, asset) {
