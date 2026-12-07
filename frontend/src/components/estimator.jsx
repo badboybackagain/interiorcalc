@@ -484,7 +484,7 @@ export function Estimator({ content }) {
 
   return <div className="estimator">
     <Hero hero={content.hero} />
-    <div className="estimator-workflow scroll-reveal" id="estimator-workflow" data-result={estimate ? "true" : undefined}>
+    <div className="estimator-workflow scroll-reveal" id="estimator-workflow" tabIndex={-1} data-result={estimate ? "true" : undefined}>
       <div className="estimator-main">
         <Progress step={step} complete={Boolean(estimate)} busy={busy} navigate={navigate} />
         {!ready ? <section className="estimator-state" aria-busy={resource.status === "loading"}>

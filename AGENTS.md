@@ -8,7 +8,16 @@
 - Keep original research read-only. Use checked-in reference contracts and fixtures. Do not import the sibling research workspace or its Python environment at runtime.
 - Update test fixtures only when documenting a real contract change. Run the original case IDs and expected values, plus application tests and frontend lint/build.
 - Use the transaction pooler for runtime and the session pooler for inspection. Keep the Supabase Data API disabled.
-- Do not publish a deployment, enable a public mutation without authorization, or commit any credential.
+Do not publish a deployment or enable a public mutation
+without explicit project-owner authorization.
+
+When explicitly authorized by the project owner, the agent
+may configure Vercel, install the Vercel CLI, link the
+repository to the approved Vercel account, and execute
+preview or production deployments as requested.
+
+Never commit credentials, tokens, API keys, database
+passwords, or secret environment variables.
 
 ## Finalized Phase 5A requirements
 

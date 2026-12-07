@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EstimatorIcon } from "@/components/estimator-icon";
+import { EstimatorJumpLink } from "@/components/estimator-jump-link";
 import { ScrollRevealObserver } from "@/components/scroll-reveal-observer";
 import { SiteContactDetails } from "@/components/site-contact-details";
 import { SiteContactMenu } from "@/components/site-contact-menu";
@@ -18,13 +19,13 @@ function SiteHeader({ brand, logoVersion, hasFaq, contact }) {
   return <header className="site-header"><nav className="shell nav" aria-label="Main navigation">
     <Link className="site-brand-link" href="/calculator" aria-label={brand.name + " home"}><Brand brand={brand} logoVersion={logoVersion} /></Link>
     <div className="estimator-nav">
-      <Link href="/calculator#estimator-workflow">Estimate</Link>
+      <EstimatorJumpLink>Estimate</EstimatorJumpLink>
       <Link href="/calculator#services">Services</Link>
       <Link href="/calculator#price-guide">Price guide</Link>
       {hasFaq && <Link href="/calculator#common-questions">FAQs</Link>}
       <SiteContactMenu contact={contact} />
     </div>
-    <Link className="nav-cta" href="/calculator#estimator-workflow" aria-label="Get an estimate"><span>Get an estimate</span><EstimatorIcon name="right" size={17} /></Link>
+    <EstimatorJumpLink className="nav-cta" aria-label="Get an estimate"><span>Get an estimate</span><EstimatorIcon name="right" size={17} /></EstimatorJumpLink>
   </nav></header>;
 }
 
@@ -36,11 +37,11 @@ function SiteFooter({ brand, footer, logoVersion, hasFaq }) {
         <Link className="site-brand-link" href="/calculator"><Brand brand={brand} logoVersion={logoVersion} footer /></Link>
         {footer.description && <p>{footer.description}</p>}
         <h2>{footer.title}</h2>
-        <Link className="footer-cta" href="/calculator#estimator-workflow">{links.cta} <EstimatorIcon name="right" size={16} /></Link>
+        <EstimatorJumpLink className="footer-cta">{links.cta} <EstimatorIcon name="right" size={16} /></EstimatorJumpLink>
       </div>
       <div className="footer-links">
-        <div><h3>{links.explore}</h3><Link href="/calculator#estimator-workflow">{links.estimate}</Link><Link href="/calculator#services">{links.services}</Link><Link href="/calculator#price-guide">{links.pricing}</Link>{hasFaq && <Link href="/calculator#common-questions">{links.faq}</Link>}</div>
-        <div><h3>{links.planning}</h3><Link href="/calculator#how-it-works">{links.guide}</Link><Link href="/calculator#price-guide">{links.packages}</Link><Link href="/calculator#estimator-workflow">{links.scope}</Link></div>
+        <div><h3>{links.explore}</h3><EstimatorJumpLink>{links.estimate}</EstimatorJumpLink><Link href="/calculator#services">{links.services}</Link><Link href="/calculator#price-guide">{links.pricing}</Link>{hasFaq && <Link href="/calculator#common-questions">{links.faq}</Link>}</div>
+        <div><h3>{links.planning}</h3><Link href="/calculator#how-it-works">{links.guide}</Link><Link href="/calculator#price-guide">{links.packages}</Link><EstimatorJumpLink>{links.scope}</EstimatorJumpLink></div>
         <div id="find-us" className="footer-find-us">
           <h3>{footer.findUs.title}</h3>
           <SiteContactDetails contact={footer.findUs} />

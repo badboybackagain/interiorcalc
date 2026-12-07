@@ -11,6 +11,7 @@
   --est-gold: #8b683d;
   --est-gold-light: #dac19e;
   --est-paper: #f3ede1;
+  --est-control-radius: .85rem;
   --est-serif: "Cormorant Variable", "Cormorant Garamond", Georgia, serif;
   --est-sans: "Manrope Variable", Manrope, system-ui, sans-serif;
 }
@@ -155,7 +156,7 @@ button[aria-current="step"] .step-number { background: #775730; color: #fff9ee; 
 .contact-fields label > span:first-child { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .4rem; }
 .contact-fields label > span small { font-weight: 470; color: var(--est-soft); }
 .contact-fields input:not([type="checkbox"]) {
-  border: 1px solid #d1c2ac; border-radius: .15rem; min-height: 2.8rem; padding: .55rem .7rem; font-size: 1rem;
+  border: 1px solid #d1c2ac; border-radius: var(--est-control-radius); min-height: 2.8rem; padding: .55rem .9rem; font-size: 1rem;
 }
 .contact-fields input::placeholder { color: #746957; }
 .contact-fields input[aria-invalid="true"]:not([type="checkbox"]) { border-color: #a65b40; }
@@ -213,6 +214,7 @@ button[aria-current="step"] .step-number { background: #775730; color: #fff9ee; 
   font-size: .89rem; font-weight: 630; padding: .58rem .95rem; cursor: pointer;
 }
 .estimator .wizard-actions .est-action { margin-inline-start: auto; }
+.estimator .wizard-actions :is(.est-action, .est-secondary) { border-radius: var(--est-control-radius); }
 .estimator .est-action { background: #775730; color: #fffaf0; border: 1px solid #775730; }
 .estimator .est-action:hover:enabled { background: #5d4224; border-color: #5d4224; }
 .estimator .est-action:disabled { color: #5f5342; background: #e4d8c5; opacity: 1; border-color: #ded0bb; cursor: not-allowed; }

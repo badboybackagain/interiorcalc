@@ -4,7 +4,7 @@ import { useState } from "react";
 import { formatEstimateAmount } from "@/lib/estimator-workflow";
 import { scopeDescriptions, scopeIcons } from "@/lib/estimator-content";
 import { EstimatorIcon } from "@/components/estimator-icon";
-import Link from "next/link";
+import { EstimatorJumpLink } from "@/components/estimator-jump-link";
 
 function Price({ value }) {
   return value == null ? "Not available" : formatEstimateAmount(value, "INR");
@@ -58,7 +58,7 @@ export function PricingGuide({ guide, options, selection, sections, questions, r
         </article>)}
       </div>
       <p className="guide-note scroll-reveal">Available services and estimate coverage depend on your property and the current published pricing.</p>
-      <Link className="service-link scroll-reveal" href="/calculator#estimator-workflow">Explore your project scope <EstimatorIcon name="right" size={16} /></Link>
+      <EstimatorJumpLink className="service-link scroll-reveal">Explore your project scope <EstimatorIcon name="right" size={16} /></EstimatorJumpLink>
     </section>
 
     <section className="guide-section scroll-reveal" id="price-guide" aria-labelledby="guide-title">
