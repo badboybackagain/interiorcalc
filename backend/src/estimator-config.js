@@ -27,15 +27,27 @@ const areaScope = z.strictObject({
   packages: z.array(packageIds).min(1).max(3).refine(noDuplicates).optional(),
 });
 const area = z.strictObject({ name: label, scopes: z.array(areaScope).min(1).max(10), coverageGap: label.optional() });
+const roomItemId = z.string().regex(/^[a-zA-Z0-9][a-zA-Z0-9_-]{0,63}$/);
+const quantity = z.number().int().min(1).max(24);
+const roomOption = z.strictObject({
+  id: roomItemId, name: label, items: z.array(z.strictObject({
+    id: roomItemId, name: label, maxQuantity: quantity, kitchenWardrobes: z.boolean().optional(),
+  })).min(1).max(12),
+});
+const roomOptions = z.array(roomOption).max(24).refine(
+  rooms => noDuplicates(rooms.map(room => room.id)) && noDuplicates(rooms.flatMap(room => room.items.map(item => item.id))),
+  "Room and item IDs must be unique",
+);
 const property = z.strictObject({
   name: label, sector, baseBhk: bhkPreviewSchema.shape.propertyTypeId.optional(), areas: ids,
   assumptions: labels.optional(), measurements: z.record(identifier, inputs).optional(), tax: between("0", "1").nullable().optional(),
+  roomOptions: roomOptions.optional(),
 });
 const mappings = z.strictObject({ demo: offerId.optional(), client: offerId.optional() });
 export const estimatorSchema = z.strictObject({
   schemaVersion: z.literal(1), origin: z.enum(["CLIENT", "DEMO"]), assumptions: labels,
   properties: z.record(propertyIds, property),
-  scopes: z.record(scopeIds, z.strictObject({ name: label, sector, pick: z.enum(["all", "specific", "work"]), workCodes: ids.optional() })),
+  scopes: z.record(scopeIds, z.strictObject({ name: label, sector, pick: z.enum(["all", "specific", "work"]), workCodes: ids.optional(), inclusions: labels.optional() })),
   packages: z.record(packageIds, z.strictObject({ name: label, description: label, inclusions: labels, offers: z.record(identifier, mappings) })),
   locations: z.record(locationIds, z.strictObject({ name: label, description: label, multiplier: between("0.25", "3") })),
   range: z.strictObject({ lowerFactor: between("0.25", "1"), upperFactor: between("1", "3") }),
