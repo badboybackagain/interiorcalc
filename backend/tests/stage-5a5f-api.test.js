@@ -1,6 +1,7 @@
 import request from "supertest";
 import { expect, test, vi } from "vitest";
 import { createApp } from "../src/app.js";
+import { config } from "../src/config.js";
 import { httpError } from "../src/repository.js";
 
 const id = "e8140735-4d7b-4d29-840b-c77ee8311545";
@@ -8,6 +9,25 @@ const actor = "a1ea92be-3837-4a02-9eb8-d242f64cb312";
 const cfg = { localApi: true, allowedOrigins: [], whatsappSettingsEncryptionKey: Buffer.alloc(32, 6).toString("base64"), superAdminUserId: actor };
 const logger = { info() {}, error() {} };
 const fakePdf = Buffer.from("%PDF-1.4 test");
+
+test("hosted OTP accepts the deployed origin and still requires the enquiry firewall", async () => {
+  const origin = "https://quote.example.com";
+  const env = { VERCEL: "1", VERCEL_ENV: "production", VERCEL_PROJECT_PRODUCTION_URL: "quote.example.com",
+    FRONTEND_URL: "https://secondary.example.com/", WHATSAPP_SETTINGS_ENCRYPTION_KEY: cfg.whatsappSettingsEncryptionKey };
+  const otp = { start: vi.fn() };
+  const build = overrides => createApp({ cfg: config({ ...env, ...overrides }), logger, otp });
+  const session = (app, from) => request(app).post("/api/v1/otp/session").set("Origin", from).send({ website: "" });
+  const enabled = build({ ENQUIRY_FIREWALL_CONFIGURED: "true" });
+  const allowed = await session(enabled, origin).expect(204).expect("Access-Control-Allow-Origin", origin);
+  expect(allowed.headers["set-cookie"][0]).toContain("Secure");
+  await session(enabled, "https://secondary.example.com").expect(204);
+  await session(enabled, "https://quote.example.com.unrelated.test").expect(403);
+  await session(build({}), origin).expect(503);
+  const preview = build({ VERCEL_ENV: "preview", VERCEL_URL: "quote-pr.vercel.app", ENQUIRY_FIREWALL_CONFIGURED: "true" });
+  await session(preview, "https://quote-pr.vercel.app").expect(204);
+  await session(preview, origin).expect(403);
+  expect(otp.start).not.toHaveBeenCalled();
+});
 
 test("local quotation tests require the designated admin and explicit recipient consent", async () => {
   const queueLocalTest = vi.fn(async () => ({ status: "pending_upload" }));

@@ -25,7 +25,15 @@ Configure Vercel Firewall rate limits on the protected revised and legacy estima
 
 See the [Express entry point documentation](https://vercel.com/docs/frameworks/backend/express) and [the PostgreSQL access guide](postgresql-access.md).
 
-Before enabling hosted enquiries, apply the reviewed schema with operator approval and configure a firewall rule for `POST /api/v1/enquiries`. Set `ENQUIRY_FIREWALL_CONFIGURED=true` after the rule is active. Leave actual webhook delivery disabled until the n8n contract, worker credential and scheduler are configured and verified. [Enquiry deployment contract](enquiry-api.md)
+For the live estimator, set the backend's Production `FRONTEND_URL` to `https://quote.3delevateinterior.com`. Use a comma-separated list if additional public origins are approved. The backend also accepts the Vercel-provided production hostname and the current deployment hostname when system variables are exposed. [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables)
+
+Before enabling hosted enquiries, apply the reviewed schema with operator approval. In the project's **Firewall → Configure**, verify or configure rate limits covering `POST /api/v1/otp/*` and `POST /api/v1/enquiries`. Set the backend Production variable `ENQUIRY_FIREWALL_CONFIGURED=true` after the rules are active, then redeploy. Leave actual webhook delivery disabled until the n8n contract, worker credential and scheduler are configured and verified. [Vercel Firewall rules](https://vercel.com/docs/vercel-firewall/vercel-waf/custom-rules) · [Enquiry deployment contract](enquiry-api.md)
+
+After every production deploy, smoke-test the OTP session route with the deployed origin. It issues only a session cookie and sends no WhatsApp message. The expected status is `204`. A `403` with `Origin is not allowed` means the origin is missing. A `503` with `Enquiry submission is unavailable` means the hosted enquiry gate is off.
+
+```powershell
+curl.exe -s -o NUL -w '%{http_code}' -X POST 'https://quote.3delevateinterior.com/api/v1/otp/session' -H 'Origin: https://quote.3delevateinterior.com' -H 'Content-Type: application/json' -d '{}'
+```
 
 
 

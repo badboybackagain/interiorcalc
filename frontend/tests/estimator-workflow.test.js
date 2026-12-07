@@ -121,6 +121,11 @@ test("OTP delay comes from the provider's relative or absolute Retry-After value
   assert.equal(providerRetryAt("Fri, 04 Dec 2026 12:00:00 GMT", now), 0);
 });
 
+test("deployment configuration errors explain why WhatsApp verification cannot start", () => {
+  assert.match(estimatorSubmissionProblem({ status: 403, message: "Origin is not allowed" }), /unavailable on this site address/);
+  assert.match(estimatorSubmissionProblem({ status: 503, message: "Enquiry submission is unavailable" }), /Online enquiries are temporarily unavailable/);
+});
+
 test("fixed-price coverage prevents advancing to contact for unpriced combinations", () => {
   const fixed = structuredClone(options);
   fixed.properties[0].priceCoverage = { pune: { essential: { "specific-rooms": ["living"], "full-home": false } } };

@@ -14,6 +14,12 @@ export function providerRetryAt(retryAfter, now = Date.now()) {
   return Number.isFinite(next) && next > now ? next : 0;
 }
 export function estimatorSubmissionProblem(error) {
+  if (error.status === 403 && error.message === "Origin is not allowed") {
+    return "WhatsApp verification is unavailable on this site address. Please contact the studio for an estimate.";
+  }
+  if (error.status === 503 && error.message === "Enquiry submission is unavailable") {
+    return "Online enquiries are temporarily unavailable. Please contact the studio for an estimate.";
+  }
   if (error.status === 422 && error.message === "An estimate is unavailable for these selections") {
     return "Pricing is unavailable for this selection. Choose a different scope, package or location.";
   }

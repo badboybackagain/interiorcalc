@@ -1,5 +1,18 @@
 import "dotenv/config";
 
+function frontendOrigins(env) {
+  const origins = (env.FRONTEND_URL ?? (env.VERCEL ? "" : "http://localhost:3000")).split(",");
+  if (env.VERCEL === "1") {
+    const hosts = env.VERCEL_ENV === "production" ? [env.VERCEL_PROJECT_PRODUCTION_URL, env.VERCEL_URL]
+      : [env.VERCEL_URL, env.VERCEL_BRANCH_URL];
+    origins.push(...hosts.filter(Boolean).map(host => `https://${host}`));
+  }
+  return [...new Set(origins.flatMap(value => {
+    const url = URL.parse(value.trim());
+    return url && ["https:", "http:"].includes(url.protocol) && !url.username && !url.password ? [url.origin] : [];
+  }))];
+}
+
 export function config(env = process.env) {
   const deployment = env.APP_ENV === "production" || env.VERCEL_ENV === "production";
   const localApi = env.APP_ENV === "development" && !env.VERCEL;
@@ -9,7 +22,7 @@ export function config(env = process.env) {
     allowDemo, deployment, localApi,
     port: Number(env.PORT || 5000),
     trustProxyHops: env.TRUST_PROXY_HOPS === "1" ? 1 : 0,
-    allowedOrigins: (env.FRONTEND_URL || "http://localhost:3000").split(",").map(origin => origin.trim()).filter(Boolean),
+    allowedOrigins: frontendOrigins(env),
     superAdminUserId: env.SUPER_ADMIN_USER_ID,
     supabaseUrl: env.SUPABASE_URL, supabaseKey: env.SUPABASE_PUBLISHABLE_KEY,
     whatsappSettingsEncryptionKey: env.WHATSAPP_SETTINGS_ENCRYPTION_KEY,
