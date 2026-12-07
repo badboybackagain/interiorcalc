@@ -2,11 +2,12 @@ import { audit } from "./admin-audit.js";
 import { matchesEstimateOffer, priceTemplate } from "./bhk-estimates.js";
 import { configuredService, estimatorKey, estimatorScopeSelection, estimatorSelection, estimatorSettingKeys, estimatorSettings,
   resolveEstimatorLayout, validateConfiguration } from "./estimator-config.js";
-import { calculateFixedEstimate, fixedPriceCoverage, fixedPriceSettings, fixedPricesKey } from "./fixed-estimator-prices.js";
+import { calculateFixedEstimate, fixedPriceCoverage, fixedPriceSettings, fixedPricesKey, publicRoomOptions } from "./fixed-estimator-prices.js";
 import { D, money } from "./engine/measurement.js";
 import { httpError } from "./repository.js";
 import { publicContactKey, publicContactLinks } from "./public-contact.js";
 import { publicReferencePrices, referencePricesKey } from "./reference-prices.js";
+import { starterPropertyRooms } from "./starter-property-rooms.js";
 
 const labels = values => Object.entries(values).map(([id, { name, description }]) => ({ id, name, description }));
 const settingsSql = 'SELECT value FROM interior_calculator."AppSetting" WHERE key=$1';
@@ -21,13 +22,18 @@ export async function publicEstimatorOptions(repo) {
     contactLinks: publicContactLinks(settings[publicContactKey]),
     referencePrices: publicReferencePrices(settings[referencePricesKey]),
     properties: Object.entries(configuration.properties).map(([id, property]) => {
-      const { rooms } = resolveEstimatorLayout(configuration, id, { validateInputs: !fixed.active });
+      const itemLayout = publicRoomOptions(configuration, fixed, id);
+      const custom = fixed.active ? itemLayout : null;
+      const { rooms } = custom ?? resolveEstimatorLayout(configuration, id, { validateInputs: !fixed.active });
       return { id, name: property.name, sector: property.sector, assumptions: fixed.active ? [] : property.assumptions ?? [],
+        ...(itemLayout && { itemPreview: itemLayout.rooms.map(room => ({ name: room.name,
+          items: itemLayout.items.filter(item => item.roomId === room.id).map(item => item.name) })) }),
         ...(fixed.active && { priceCoverage: fixedPriceCoverage(configuration, fixed, id) }),
+        ...(custom && { items: custom.items, pricedItems: custom.pricedItems }),
         rooms: rooms.filter(room => room.id !== "whole-property").map(({ id, name, coverageGap }) =>
           ({ id, name, ...(fixed.active ? {} : { coverageGap }) })),
         scopes: Object.entries(configuration.scopes).filter(([, rule]) => rule.sector === property.sector)
-          .map(([id, rule]) => ({ id, name: rule.name, requiresRoomSelection: rule.pick === "specific" })),
+          .map(([id, rule]) => ({ id, name: rule.name, inclusions: rule.inclusions, requiresRoomSelection: rule.pick === "specific" })),
       };
     }),
     packages: labels(configuration.packages).map(tier => ({ ...tier, inclusions: configuration.packages[tier.id].inclusions })),
@@ -129,11 +135,12 @@ export async function calculateInteriorEstimate(rawSelection, repo, options) {
     const { configuration: active, revision } = estimatorSettings(settings[estimatorKey]);
     const fixed = fixedPriceSettings(settings[fixedPricesKey]);
     if (options.previewFixedPrices || (fixed.active && !options.previewClientRates)) {
-      const result = calculateFixedEstimate(active, fixed, selection);
+      const result = calculateFixedEstimate(active, fixed, selection, { requireItems: !options.previewFixedPrices });
       fixedEstimate = { result, snapshot: { configurationRevision: revision, fixedPriceRevision: fixed.revision,
         date: options.date, selection, pricingPolicy: { mode: "fixed" }, quote: null, result } };
       return { rooms: [], scopes: [], tax: null };
     }
+    if (selection.items) throw new RangeError("Room item selection requires active fixed prices");
     const configuration = options.previewClientRates ? { ...active, origin: "CLIENT" } : active;
     const layout = selectedTemplate(configuration, selection);
     const syntheticBlocked = configuration.origin === "DEMO" && !options.allowDemo;
@@ -185,9 +192,15 @@ export async function calculateInteriorEstimate(rawSelection, repo, options) {
   return { result, snapshot };
 }
 
+function withStarterRooms(value) {
+  const starterRooms = Object.fromEntries(Object.entries(value.configuration.properties)
+    .map(([id, property]) => [id, starterPropertyRooms(id, property)]));
+  return { ...value, starterRooms };
+}
+
 export async function readEstimatorConfiguration(management) {
   const { rows: [row] } = await management.read(settingsSql, [estimatorKey]);
-  return estimatorSettings(row?.value);
+  return withStarterRooms(estimatorSettings(row?.value));
 }
 
 export function updateEstimatorConfiguration(management, repo, cfg, { expectedRevision, evidence, configuration }, actor) {
@@ -231,6 +244,6 @@ export function updateEstimatorConfiguration(management, repo, cfg, { expectedRe
     await tx.query('INSERT INTO interior_calculator."AppSetting" (key,value) VALUES ($1,$2) ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value',
       [estimatorKey, value]);
     await audit(tx, actor, "ESTIMATOR_CONFIGURATION_PUBLISHED", estimatorKey, { ...value, evidence });
-    return value;
+    return withStarterRooms(value);
   });
 }

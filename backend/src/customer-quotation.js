@@ -153,7 +153,9 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
     const roomEdit = edits?.rooms[roomIndex];
     const services = (room.services ?? []).map((service, serviceIndex) => {
       const serviceEdit = roomEdit?.services[serviceIndex];
-      return { name: serviceEdit?.name ?? service.name, description: serviceEdit?.description ?? quotationServiceDescription(service),
+      const description = serviceEdit?.description ?? quotationServiceDescription(service);
+      return { name: serviceEdit?.name ?? service.name,
+        description: [service.quantity && `Qty ${service.quantity}`, description].filter(Boolean).join(" · "),
         amount: fixed ? service.amount : null };
     });
     return { name: roomEdit?.name ?? room.name, description: "Room subtotal", amount: room.subtotal, room: true, services };

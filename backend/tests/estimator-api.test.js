@@ -101,6 +101,32 @@ test("public options describe all nine properties, packages and locations withou
   expect(price).not.toHaveBeenCalled();
 });
 
+test("scope options use default inclusions for legacy settings and respect edited and cleared lists", async () => {
+  const configuration = structuredClone(defaults);
+  delete configuration.scopes["full-home"].inclusions;
+  const app = createApp({ cfg, logger, repo: { settings: async () => ({ [estimatorKey]: { revision: 1, configuration } }) } });
+  const scope = async () => (await request(app).get("/api/v1/estimates/options").expect(200))
+    .body.data.properties.find(property => property.id === "1-bhk").scopes.find(item => item.id === "full-home");
+  expect((await scope()).inclusions).toEqual(defaults.scopes["full-home"].inclusions);
+  for (const inclusions of [["Cabinet installation"], []]) {
+    configuration.scopes["full-home"].inclusions = inclusions;
+    expect((await scope()).inclusions).toEqual(inclusions);
+  }
+});
+
+test("public property preview shows configured items before fixed prices are activated without enabling item selection", async () => {
+  const configuration = structuredClone(defaults);
+  configuration.properties["1-bhk"].roomOptions = [{ id: "hall", name: "Hall", items: [
+    { id: "shoe-cabinet", name: "Shoe cabinet", maxQuantity: 2 },
+  ] }];
+  const app = createApp({ cfg, logger, repo: { settings: async () => ({ [estimatorKey]: { revision: 1, configuration } }) } });
+  const { body: { data } } = await request(app).get("/api/v1/estimates/options").expect(200);
+  const apartment = data.properties.find(property => property.id === "1-bhk");
+  expect(apartment.itemPreview).toEqual([{ name: "Hall", items: ["Shoe cabinet"] }]);
+  expect(apartment).not.toHaveProperty("items");
+  expect(apartment).not.toHaveProperty("pricedItems");
+});
+
 test("public pricing guide returns aggregate ranges only and leaves incomplete combinations unavailable", async () => {
   const settings = { [estimatorKey]: { revision: 1, configuration: defaults } };
   const estimatePricing = vi.fn(async (_keys, _date, select) => ({ template: select(settings), offers: [], rates: [] }));
@@ -196,7 +222,9 @@ test("published scope inclusions and property room options remain compatible wit
   const api = request(createApp({ cfg: { ...cfg, allowDemo: false, deployment: true }, logger, identity, repo, management }));
   const { body: { data: options } } = await api.get("/api/v1/estimates/options").expect(200);
   expect(options.properties).toHaveLength(9);
-  expect(JSON.stringify(options)).not.toContain("Shoe cabinet");
+  const apartment = options.properties.find(property => property.id === "1-bhk");
+  expect(apartment.itemPreview).toEqual([{ name: "Hall", items: ["Shoe cabinet"] }]);
+  expect(apartment).not.toHaveProperty("items");
   const { body: { data: guide } } = await api.get("/api/v1/estimates/guide").expect(200);
   expect(guide.properties[0].locations.pune.essential.minimum).toBeNull();
   const { body: { data: admin } } = await api.get("/api/v1/admin/estimator/configuration")

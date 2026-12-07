@@ -130,3 +130,15 @@ test("fixed-price coverage prevents advancing to contact for unpriced combinatio
   assert.equal(canContinue(4, resolveSelections(fixed, { ...selection, roomIds: ["living", "primary"] })), false);
   assert.equal(canContinue(4, resolveSelections(fixed, { ...selection, scopeId: "full-home" })), false);
 });
+test("only eligible room items and their quantities are submitted", () => {
+  const selection = { propertyTypeId: "1-bhk", scopeId: "specific-rooms", roomIds: ["bedroom"], packageId: "essential", locationId: "pune",
+    items: [{ id: "option:tv", quantity: 1 }, { id: "option:wardrobe", quantity: 2 }] };
+  const options = { properties: [{ id: "1-bhk", sector: "residential", rooms: [{ id: "hall" }, { id: "bedroom" }],
+    scopes: [{ id: "specific-rooms", requiresRoomSelection: true }],
+    items: [{ id: "option:tv", roomId: "hall", maxQuantity: 1 }, { id: "option:wardrobe", roomId: "bedroom", maxQuantity: 2 }],
+    pricedItems: { pune: { essential: ["option:wardrobe"] } },
+  }], packages: [{ id: "essential" }], locations: [{ id: "pune" }] };
+  const contact = { name: "Sample Customer", whatsappNumber: "+12025550123", locality: "", consent: true };
+  assert.deepEqual(estimateForm(options, selection, contact).selection.items, [{ id: "option:wardrobe", quantity: 2 }]);
+  assert.equal(canContinue(2, resolveSelections(options, { ...selection, items: [{ id: "option:wardrobe", quantity: 3 }] })), false);
+});

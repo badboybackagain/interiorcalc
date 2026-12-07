@@ -2,7 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { adminRequest } from "@/lib/admin-client";
-import { formatEstimateAmount } from "@/lib/estimator-workflow";
+import { formatEstimateAmount, roomItemsForScope } from "@/lib/estimator-workflow";
+import Link from "next/link";
+import { propertyPublicationKey } from "./admin-estimator-model";
+import { RoomItemChoices } from "./room-item-choices";
 
 const path = "estimator/fixed-prices";
 const keyFor = (propertyTypeId, packageId, locationId) => [propertyTypeId, packageId, locationId].join("/");
@@ -18,16 +21,20 @@ function OptionSelect({ label, options, value, onChange }) {
 function QuotePreview({ property, selection }) {
   const [scopeId, setScope] = useState(property.scopes[0].id);
   const [rooms, setRooms] = useState([]);
+  const [items, setItems] = useState([]);
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
   const scope = property.scopes.find(option => option.id === scopeId);
+  const options = property.lines[selection.packageId].filter(line => line.maxQuantity);
+  const availableItems = roomItemsForScope(options, scope, rooms);
+  const selectedItems = items.filter(item => availableItems.some(option => option.id === item.id));
   async function preview(event) {
     event.preventDefault();
     setBusy(true);
     setResult(null);
     try {
       const quote = await adminRequest(path + "/preview", { method: "POST", body: { ...selection, scopeId,
-        ...(scope.specific && { roomIds: rooms }) } });
+        ...(scope.specific && { roomIds: rooms }), ...(options.length > 0 && { items: selectedItems }) } });
       setResult(quote);
     } catch (error) { setResult({ error: error.message }); }
     finally { setBusy(false); }
@@ -37,7 +44,7 @@ function QuotePreview({ property, selection }) {
     <form className="admin-form" onSubmit={preview}>
       <fieldset disabled={busy} className="admin-form">
         <OptionSelect label="Project scope" options={property.scopes} value={scopeId} onChange={value => {
-          setScope(value); setRooms([]); setResult(null);
+          setScope(value); setRooms([]); setItems([]); setResult(null);
         }} />
         {scope.specific && <fieldset className="admin-fieldset"><legend>Room selection</legend>
           <div className="admin-check-grid">{property.rooms.filter(room => room.id !== "whole-property").map(room =>
@@ -45,7 +52,10 @@ function QuotePreview({ property, selection }) {
               onChange={event => { setRooms(event.target.checked ? [...rooms, room.id] : rooms.filter(id => id !== room.id)); setResult(null); }}
             />{room.name}</label>)}</div>
         </fieldset>}
-        <button type="submit" className="admin-button admin-secondary" disabled={scope.specific && !rooms.length}>
+        {availableItems.length > 0 && <RoomItemChoices rooms={property.rooms} items={availableItems} selected={selectedItems}
+          onChange={value => { setItems(value); setResult(null); }} />}
+        <button type="submit" className="admin-button admin-secondary"
+          disabled={(scope.specific && !rooms.length) || (options.length > 0 && !selectedItems.length)}>
           {busy ? "Loading…" : "Preview quotation"}
         </button>
       </fieldset>
@@ -87,7 +97,8 @@ function ActivatePrices({ revision, update }) {
 
 function RoomPrices({ property, selection, book, update, dirty, setDirty }) {
   const saved = book.prices[keyFor(selection.propertyTypeId, selection.packageId, selection.locationId)] ?? {};
-  const [prices, setPrices] = useState(saved);
+  const [edits, setEdits] = useState({});
+  const prices = { ...saved, ...edits };
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const lines = property.lines[selection.packageId];
@@ -118,9 +129,9 @@ function RoomPrices({ property, selection, book, update, dirty, setDirty }) {
         return <fieldset className="admin-fieldset" key={room.id}>
           <legend>{room.name}</legend>
           <div className="admin-settings-grid">{items.map(line => <label key={line.id}>
-            {line.name} <small>(₹)</small>
+            {line.name} <small>{line.maxQuantity ? "(₹ per unit)" : "(₹)"}</small>
             <input inputMode="decimal" maxLength={18} value={prices[line.id] ?? ""} placeholder="Unpriced"
-              onChange={event => { setPrices(previous => ({ ...previous, [line.id]: event.target.value })); setDirty(true); }} />
+              onChange={event => { setEdits(previous => ({ ...previous, [line.id]: event.target.value })); setDirty(true); }} />
           </label>)}</div>
         </fieldset>;
       })}
@@ -129,7 +140,7 @@ function RoomPrices({ property, selection, book, update, dirty, setDirty }) {
       <div className="admin-actions">
         <button className="admin-button" disabled={!dirty || busy}>{busy ? "Saving…" : book.active ? "Publish prices" : "Save fixed prices"}</button>
         {dirty && <button type="button" className="admin-button admin-secondary" onClick={() => {
-          setPrices(saved); setDirty(false); setProblem("");
+          setEdits({}); setDirty(false); setProblem("");
         }}>Discard edits</button>}
       </div>
     </fieldset>
@@ -147,14 +158,35 @@ export function AdminFixedPrices() {
   const [dirty, setDirty] = useState(false);
 
   useEffect(() => {
-    const controller = new AbortController();
-    adminRequest(path, { signal: controller.signal }).then(data => {
-      if (!controller.signal.aborted) setBook(data);
-    }).catch(error => {
-      if (!controller.signal.aborted) setError(error.message);
-    });
-    return () => controller.abort();
-  }, [attempt]);
+    let pending;
+    function refresh() {
+      pending?.abort();
+      const controller = new AbortController();
+      pending = controller;
+      adminRequest(path, { signal: controller.signal }).then(data => {
+        if (controller.signal.aborted) return;
+        const requested = new URLSearchParams(window.location.search).get("property");
+        if (data.properties.some(property => property.id === requested)) setProperty(previous => previous || requested);
+        setBook(previous => {
+          if (previous && (data.revision < previous.revision || (dirty && data.revision !== previous.revision))) return previous;
+          return data;
+        });
+      }).catch(error => {
+        if (!controller.signal.aborted) setError(error.message);
+      });
+    }
+    function propertyPublished(event) {
+      if (event.key === propertyPublicationKey) refresh();
+    }
+    refresh();
+    window.addEventListener("storage", propertyPublished);
+    window.addEventListener("focus", refresh);
+    return () => {
+      pending?.abort();
+      window.removeEventListener("storage", propertyPublished);
+      window.removeEventListener("focus", refresh);
+    };
+  }, [attempt, dirty]);
 
   async function update(message) {
     setBook(await adminRequest(path));
@@ -185,6 +217,7 @@ export function AdminFixedPrices() {
         <OptionSelect label="Location" options={book.locations} value={selection.locationId} onChange={change(setLocation)} />
       </fieldset>
       {dirty && <p className="admin-field-help">Save or discard your edits before changing property, package or location.</p>}
+      <p className="admin-field-help">Add and publish room items in <Link href="/admin/property-types">Property types</Link>. Set their prices here.</p>
       <RoomPrices key={key} property={property} selection={selection} book={book} update={update} dirty={dirty} setDirty={setDirty} />
     </section>
     <QuotePreview key={key} property={property} selection={selection} />

@@ -76,7 +76,7 @@ export function EstimateBreakdown({ estimate }) {
           </summary>
           <ul className="room-services">
             {room.services.map((service, index) => <li key={index}>
-              <span>{service.name}{service.amount != null && <strong className="room-service-amount">{formatEstimateAmount(service.amount, estimate.currency)}</strong>}</span>
+              <span>{service.name}{service.quantity && ` × ${service.quantity}`}{service.amount != null && <strong className="room-service-amount">{formatEstimateAmount(service.amount, estimate.currency)}</strong>}</span>
               {(service.material || service.finish) && <small>{[service.material, service.finish].filter(Boolean).join(" · ")}</small>}
             </li>)}
           </ul>

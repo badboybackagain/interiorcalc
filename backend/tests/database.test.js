@@ -829,13 +829,20 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     edited.locations.pune.multiplier = "1.05";
     edited.range = { lowerFactor: "0.80", upperFactor: "1.20" };
     edited.properties["1-bhk"].tax = "0.18";
+    edited.scopes["specific-rooms"].inclusions = ["Choose your rooms"];
+    edited.packages.essential.inclusions = ["Core fit-out"];
     await submit(edited).expect(200);
     await submit(edited).expect(409);
     const saved = (await request(app).get(path).set("Authorization", auth).expect(200)).body.data;
     expect(saved.revision).toBe(1);
     expect(saved.configuration.range).toEqual(edited.range);
+    const { body: { data: options } } = await request(app).get("/api/v1/estimates/options").expect(200);
+    expect(options.properties.find(property => property.id === "1-bhk").scopes.find(scope => scope.id === "specific-rooms").inclusions)
+      .toEqual(["Choose your rooms"]);
+    expect(options.packages.find(tier => tier.id === "essential").inclusions).toEqual(["Core fit-out"]);
     const { rows: events } = await db.query('SELECT detail FROM interior_calculator."AuditEvent" WHERE action=$1', ["ESTIMATOR_CONFIGURATION_PUBLISHED"]);
-    expect(events).toEqual([{ detail: { ...saved, evidence: "Isolated settings fixture" } }]);
+    expect(events).toEqual([{ detail: { revision: saved.revision, configuration: saved.configuration, evidence: "Isolated settings fixture" } }]);
+    expect(saved.starterRooms["1-bhk"][0].name).toBe("Hall");
     const estimate = await request(app).post("/api/v1/admin/estimator/preview").set("Authorization", auth).send({
       propertyTypeId: "1-bhk", scopeId: "specific-rooms", packageId: "essential", locationId: "pune", roomIds: ["kitchen"],
     }).expect(200);
@@ -1021,7 +1028,8 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     const base = "/api/v1/admin/estimator/fixed-prices";
     const key = randomUUID();
     const pick = { propertyTypeId: "1-bhk", packageId: "essential", locationId: "pune" };
-    const input = { ...enquiryInput, selection: { ...pick, scopeId: "specific-rooms", roomIds: ["kitchen"] } };
+    const kitchenItem = "option:suggested-kitchen-cabinets";
+    const input = { ...enquiryInput, selection: { ...pick, scopeId: "specific-rooms", roomIds: ["suggested-kitchen"], items: [{ id: kitchenItem, quantity: 1 }] } };
     await request(app).get(base).expect(401);
     const initial = (await request(app).get(base).set("Authorization", auth).expect(200)).body.data;
     expect(initial.properties).toHaveLength(9);
@@ -1033,13 +1041,16 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
       .send({ expectedRevision: revision, confirmed: true, evidence: "Isolated fixture activation" });
     await activate(initial.revision).expect(422);
     await save(initial.revision, { "kitchen:unrecognized": "100" }).expect(422);
-    const staged = (await save(initial.revision, { "kitchen:base-cabinet-run": "189000.50" }).expect(200)).body.data;
-    await save(initial.revision, { "kitchen:base-cabinet-run": "200000.00" }).expect(409);
+    expect(initial.properties.find(row => row.id === "1-bhk").lines.essential).toEqual(expect.arrayContaining([
+      expect.objectContaining({ id: kitchenItem, name: "Kitchen cabinets" }),
+    ]));
+    const staged = (await save(initial.revision, { [kitchenItem]: "189000.50" }).expect(200)).body.data;
+    await save(initial.revision, { [kitchenItem]: "200000.00" }).expect(409);
     const preview = (await request(app).post(base + "/preview").set("Authorization", auth).send(input.selection).expect(200)).body.data;
     expect(preview).toMatchObject({ pricingMode: "fixed", total: "189000.50", minimum: "189000.50", maximum: "189000.50", tax: null });
     const active = (await activate(staged.revision).expect(200)).body.data;
     const options = (await request(app).get("/api/v1/estimates/options").expect(200)).body.data;
-    expect(options.properties.find(row => row.id === "1-bhk").priceCoverage.pune.essential["specific-rooms"]).toEqual(["kitchen"]);
+    expect(options.properties.find(row => row.id === "1-bhk").priceCoverage.pune.essential["specific-rooms"]).toEqual(["suggested-kitchen"]);
     expect(JSON.stringify(options)).not.toContain("189000");
     const guide = (await request(app).get("/api/v1/estimates/guide").expect(200)).body.data;
     expect(JSON.stringify(guide)).not.toContain("189000");
@@ -1047,8 +1058,35 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     const saved = await submit(app, key, input);
     expect(saved.status).toBe(201);
     expect(saved.body.data.estimate).toMatchObject({ pricingMode: "fixed", minimum: "189000.50",
-      rooms: [{ id: "kitchen", subtotal: "189000.50", services: [{ amount: "189000.50" }] }] });
-    await save(active.revision, { "kitchen:base-cabinet-run": "200000.00" }).expect(200);
+      rooms: [{ id: "suggested-kitchen", subtotal: "189000.50", services: [{ amount: "189000.50" }] }] });
+    await save(active.revision, { [kitchenItem]: "200000.00" }).expect(200);
+    expect((await sendEnquiry(app, key, input).expect(200)).body.data).toEqual(saved.body.data);
+
+    const configPath = "/api/v1/admin/estimator/configuration";
+    const { body: { data: current } } = await request(app).get(configPath).set("Authorization", auth).expect(200);
+    const configuration = structuredClone(current.configuration);
+    configuration.properties["1-bhk"].roomOptions = [
+      { id: "hall", name: "Hall", items: [{ id: "tv", name: "TV unit", maxQuantity: 1 }] },
+      { id: "bedroom", name: "Bedroom", items: [{ id: "wardrobe", name: "Wardrobe", maxQuantity: 3, kitchenWardrobes: true }] },
+    ];
+    await request(app).put(configPath).set("Authorization", auth).send({
+      expectedRevision: current.revision, evidence: "Isolated room item fixture", configuration,
+    }).expect(200);
+    const itemBook = (await save(active.revision + 1, { "option:wardrobe": "19000.55", "option:tv": "14000.00" }).expect(200)).body.data;
+    const { body: { data: itemOptions } } = await request(app).get("/api/v1/estimates/options").expect(200);
+    const custom = itemOptions.properties.find(property => property.id === "1-bhk");
+    expect(custom.rooms.map(room => room.name)).toEqual(["Hall", "Bedroom"]);
+    expect(custom.pricedItems.pune.essential).toEqual(["option:tv", "option:wardrobe"]);
+    expect(JSON.stringify(itemOptions)).not.toContain("19000.55");
+    const itemInput = { ...enquiryInput, selection: { ...pick, scopeId: "full-home", items: [{ id: "option:wardrobe", quantity: 2 }] } };
+    const itemKey = randomUUID();
+    const itemQuote = await submit(app, itemKey, itemInput);
+    expect(itemQuote.status).toBe(201);
+    expect(itemQuote.body.data.estimate).toMatchObject({ minimum: "38001.10", rooms: [
+      { name: "Bedroom", subtotal: "38001.10", services: [{ name: "Wardrobe", quantity: 2, amount: "38001.10" }] },
+    ] });
+    await save(itemBook.revision, { "option:wardrobe": "24000.00" }).expect(200);
+    expect((await sendEnquiry(app, itemKey, itemInput).expect(200)).body.data).toEqual(itemQuote.body.data);
     expect((await sendEnquiry(app, key, input).expect(200)).body.data).toEqual(saved.body.data);
   });
 });

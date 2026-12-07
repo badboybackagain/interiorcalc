@@ -59,9 +59,15 @@ export const migrateEstimatorDraft = persisted => ({
 
 export function changeSelection(selection, field, value) {
   if (selection[field] === value) return selection;
-  if (field === "propertyTypeId") return { ...selection, propertyTypeId: value, scopeId: "", roomIds: [] };
-  if (field === "scopeId") return { ...selection, scopeId: value, roomIds: [] };
+  if (field === "propertyTypeId") return { ...selection, propertyTypeId: value, scopeId: "", roomIds: [], ...(selection.items && { items: [] }) };
+  if (field === "scopeId") return { ...selection, scopeId: value, roomIds: [], ...(selection.items && { items: [] }) };
   return { ...selection, [field]: value };
+}
+
+export function roomItemsForScope(items, scope, roomIds) {
+  if (!scope) return [];
+  if (scope.requiresRoomSelection || scope.specific) return items.filter(item => roomIds.includes(item.roomId));
+  return scope.id === "kitchen-wardrobes" ? items.filter(item => item.kitchenWardrobes) : items;
 }
 
 export function resolveSelections(options, selection) {
@@ -71,16 +77,25 @@ export function resolveSelections(options, selection) {
   const rooms = scope?.requiresRoomSelection ? property.rooms.filter(room => requested.has(room.id)) : [];
   const tier = options.packages?.find(item => item.id === selection.packageId);
   const location = options.locations?.find(item => item.id === selection.locationId);
+  const roomItems = property?.items && roomItemsForScope(property.items, scope, rooms.map(room => room.id));
+  const quantities = new Map((Array.isArray(selection.items) ? selection.items : [])
+    .filter(item => item && Number.isInteger(item.quantity)).map(({ id, quantity }) => [id, quantity]));
+  const selectedItems = roomItems?.flatMap(({ id, maxQuantity }) => {
+    const quantity = quantities.get(id);
+    return quantity >= 1 && quantity <= maxQuantity ? [{ id, quantity }] : [];
+  });
+  const pricedItems = property?.pricedItems?.[location?.id]?.[tier?.id];
   const coverage = property?.priceCoverage?.[location?.id]?.[tier?.id]?.[scope?.id];
-  const priceAvailable = Array.isArray(coverage) ? rooms.length > 0 && rooms.every(room => coverage.includes(room.id)) : coverage;
-  return { property, scope, rooms, tier, location, priceAvailable };
+  const priceAvailable = roomItems && location && tier ? selectedItems.every(item => pricedItems?.includes(item.id))
+    : Array.isArray(coverage) ? rooms.length > 0 && rooms.every(room => coverage.includes(room.id)) : coverage;
+  return { property, scope, rooms, tier, location, priceAvailable, roomItems, selectedItems, pricedItems };
 }
 
 export function reconcileSelection(options, selection) {
-  const { property, scope, rooms, tier, location } = resolveSelections(options, selection ?? {});
+  const { property, scope, rooms, tier, location, selectedItems } = resolveSelections(options, selection ?? {});
   return {
     propertyTypeId: property?.id ?? "", scopeId: scope?.id ?? "", roomIds: rooms.slice(0, roomSelectionLimit).map(room => room.id),
-    packageId: tier?.id ?? "", locationId: location?.id ?? "",
+    packageId: tier?.id ?? "", locationId: location?.id ?? "", ...(selectedItems && { items: selectedItems }),
   };
 }
 
@@ -94,7 +109,7 @@ export function canContinue(step, model) {
   if (!model.property) return false;
   if (step === 1) return true;
   if (!model.scope || (model.scope.requiresRoomSelection && (!model.rooms.length || model.rooms.length > roomSelectionLimit)) ||
-      scopeGaps(model).length) return false;
+      scopeGaps(model).length || (model.roomItems && !model.selectedItems.length)) return false;
   if (step === 2) return true;
   if (!model.tier) return false;
   return step === 3 || (Boolean(model.location) && model.priceAvailable !== false);
@@ -130,7 +145,8 @@ export function estimateForm(options, selection, contact) {
   const phone = normalizeWhatsAppNumber(contact.whatsappNumber);
   return {
     selection: { propertyTypeId: model.property.id, scopeId: model.scope.id, packageId: model.tier.id, locationId: model.location.id,
-      ...(model.scope.requiresRoomSelection ? { roomIds: model.rooms.map(room => room.id).sort() } : {}) },
+      ...(model.scope.requiresRoomSelection ? { roomIds: model.rooms.map(room => room.id).sort() } : {}),
+      ...(model.selectedItems && { items: model.selectedItems }) },
     contact: { name: normalizeText(contact.name), whatsappNumber: phone,
       locality: normalizeText(contact.locality), consent: true },
   };
