@@ -182,3 +182,24 @@ test("fixed public BHK types retain their compatible baseline layout", () => {
   configuration.properties["1-bhk"].baseBhk = "4-bhk";
   expect(() => validateConfiguration(configuration)).toThrow(/BHK layout/i);
 });
+
+test("published scope inclusions and property room options remain compatible with the live estimator", async () => {
+  const configuration = structuredClone(defaults);
+  configuration.scopes["full-home"].inclusions = ["Configured rooms"];
+  configuration.properties["1-bhk"].roomOptions = [{ id: "hall", name: "Hall", items: [
+    { id: "shoe-cabinet", name: "Shoe cabinet", maxQuantity: 2, kitchenWardrobes: false },
+  ] }];
+  const settings = { [estimatorKey]: { revision: 3, configuration } };
+  const repo = { settings: async () => settings,
+    estimatePricing: async (_keys, _date, select) => ({ template: select(settings), offers: [], rates: [] }) };
+  const management = { read: async () => ({ rows: [{ value: settings[estimatorKey] }] }) };
+  const api = request(createApp({ cfg: { ...cfg, allowDemo: false, deployment: true }, logger, identity, repo, management }));
+  const { body: { data: options } } = await api.get("/api/v1/estimates/options").expect(200);
+  expect(options.properties).toHaveLength(9);
+  expect(JSON.stringify(options)).not.toContain("Shoe cabinet");
+  const { body: { data: guide } } = await api.get("/api/v1/estimates/guide").expect(200);
+  expect(guide.properties[0].locations.pune.essential.minimum).toBeNull();
+  const { body: { data: admin } } = await api.get("/api/v1/admin/estimator/configuration")
+    .set("Authorization", "Bearer admin-test").expect(200);
+  expect(admin.configuration).toEqual(configuration);
+});
