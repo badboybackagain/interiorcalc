@@ -1,6 +1,6 @@
 # InteriorCalculator repository instructions
 
-- Use JavaScript ES modules and JSX for application source. `frontend` and `backend` have separate lockfiles and Vercel roots.
+- Use JavaScript ES modules and JSX for application source. `frontend` and `backend` have separate lockfiles and service roots in the existing Vercel project.
 - For the five-step estimator, an activated fixed price book uses approved INR amounts for each property, finish package, location and service in its room. Add only the selected scope's fixed amounts. Keep missing mandatory prices unset. Legacy Method A resolves approved effective selling rates from the compatible offer, material, finish, formula and strategy. Preserve published direct and component-derived selling rates.
 - The calculator aggregates room and property estimates with Decimal.js. Apply approved tax once. The legacy Super Admin workflow retains Phase 4 project adjustments. Keep unknown mandatory amounts unset. Public scope comes from the server-owned BHK template. Existing saved quotes are still tied to authorized projects and registered assets.
 - Keep raw prices, internal labour, procurement, markup, margins, drafts and the BOM out of public response schemas. The hinged wardrobe candidate is the only executable research BOM. Preserve verification and designer approval gates.
@@ -8,13 +8,8 @@
 - Keep original research read-only. Use checked-in reference contracts and fixtures. Do not import the sibling research workspace or its Python environment at runtime.
 - Update test fixtures only when documenting a real contract change. Run the original case IDs and expected values, plus application tests and frontend lint/build.
 - Use the transaction pooler for runtime and the session pooler for inspection. Keep the Supabase Data API disabled.
-Do not publish a deployment or enable a public mutation
-without explicit project-owner authorization.
-
-When explicitly authorized by the project owner, the agent
-may configure Vercel, install the Vercel CLI, link the
-repository to the approved Vercel account, and execute
-preview or production deployments as requested.
+- Use native Vercel GitHub integration for releases. Push development work to `sujal_dev` and open a pull request into `main`. An approved merge into `main` triggers production. Preserve the root `vercel.json`, both services and their routing and binding. Follow [Vercel deployment](docs/vercel-deployment.md).
+- Require explicit project-owner authorization for production merges, deployment settings changes and public mutations. Use the existing Vercel project, domain and environment variables.
 
 Never commit credentials, tokens, API keys, database
 passwords, or secret environment variables.

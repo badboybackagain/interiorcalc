@@ -48,9 +48,15 @@ The customer-facing estimate now unlocks through the enquiry endpoint after Post
 
 ## Quotation price book
 
-The **Quotation pricing** screen now manages fixed INR amounts for the five-step estimator. Select a property, finish package and location, then enter a price for each room's services. The package is the quality level. A blank amount is unpriced, while an explicit zero means the item is included at no extra charge. Office and Retail show required price fields for the commercial work that was outside the earlier calculation coverage.
+**Quotation pricing** lists ready-to-price rooms and items for each property. For example, 1 BHK starts with a Hall (TV unit, seating, dining), Bedroom (bed, wardrobe, bedside table), Kitchen, and Bathroom. Select a finish package and location, then enter the unit prices. A blank amount is unpriced. An explicit zero means the item is included at no extra charge. A property with saved reference-layout prices keeps its reference layout until a custom list is published.
+
+Manage rooms and items in **Property types**. Publishing a property revision refreshes **Quotation pricing** in open tabs in the same browser. Newly added items start without a price for each package and location. Unsaved price edits for existing items stay in the pricing form.
+
+Customers see the room and item names when they select a property. The list is informational while fixed pricing is inactive. With fixed pricing active, customers use checkboxes or quantity menus in **Scope**. Multi-unit items can be set directly to a quantity or to **Not included**. The quotation includes only the selected lines.
 
 Save with an approval note, use **Preview saved prices** to check the result for a full scope or selected rooms, and activate fixed prices when ready. The customer total is the sum of the configured line amounts. Location selects a separate price list. The entered values already include any applicable charges the business has chosen to quote. The estimator does not apply a measurement, location multiplier, tax calculation or range factor in fixed mode.
+
+In **Property types → Customer rooms and items**, build a custom list from suggestions or load the full starter layout to edit it. Loading the starter layout keeps the IDs used by its existing prices. Publish the changes and use **Set item prices** to open **Quotation pricing** for that property. Once fixed pricing is active, customers choose items and quantities in **Scope**. The server multiplies the saved unit price by the quantity and adds the selected line amounts. Public options expose configurability and availability, and the verified enquiry freezes quantities and amounts for the quotation. Clearing the custom room list restores the applicable default layout.
 
 The configuration uses the existing `AppSetting` and audit tables. The guide remains independently curated. Customers can see availability before giving contact details and receive exact totals and item prices only after the verified enquiry is stored. Older estimates and PDFs keep their original snapshots.
 

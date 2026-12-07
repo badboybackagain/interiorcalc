@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { EstimateBreakdown, EstimatePanel, ResultRange } from "@/components/estimate-panel";
 import { CustomerQuotation } from "@/components/customer-quotation";
+import { RoomItemChoices } from "@/components/room-item-choices";
 import { EstimatorIcon } from "@/components/estimator-icon";
 import { PricingGuide } from "@/components/pricing-guide";
 import { api } from "@/lib/api";
@@ -123,6 +124,20 @@ function ChoiceGrid({ legend, name, items, value, choose, icon, className = "" }
   </fieldset>;
 }
 
+function PropertyChoices({ properties, property, choose }) {
+  return <>
+    <ChoiceGrid legend="Property type" name="property" items={properties} value={property?.id}
+      choose={id => choose("propertyTypeId", id)} icon={item => propertyIcons[item.id] ?? "buildings"} className="properties-grid" />
+    {property?.itemPreview?.length > 0 && <section className="room-item-section" aria-labelledby="property-items-title">
+      <h3 id="property-items-title">{property.name} rooms and items</h3>
+      <p>{property.items ? "Choose the items you want in the next step." : "Item selection becomes available when fixed pricing is activated."}</p>
+      <ul className="property-item-preview">{property.itemPreview.map(({ name, items }, index) => <li key={index}>
+        <strong>{name}</strong><span>{items.join(", ")}</span>
+      </li>)}</ul>
+    </section>}
+  </>;
+}
+
 function ScopeChoices({ model, selection, choose }) {
   const gaps = scopeGaps(model);
   const areaLabel = model.property.sector === "commercial" ? "Areas" : "Rooms";
@@ -145,6 +160,12 @@ function ScopeChoices({ model, selection, choose }) {
         })}
       </div>
     </fieldset>}
+    {model.scope && model.roomItems && (model.roomItems.length > 0 ? <section className="room-item-section" aria-labelledby="room-item-title">
+      <h3 id="room-item-title">Choose items by {model.property.sector === "commercial" ? "area" : "room"}</h3>
+      <p>Tick the items you want or choose a quantity. Untick an item or set it to “Not included” to remove it from your quotation.</p>
+      <RoomItemChoices rooms={model.property.rooms} items={model.roomItems} selected={model.selectedItems}
+        onChange={items => choose("items", items)} pricedItems={model.pricedItems} />
+    </section> : !model.scope.requiresRoomSelection && <p className="guide-note">There are no selectable items for this scope.</p>)}
     {gaps.length > 0 && <div className="estimator-alert" role="status">
       <strong>This scope can’t be estimated yet.</strong>
       {gaps.map(gap => <p key={gap}>{gap}</p>)}
@@ -517,16 +538,14 @@ export function Estimator({ content }) {
               </Button>
             </div>
           </> : <form onSubmit={submit} noValidate aria-labelledby="wizard-title" aria-busy={busy}>
-            {step === 1 && <ChoiceGrid legend="Property type" name="property" items={options.properties}
-              value={selection.propertyTypeId} choose={id => choose("propertyTypeId", id)}
-              icon={item => propertyIcons[item.id] ?? "buildings"} className="properties-grid" />}
+            {step === 1 && <PropertyChoices properties={options.properties} property={model.property} choose={choose} />}
             {step === 2 && <ScopeChoices model={model} selection={selection} choose={choose} />}
             {step === 3 && <ChoiceGrid legend="Finish package" name="package" items={options.packages}
               value={selection.packageId} choose={id => choose("packageId", id)} icon={() => "layers"} className="packages-grid" />}
             {step === 4 && <ChoiceGrid legend="Location" name="location" items={options.locations}
               value={selection.locationId} choose={id => choose("locationId", id)} icon={() => "pin"} />}
             {step >= 4 && model.priceAvailable === false && <p className="estimator-alert" role="status">
-              Some items in this selection don’t have a published price. Choose a different scope, finish package or location.
+              Some items in this selection don’t have a published price. Change your items, scope, finish package or location.
             </p>}
             {step === 5 && (verification ? <OtpFields verification={verification} code={otpCode} setCode={setOtpCode} onCodeReady={code => submit(null, code)}
               onChangeNumber={changeNumber} onResend={resendOtp} onRestartCode={() => { clearVerification(); setIssue(""); }} seconds={resendSeconds}

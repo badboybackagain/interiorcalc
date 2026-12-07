@@ -236,3 +236,9 @@ Implementation and local PDF generation are verified against Supabase developmen
 
 - New OTP-verified enquiries can receive a labeled sample PDF when automatic WhatsApp delivery is enabled in the local admin. Historical enquiries are excluded from backfill, deployed sample sends remain disabled, and n8n stays separate.
 - The isolated integration test verified enquiry submission, PDF generation, mocked upload and delivery to the verified number. All 306 backend and 39 frontend tests passed.
+
+### Property item visibility and quotation audit — 2026-12-07
+
+- Selecting a property now shows its room and item names before the Scope step. The development price book remains inactive, so the local preview is informational. An active fixed price book enables item and quantity selection in Scope.
+- Mobile Chromium verified 1 BHK item visibility, deselecting the TV unit, choosing two wardrobes and reaching Contact. The isolated verified enquiry froze ₹38,001.10 for two wardrobes and excluded the priced TV unit.
+- All 310 backend and 43 frontend tests passed. Lint and both builds passed. OTP and WhatsApp delivery were exercised with mocks. No live messages were sent and no shared prices were activated.

@@ -31,6 +31,7 @@ const idempotency = z.uuidv4().transform(key => key.toLowerCase());
 export function parseEnquirySubmission(body) {
   const input = submission.parse(body);
   if (input.selection.roomIds) input.selection.roomIds.sort();
+  if (input.selection.items) input.selection.items.sort((first, second) => first.id.localeCompare(second.id));
   return input;
 }
 

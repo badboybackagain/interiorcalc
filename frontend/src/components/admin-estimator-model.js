@@ -2,6 +2,8 @@ const sections = new Set(["properties", "scopes", "packages", "locations"]);
 const decimal = /^\d(?:\.\d{1,6})?$/;
 const identifier = /^[a-zA-Z0-9][a-zA-Z0-9._:-]{0,119}$/;
 
+export const propertyPublicationKey = "interior-calculator:property-publication";
+
 function knownSection(section) {
   if (!sections.has(section)) throw new Error("Unknown estimator section.");
 }
@@ -26,7 +28,14 @@ function validatedRecord(item, section) {
   const name = item.name.trim();
   if (!name) throw new Error("Enter a name for each record.");
   const normalized = { ...item, name };
+  if (section === "properties") {
+    const emptyRoom = item.roomOptions?.find(room => !room.items.length);
+    if (emptyRoom) throw new Error(`Add an item to ${emptyRoom.name.trim() || "the unnamed room"}, or remove the room.`);
+  }
   if (section === "properties" && item.assumptions) normalized.assumptions = cleanLines(item.assumptions, name + " assumptions");
+  if ((section === "scopes" || section === "packages") && item.inclusions) {
+    normalized.inclusions = cleanLines(item.inclusions, name + " inclusions");
+  }
   if (section === "properties" && typeof item.tax === "string" && (!decimal.test(item.tax) || Number(item.tax) > 1)) {
     throw new Error("Enter " + name + " tax as a fraction between 0 and 1 with up to six decimal places.");
   }
@@ -44,7 +53,6 @@ function validatedRecord(item, section) {
     if (!normalized.description) throw new Error("Enter a description for " + name + ".");
   }
   if (section === "packages") {
-    normalized.inclusions = cleanLines(item.inclusions, name + " inclusions");
     normalized.offers = Object.fromEntries(Object.entries(item.offers).map(([service, mapping]) => {
       const next = Object.fromEntries(Object.entries(mapping).map(([origin, offer]) => {
         if (offer === null) return [origin, null];

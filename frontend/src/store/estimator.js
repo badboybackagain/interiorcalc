@@ -39,6 +39,7 @@ export const useEstimator = create(persist(set => ({
         roomIds: saved.roomIds ?? [],
         packageId: saved.packageId ?? "",
         locationId: saved.locationId ?? "",
+        ...(Array.isArray(saved.items) && { items: saved.items }),
       },
     };
   },

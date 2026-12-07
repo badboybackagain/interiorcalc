@@ -1,9 +1,21 @@
+import Image from "next/image";
 import Link from "next/link";
 import { EstimatorIcon } from "@/components/estimator-icon";
 import { adminNavigation, whatsappPage } from "@/lib/admin-navigation";
+import { getWebsite } from "@/lib/website-server";
 import { AdminLogout } from "@/components/admin-login";
 
 const navigationGroups = Map.groupBy(adminNavigation, item => item.group);
+
+export async function AdminBrand({ href, showRole = false }) {
+  const { logoVersion } = await getWebsite();
+  return <Link href={href} className="admin-brand">
+    {logoVersion
+      ? <Image className="admin-brand-logo" src={`/site-logo?v=${logoVersion}`} width={48} height={38} alt="" unoptimized />
+      : <span className="admin-brand-mark"><EstimatorIcon name="brand" size={21} /></span>}
+    <span>InteriorCalculator{showRole && <small>Super Admin</small>}</span>
+  </Link>;
+}
 
 function Navigation({ path }) {
   return <nav className="admin-navigation" aria-label="Dashboard navigation">
@@ -26,10 +38,7 @@ export function AdminFrame({ path, children }) {
   return <div className="admin-frame">
     <a className="admin-skip" href="#admin-content">Skip to main content</a>
     <aside className="admin-sidebar">
-      <Link href="/admin" className="admin-brand">
-        <span className="admin-brand-mark"><EstimatorIcon name="brand" size={21} /></span>
-        <span>InteriorCalculator<small>Super Admin</small></span>
-      </Link>
+      <AdminBrand href="/admin" showRole />
       <div className="admin-desktop-nav"><Navigation path={path} /></div>
       <details className="admin-mobile-nav"><summary>Dashboard menu</summary><Navigation path={path} /></details>
     </aside>

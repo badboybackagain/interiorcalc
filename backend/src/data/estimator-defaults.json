@@ -20,11 +20,16 @@
       "assumptions": ["Synthetic small retail area defaults. Retail display fixtures and checkout cabinetry lack compatible published prices."] }
   },
   "scopes": {
-    "full-home": { "name": "Full home", "sector": "residential", "pick": "all" },
-    "kitchen-wardrobes": { "name": "Kitchen + wardrobes", "sector": "residential", "pick": "work", "workCodes": ["kitchen.base", "wardrobe.hinged"] },
-    "specific-rooms": { "name": "Specific rooms", "sector": "residential", "pick": "specific" },
-    "full-space": { "name": "Full Space", "sector": "commercial", "pick": "all" },
-    "specific-areas": { "name": "Specific Areas", "sector": "commercial", "pick": "specific" }
+    "full-home": { "name": "Full home", "sector": "residential", "pick": "all",
+      "inclusions": ["Configured kitchen, bedroom and living areas", "Available services for the chosen property and finish package"] },
+    "kitchen-wardrobes": { "name": "Kitchen + wardrobes", "sector": "residential", "pick": "work", "workCodes": ["kitchen.base", "wardrobe.hinged"],
+      "inclusions": ["Configured kitchen cabinets", "Wardrobes in supported bedrooms"] },
+    "specific-rooms": { "name": "Specific rooms", "sector": "residential", "pick": "specific",
+      "inclusions": ["Choose which rooms to include", "Available services for the selected rooms"] },
+    "full-space": { "name": "Full Space", "sector": "commercial", "pick": "all",
+      "inclusions": ["All configured areas for the selected property"] },
+    "specific-areas": { "name": "Specific Areas", "sector": "commercial", "pick": "specific",
+      "inclusions": ["Choose which supported commercial areas to include"] }
   },
   "packages": {
     "essential": { "name": "Essential", "description": "Core finishes and services for the selected scope.",

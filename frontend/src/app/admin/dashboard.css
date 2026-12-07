@@ -23,6 +23,8 @@
 .admin-sidebar > .admin-brand { margin-inline: .625rem; }
 .admin-brand { display: inline-flex; align-items: center; gap: .65rem; width: fit-content; font-size: .93rem; font-weight: 750; }
 .admin-brand-mark { display: grid; flex: none; place-items: center; width: 2.35rem; height: 2.35rem; border: 1px solid #829b88; border-radius: .55rem; }
+.admin-brand-logo { flex: none; width: 3rem; height: 2.35rem; padding: .2rem; border-radius: .55rem; background: var(--admin-card); object-fit: contain; }
+.admin-sidebar .admin-brand { max-width: calc(100% - 1.25rem); overflow-wrap: anywhere; }
 .admin-brand small { display: block; color: #c1d2c6; font-size: .72rem; font-weight: 550; }
 .admin-navigation { display: grid; gap: 1rem; margin-top: 1.5rem; }
 .admin-navigation-group + .admin-navigation-group { border-top: 1px solid rgb(222 239 222 / 16%); padding-top: 1rem; }
@@ -65,8 +67,18 @@
 .admin-record-button { display: flex; justify-content: space-between; align-items: center; gap: .35rem; width: 100%; padding: .5rem .65rem; border: 1px solid var(--admin-line); border-radius: .42rem; background: #fff; text-align: left; color: inherit; cursor: pointer; }
 .admin-record-button small { color: var(--admin-accent); font-size: .68rem; font-weight: 700; }
 .admin-record-button[aria-pressed="true"], .admin-record-button:hover { background: #e9f0ea; border-color: #97ac9d; }
+.admin-editor-grid--properties { grid-template-columns: minmax(0, 1fr); }
+.admin-editor-grid--properties .admin-record-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.admin-editor-grid--properties .admin-record-list > li { max-width: 100%; }
+.admin-editor-grid--properties .admin-record-button { min-height: var(--admin-control-height); gap: .5rem; }
 .admin-fieldset { display: grid; gap: .7rem; padding: .8rem; border: 1px solid var(--admin-line); border-radius: .42rem; min-width: 0; }
 .admin-fieldset > legend { padding-inline: .3rem; font-weight: 700; }
+.admin-fieldset > summary { cursor: pointer; font-weight: 700; }
+.admin-fieldset[open] > summary { margin-bottom: .7rem; }
+.admin-fieldset[open] > :is(p, section, .admin-settings-grid) + :is(section, .admin-settings-grid) { margin-top: .7rem; }
+.admin-inclusion-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: .75rem; }
+.admin-room-options, .admin-room-option { display: grid; gap: .75rem; }
+.admin-room-option { padding-top: .75rem; border-top: 1px solid var(--admin-line); }
 .admin-check-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .4rem .7rem; }
 .admin-compact-card { padding: .85rem; }
 .admin-publish { margin-top: 1rem; }

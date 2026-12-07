@@ -47,14 +47,20 @@ const mappings = z.strictObject({ demo: offerId.optional(), client: offerId.opti
 export const estimatorSchema = z.strictObject({
   schemaVersion: z.literal(1), origin: z.enum(["CLIENT", "DEMO"]), assumptions: labels,
   properties: z.record(propertyIds, property),
-  scopes: z.record(scopeIds, z.strictObject({ name: label, sector, pick: z.enum(["all", "specific", "work"]), workCodes: ids.optional(), inclusions: labels.optional() })),
+  scopes: z.record(scopeIds, z.strictObject({
+    name: label, sector, pick: z.enum(["all", "specific", "work"]), workCodes: ids.optional(), inclusions: labels.optional(),
+  })).transform(scopes => Object.fromEntries(Object.entries(scopes).map(([id, scope]) => [
+    id, { ...scope, inclusions: scope.inclusions ?? defaults.scopes[id].inclusions },
+  ]))),
   packages: z.record(packageIds, z.strictObject({ name: label, description: label, inclusions: labels, offers: z.record(identifier, mappings) })),
   locations: z.record(locationIds, z.strictObject({ name: label, description: label, multiplier: between("0.25", "3") })),
   range: z.strictObject({ lowerFactor: between("0.25", "1"), upperFactor: between("1", "3") }),
   services: z.record(identifier, service), areas: z.record(identifier, area),
 });
 export const estimatorSelection = z.strictObject({ propertyTypeId: propertyIds, scopeId: scopeIds, packageId: packageIds,
-  locationId: locationIds, roomIds: z.array(identifier).min(1).max(24).optional() });
+  locationId: locationIds, roomIds: z.array(identifier).min(1).max(24).optional(),
+  items: z.array(z.strictObject({ id: identifier, quantity })).min(1).max(288)
+    .refine(items => noDuplicates(items.map(item => item.id)), "Choose each item only once").optional() });
 export const saveEstimatorSchema = z.strictObject({
   expectedRevision: z.number().int().nonnegative().max(2_147_483_646), evidence: notes, configuration: estimatorSchema,
 });
@@ -126,7 +132,8 @@ export function estimatorScopeSelection(configuration, selection, layout) {
   return layout.scopes.filter(scope => {
     if (scope.packages && !scope.packages.includes(packageId)) return false;
     if (rule.pick === "specific") return roomIds.includes(scope.roomId);
-    if (rule.pick === "work") return scope.roomId !== "whole-property" && rule.workCodes.includes(scope.service.workCode);
+    if (rule.pick === "work") return scope.roomId !== "whole-property" &&
+      (scope.maxQuantity ? scope.kitchenWardrobes : rule.workCodes.includes(scope.service.workCode));
     return true;
   });
 }
