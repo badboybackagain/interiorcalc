@@ -38,23 +38,28 @@ export function AdminFrame({ path, children }) {
   return <div className="admin-frame">
     <a className="admin-skip" href="#admin-content">Skip to main content</a>
     <aside className="admin-sidebar">
-      <AdminBrand href="/admin" showRole />
+      <div className="admin-sidebar-brand"><AdminBrand href="/admin" showRole /></div>
       <div className="admin-desktop-nav"><Navigation path={path} /></div>
-      <details className="admin-mobile-nav"><summary>Dashboard menu</summary><Navigation path={path} /></details>
+      <details className="admin-mobile-nav">
+        <summary><EstimatorIcon name="menu" size={18} /><span>Dashboard menu</span></summary>
+        <Navigation path={path} />
+      </details>
     </aside>
     <div className="admin-workspace">
       <header className="admin-header">
-        <div className="admin-header-location"><span>{activePage?.group ?? "Integrations"}</span><strong>{activePage?.label ?? "WhatsApp"}</strong></div>
-        <div className="admin-header-actions"><Link href="/calculator">View estimator <EstimatorIcon name="right" size={15} /></Link><AdminLogout /></div>
+        <div className="admin-header-inner">
+          <div className="admin-header-location"><span>{activePage?.group ?? "Integrations"}</span><strong>{activePage?.label ?? "WhatsApp"}</strong></div>
+          <div className="admin-header-actions"><Link href="/calculator">View estimator <EstimatorIcon name="external" size={16} /></Link><AdminLogout /></div>
+        </div>
       </header>
       <main id="admin-content" tabIndex={-1} className="admin-content">{children}</main>
     </div>
   </div>;
 }
 
-export function AdminHeading({ section, title, description }) {
+export function AdminHeading({ title, description }) {
   return <div className="admin-page-heading">
-    <p className="admin-eyebrow">{section}</p><h1>{title}</h1>{description && <p>{description}</p>}
+    <h1>{title}</h1>{description && <p>{description}</p>}
   </div>;
 }
 

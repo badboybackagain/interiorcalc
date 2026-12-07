@@ -328,7 +328,7 @@ export function AdminEstimatorConfig({ section }) {
     </div>}
     <div className={section === "properties" ? "admin-editor-grid admin-editor-grid--properties" : "admin-editor-grid"}>
       <section className="admin-card">
-        <div className="admin-card-heading"><h2>{captions[section]}</h2><span className="admin-status">Revision {saved.revision}</span></div>
+        <div className="admin-card-heading"><h2>{section === "properties" ? "Choose a property" : captions[section]}</h2><span className="admin-status">Revision {saved.revision}</span></div>
         <ul className="admin-record-list" aria-label={"Choose " + captions[section].toLowerCase() + " record"}>
           {Object.entries(items).map(([id, item]) => <li key={id}>
             <button type="button" className="admin-record-button" aria-pressed={id === active} disabled={publishing} onClick={() => setSelected(id)}>

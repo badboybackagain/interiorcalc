@@ -7,7 +7,7 @@ const path = "/admin/settings/website";
 export default async function AdminWebsiteSettings() {
   await requireAdminPage(path);
   return <AdminFrame path={path}>
-    <AdminHeading section="Administration" title="Website content" description="Update public text, images, reviews and the browser tab icon." />
+    <AdminHeading title="Website content" description="Update public text, images, reviews and the browser tab icon." />
     <AdminWebsite />
   </AdminFrame>;
 }

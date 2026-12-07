@@ -21,7 +21,7 @@ export default async function AdminModulePage({ params }) {
   await requireAdminPage(path);
   const [title, description, Panel, section] = modules[module];
   return <AdminFrame path={path}>
-    <AdminHeading section={module === "enquiries" ? "Customers" : "Estimator management"} title={title} description={description} />
+    <AdminHeading title={title} description={description} />
     <Panel section={section} />
   </AdminFrame>;
 }

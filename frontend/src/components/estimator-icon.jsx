@@ -19,6 +19,8 @@ const paths = {
   settings: "M5 6h14M5 12h14M5 18h14M9 4v4m6 2v4m-6 2v4",
   check: "m5 12 4 4L19 6",
   right: "M4 12h15m-6-6 6 6-6 6",
+  external: "M13 5h6v6m0-6-8 8m6 0v6H5V7h6",
+  menu: "M5 7h14M5 12h14M5 17h14",
   left: "M20 12H5m6-6-6 6 6 6",
   reset: "M5 9a8 8 0 1 1 0 6m0-6V4m0 5h5",
   document: "M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6",

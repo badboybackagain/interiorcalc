@@ -7,7 +7,7 @@ const path = "/admin/reference-prices";
 export default async function ReferencePricesPage() {
   await requireAdminPage(path);
   return <AdminFrame path={path}>
-    <AdminHeading section="Estimator" title="Reference prices" description="Publish the minimum and maximum amounts shown in the public price guide." />
+    <AdminHeading title="Reference prices" description="Publish the minimum and maximum amounts shown in the public price guide." />
     <AdminReferencePrices />
   </AdminFrame>;
 }
