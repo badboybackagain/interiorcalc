@@ -1,8 +1,8 @@
 export function sampleQuotation({ branding = { companyName: "Interior Design Studio", closing: "Contact your designer to review the scope and next steps." }, long = false } = {}) {
   const rooms = [
-    { name: "Modular kitchen", subtotal: "245000.00", services: [{ name: "Kitchen cabinetry", includedServices: ["Base and wall storage", "Countertop allowance"] }] },
-    { name: "Bedrooms", subtotal: "330000.00", services: [{ name: "Wardrobes and storage", includedServices: ["Three bedrooms"] }] },
-    { name: "Living and dining", subtotal: "135000.00", services: [{ name: "Media and storage units" }] },
+    { name: "Modular kitchen", subtotal: "245000.00", services: [{ name: "Kitchen cabinetry", quantity: 1, includedServices: ["Base and wall storage", "Countertop allowance"] }] },
+    { name: "Bedrooms", subtotal: "330000.00", services: [{ name: "Wardrobes and storage", quantity: 3, includedServices: ["Three bedrooms"] }] },
+    { name: "Living and dining", subtotal: "135000.00", services: [{ name: "Media and storage units", quantity: 1 }] },
     { name: "Ceilings and finishes", subtotal: "240000.00", services: [{ name: "False ceiling, painting, electrical and lighting" }] },
   ];
   if (long) for (let i = 0; i < 26; i++) rooms[i % 4].services.push({ name: `Scope note ${i + 1}`, includedServices: ["Illustrative design detail with a longer description for pagination review. Site dimensions and finish selection remain subject to confirmation."] });

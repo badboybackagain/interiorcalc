@@ -83,7 +83,7 @@ async function prepareRevision(quotations, id, input) {
   const reference = `${source.reference}-R${next}`;
   const { customerName, locality, greeting, closing, assumptions, terms } = document;
   const contents = file(reference, await quotationDocument({
-    ...source, reference, customerName, locality,
+    ...source, customerName, locality,
     branding: { ...source.branding, greeting, closing, assumptions, terms },
     edits: document,
   }));

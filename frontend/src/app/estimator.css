@@ -208,7 +208,6 @@ button[aria-current="step"] .step-number { background: #775730; color: #fff9ee; 
 }
 .quotation-copy h3 { font: 550 1.5rem/1.05 var(--est-serif); }
 .quotation-copy p { margin-top: .4rem; color: var(--est-soft); font-size: .84rem; line-height: 1.45; }
-.quotation-refresh { cursor: pointer; margin-top: .45rem; color: #674b2b; font-size: .79rem; text-decoration: underline; text-underline-offset: .18em; }
 @media (prefers-reduced-motion: no-preference) { .otp-verifying::before { animation: busy-turn .8s linear infinite; } }
 .whatsapp-otp { display: grid; gap: .55rem; padding: 1rem; border: 1px solid var(--est-line); background: rgb(255 255 255 / 35%); }
 .whatsapp-otp > p { margin: 0; color: var(--est-soft); font-size: .9rem; }

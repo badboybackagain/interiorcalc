@@ -1,5 +1,6 @@
 import PDFDocument from "pdfkit";
 import { createRequire } from "node:module";
+import { D } from "./engine/measurement.js";
 
 const require = createRequire(import.meta.url);
 const fonts = {
@@ -44,14 +45,25 @@ export const quotationTitle = "Your interior quotation";
 export const quotationFilename = "3Delevate_quotation.pdf";
 export const quotationIntroduction = "Here is an indicative budget for your selected interior scope and finishes.";
 export const quotationServiceDescription = service => [service.material, service.finish, ...(service.includedServices ?? [])].filter(Boolean).join(" · ");
+const tableLabel = value => value.replace(/\s+/g, " ").trim();
 
-export function quotationDocument({ reference, createdAt, customerName, whatsappNumber, locality, branding, snapshot, edits }) {
+function quantityText(quantity) {
+  if (quantity == null) return "";
+  if (typeof quantity !== "object") return String(quantity);
+  const units = { each: "", ft2: "sq ft", m2: "sq m", mm2: "sq mm" };
+  const unit = units[quantity.unit] ?? quantity.unit;
+  const value = new D(quantity.value);
+  const rounded = value.toDecimalPlaces(2);
+  return [rounded.isZero() && value.gt(0) ? "<0.01" : rounded.toFixed(), unit].filter(Boolean).join(" ");
+}
+
+export function quotationDocument({ createdAt, customerName, whatsappNumber, locality, branding, snapshot, edits }) {
   const { result, pricingPolicy } = snapshot;
   const fixed = result?.pricingMode === "fixed";
   const title = edits?.title ?? branding.pdfTitle ?? quotationTitle;
   if (!result?.requirements || result.minimum == null || result.maximum == null) throw new Error("Cannot quote an incomplete estimate");
   const doc = new PDFDocument({ size: "A4", margin: 37,
-    info: { Title: `${title} | ${reference}`, Author: branding.companyName, CreationDate: new Date(createdAt) } });
+    info: { Title: title, Author: branding.companyName, CreationDate: new Date(createdAt) } });
   for (const [name, path] of Object.entries(fonts)) doc.registerFont(name, path);
   const chunks = [];
   const output = new Promise((resolve, reject) => {
@@ -87,22 +99,24 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
     }
   }
   function tableHeader() {
-    doc.rect(left, y, width, 24).fill(paper);
-    text("AREA / SERVICE", left + 9, y + 7, 155, { font: "bold", size: 8 });
-    text("INDICATIVE INCLUSIONS", left + 171, y + 7, 225, { font: "bold", size: 8 });
-    text("AMOUNT", right - 109, y + 7, 100, { align: "right", font: "bold", size: 8 });
-    y += 25;
+    doc.rect(left, y, width, 20).fill(paper);
+    text("ROOM / ITEM", left + 9, y + 5, 163, { font: "bold", size: 8 });
+    text("DETAILS", left + 177, y + 5, 145, { font: "bold", size: 8 });
+    text("QTY", left + 332, y + 5, 72, { align: "right", font: "bold", size: 8 });
+    text("AMOUNT", right - 109, y + 5, 100, { align: "right", font: "bold", size: 8 });
+    y += 20;
   }
-  function rowHeight({ name, description, room }) {
-    return Math.max(25, Math.min(36, height(name, 151, 9, room ? "bold" : "plain")) + 11,
-      Math.min(34, height(description, 225, 8)) + 11);
+  function rowHeight({ name, description, quantity, room }) {
+    return Math.max(18, height(name, 154, 9, room ? "bold" : "plain") + 7,
+      Math.min(54, height(description, 145, 8)) + 7, height(quantity, 72, 8) + 7);
   }
-  function row({ name, description, amount, room = false }) {
-    const size = rowHeight({ name, description, room });
+  function row({ name, description, quantity, amount, room = false }) {
+    const size = rowHeight({ name, description, quantity, room });
     if (room) doc.rect(left, y, width, size).fill("#faf7f0");
-    boundedText(name, left + 9, y + 6, 151, size - 10, { font: room ? "bold" : "plain" });
-    boundedText(description, left + 171, y + 6, 225, size - 10, { size: 8, color: soft });
-    if (amount != null) cash(quotationMoney(amount), right - 114, y + 6, 105);
+    text(name, left + (room ? 9 : 18), y + 3, 154, { font: room ? "bold" : "plain" });
+    if (description) boundedText(description, left + 177, y + 3, 145, size - 7, { size: 8, color: soft });
+    if (quantity) text(quantity, left + 332, y + 3, 72, { align: "right", size: 8 });
+    if (amount != null) cash(quotationMoney(amount), right - 114, y + 3, 105);
     y += size;
     rule(y);
   }
@@ -115,14 +129,12 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
   y = 38 + Math.max(42, brandHeight, companyContactHeight);
   rule(y);
   y += 12;
-  const referenceWidth = 195;
-  const referenceHeight = boundedText(reference, right - referenceWidth, y, referenceWidth, 25, { align: "right", font: "bold", size: 8 });
-  const dateY = y + Math.max(18, referenceHeight + 5);
+  const dateY = y + 1;
   text("PERSONALIZED INTERIOR ESTIMATE", left, y, 285, { color: gold, font: "bold" });
   const titleSize = height(title, 315, 30, "serif") > 78 ? 24 : 30;
   const titleHeight = boundedText(title, left, y + 12, 315, 90, { font: "serif", size: titleSize });
   text(dateFormat.format(new Date(createdAt)), right - 158, dateY, 158, { align: "right", color: soft });
-  text(result.demo ? "SAMPLE / INDICATIVE QUOTATION" : "INDICATIVE QUOTATION", right - referenceWidth, dateY + 17, referenceWidth,
+  text(result.demo ? "SAMPLE / INDICATIVE QUOTATION" : "INDICATIVE QUOTATION", right - 195, dateY + 17, 195,
     { align: "right", color: gold, size: 8, font: "bold" });
   y += Math.max(dateY - y + 43, titleHeight + 25);
   const { property, scope, package: tier, location } = result.requirements;
@@ -150,16 +162,20 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
     cash(quotationMoney(result.subtotal), right - 124, y + 30, 112, { size: 12, color: "#fffaf0" });
   }
   y += 86;
+  const pricedServices = Map.groupBy(snapshot.quote?.lines ?? [], line => line.roomId);
   const rooms = (result.rooms ?? []).map((room, roomIndex) => {
     const roomEdit = edits?.rooms[roomIndex];
+    const priced = pricedServices.get(room.id);
     const services = (room.services ?? []).map((service, serviceIndex) => {
       const serviceEdit = roomEdit?.services[serviceIndex];
       const description = serviceEdit?.description ?? quotationServiceDescription(service);
-      return { name: serviceEdit?.name ?? service.name,
-        description: [service.quantity && `Qty ${service.quantity}`, description].filter(Boolean).join(" · "),
+      const legacy = priced?.[serviceIndex];
+      const legacyQuantity = legacy?.name === service.name ? legacy.quantity : null;
+      return { name: tableLabel(serviceEdit?.name ?? service.name), description,
+        quantity: quantityText(service.quantity ?? (fixed ? 1 : legacyQuantity)),
         amount: fixed ? service.amount : null };
     });
-    return { name: roomEdit?.name ?? room.name, description: "Room subtotal", amount: room.subtotal, room: true, services };
+    return { name: tableLabel(roomEdit?.name ?? room.name), description: "Room subtotal", amount: room.subtotal, room: true, services };
   });
   const totals = [
     ...(!fixed && result.subtotal != null ? [{ name: "Subtotal", description: "Includes any applicable location adjustment", amount: result.subtotal, room: true }] : []),
@@ -174,25 +190,39 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
   const stackHeight = rows => rows.reduce((sum, item) => sum + rowHeight(item), 0);
   const noteHeight = note => height(note, width, 8) + 5;
   const noteBudget = Math.min(145, notes.reduce((sum, note) => sum + noteHeight(note), 0));
-  const scopeBottom = bottom - noteBudget - 31 - stackHeight(totals);
-  const fullScope = rooms.flatMap(room => [room, ...room.services]);
-  const summarized = y + 41 + stackHeight(fullScope) > scopeBottom;
-  text(summarized ? "SCOPE & COST SUMMARY" : "SCOPE & COST BREAKDOWN", left, y, width, { color: gold, font: "bold" });
-  y += 16;
-  tableHeader();
-  const scopeRows = summarized ? rooms : fullScope;
-  let visibleRows = 0;
-  for (const item of scopeRows) {
-    if (y + rowHeight(item) > scopeBottom - (summarized ? 18 : 0)) break;
-    row(item);
-    visibleRows++;
+  function footer() {
+    rule(778);
+    if (logo) doc.image(logo, left, 784, { fit: [105, 27], valign: "center" });
+    else boundedText(branding.companyName, left, 787, 240, 16, { font: "serif", size: 12 });
   }
-  if (summarized) {
-    const summary = visibleRows < rooms.length ? `Showing ${visibleRows} of ${rooms.length} rooms. See the full estimate for all rooms and services.`
-      : "See the full estimate for itemized services.";
-    text(summary, left + 9, y + 3, width - 18, { size: 8, color: soft });
-    y += 18;
+
+  function scopeHeader(label) {
+    text(label, left, y, width, { color: gold, font: "bold" });
+    y += 16;
+    tableHeader();
   }
+
+  function continueTable(label) {
+    footer();
+    doc.addPage();
+    y = 40;
+    scopeHeader(label);
+  }
+
+  scopeHeader("SCOPE & COST BREAKDOWN");
+  for (const room of rooms) {
+    const firstItemHeight = room.services.length ? rowHeight(room.services[0]) : 0;
+    if (y + rowHeight(room) + firstItemHeight > bottom) continueTable("SCOPE & COST BREAKDOWN · CONTINUED");
+    row(room);
+    for (const item of room.services) {
+      if (y + rowHeight(item) > bottom) {
+        continueTable("SCOPE & COST BREAKDOWN · CONTINUED");
+        row({ name: room.name + " (continued)", room: true });
+      }
+      row(item);
+    }
+  }
+  if (y + stackHeight(totals) + 31 + noteBudget > bottom) continueTable("ESTIMATE TOTALS");
   for (const item of totals) row(item);
   y += 11;
   text("Important estimate notes", left, y, width, { font: "bold", size: 11 });
@@ -205,11 +235,7 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
     text(note, left, y, width, { size: 8, color: soft });
     y += noteHeight(note);
   }
-  rule(778);
-  if (logo) doc.image(logo, left, 784, { fit: [105, 27], valign: "center" });
-  else boundedText(branding.companyName, left, 787, 240, 16, { font: "serif", size: 12 });
-  const footerSize = Math.min(8, 8 * 270 / type("plain", 8).widthOfString(reference));
-  text(reference, right - 275, 789, 275, { align: "right", color: soft, size: footerSize });
+  footer();
   doc.end();
   return output;
 }
