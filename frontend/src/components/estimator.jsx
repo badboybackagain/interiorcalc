@@ -524,7 +524,7 @@ export function Estimator({ content }) {
               <a href="#estimate-summary" className="mobile-summary-link"><EstimatorIcon name="lock" size={13} /> Estimate locked</a>
             </div>}
             <h2 ref={heading} id="wizard-title" tabIndex="-1">{estimate ? "Your estimate is ready." : current.title}</h2>
-            <p>{estimate ? "Your enquiry is saved. Review your estimate and check the WhatsApp delivery status." : current.hint}</p>
+            <p>{estimate ? "Your enquiry is saved. Review your room-by-room estimate below." : current.hint}</p>
           </div>
           {estimate ? <>
             <div className="result-overview">
