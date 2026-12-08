@@ -1,6 +1,7 @@
 "use client";
 
 import { AdminQuotationEditor } from "./admin-quotation-editor";
+import { EstimatorIcon } from "./estimator-icon";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { adminRequest } from "@/lib/admin-client";
@@ -52,14 +53,15 @@ function Pager({ offset, setOffset, received, busy }) {
 }
 
 function EnquiryTable({ records, select, selected }) {
-  return <div className="admin-table-wrap"><table className="admin-table">
-    <thead><tr><th scope="col">Customer</th><th scope="col">Project</th><th scope="col">Received</th><th scope="col">Follow-up</th></tr></thead>
+  return <div className="admin-table-wrap"><table className="admin-table admin-enquiry-table">
+    <thead><tr><th scope="col">Customer</th><th scope="col">Project</th><th scope="col" className="admin-enquiry-received">Received</th><th scope="col">Follow-up</th></tr></thead>
     <tbody>{records.map(lead => <tr key={lead.id} data-selected={selected === lead.id}>
       <td>{select
         ? <button type="button" id={"enquiry-row-" + lead.id} className="admin-row-action" onClick={() => select(lead.id)} aria-pressed={selected === lead.id}>{lead.customerName}</button>
-        : lead.customerName}{lead.demo && <small className="admin-cell-note">Development estimate</small>}</td>
+        : lead.customerName}{lead.demo && <small className="admin-cell-note">Development estimate</small>}
+      <small className="admin-cell-note admin-enquiry-mobile-date"><span className="sr-only">Received </span>{date(lead.createdAt)}</small></td>
       <td>{lead.requirements?.property?.name ?? "—"}<small className="admin-cell-note">{lead.requirements?.location?.name}</small></td>
-      <td>{date(lead.createdAt)}</td><td><span className="admin-status" data-kind={lead.status}>{stages[lead.status] ?? lead.status}</span></td>
+      <td className="admin-enquiry-received">{date(lead.createdAt)}</td><td><span className="admin-status" data-kind={lead.status}>{stages[lead.status] ?? lead.status}</span></td>
     </tr>)}</tbody>
   </table></div>;
 }
@@ -214,31 +216,36 @@ export function AdminOverviewContent() {
   const recent = useAdminData("enquiries?limit=6");
   const gateway = useAdminData("whatsapp");
   const revision = useAdminData("estimator/configuration");
-  return <>
-    <div className="admin-quick-grid">
-      <Link className="admin-card admin-quick-link" href="/admin/enquiries" prefetch={false}>
-        <span>Customer enquiries</span><strong>Open inbox</strong><small>Follow up on saved estimates</small>
-      </Link>
-      <Link className="admin-card admin-quick-link" href="/admin/property-types" prefetch={false}>
-        <span>Estimator configuration</span>
-        <strong>{revision.data ? "Revision " + revision.data.revision : revision.waiting ? "Loading…" : "Unavailable"}</strong>
-        <small>Manage property, scope, package and location options</small>
-      </Link>
-      <Link className="admin-card admin-quick-link" href="/admin/settings/website" prefetch={false}>
-        <span>Public website</span><strong>Website content</strong><small>Edit branding, reviews and page content</small>
-      </Link>
-      <Link className="admin-card admin-quick-link" href={whatsappPage} prefetch={false}>
-        <span>WhatsApp Gateway</span><strong>{gateway.data ? gateway.data.configured ? "Configured" : "Not configured" : gateway.waiting ? "Loading…" : "Unavailable"}</strong>
-        <small>Manage credentials and test messages</small>
-      </Link>
-    </div>
+  const links = [
+    { href: "/admin/property-types", icon: "buildings", label: "Estimator configuration",
+      detail: revision.data ? "Revision " + revision.data.revision : revision.waiting ? "Loading revision…" : "Revision unavailable" },
+    { href: "/admin/quotation-pricing", icon: "scope", label: "Quotation pricing", detail: "Room and item prices" },
+    { href: "/admin/settings/website", icon: "website", label: "Website content", detail: "Branding, copy and reviews" },
+    { href: whatsappPage, icon: "integrations", label: "WhatsApp Gateway",
+      detail: gateway.data ? gateway.data.configured ? "Configured" : "Not configured" : gateway.waiting ? "Checking settings…" : "Settings unavailable" },
+  ];
+  return <div className="admin-overview-grid">
     <section className="admin-card admin-directory" aria-labelledby="recent-enquiries">
       <div className="admin-card-heading"><h2 id="recent-enquiries">Recent enquiries</h2>
-        <Link className="admin-button admin-secondary" href="/admin/enquiries" prefetch={false}>View inbox</Link></div>
+        <Link className="admin-button admin-secondary" href="/admin/enquiries" prefetch={false}>View inbox <EstimatorIcon name="right" size={16} /></Link></div>
       <LoadState resource={recent} label="recent enquiries" />
-      {recent.data && (recent.data.length ? <EnquiryTable records={recent.data} /> : <p className="admin-list-message">No enquiries have been saved yet.</p>)}
+      {recent.data && (recent.data.length ? <EnquiryTable records={recent.data} /> : <div className="admin-empty-inbox">
+        <EstimatorIcon name="chat" size={22} />
+        <strong>No enquiries yet</strong>
+        <p>New estimates appear here after customers submit their enquiries.</p>
+      </div>)}
     </section>
-  </>;
+    <section className="admin-card admin-overview-tools" aria-labelledby="workspace-tools">
+      <h2 id="workspace-tools">Manage workspace</h2>
+      <ul>{links.map(({ href, icon, label, detail }) => <li key={href}>
+        <Link href={href} prefetch={false}>
+          <span className="admin-tool-icon"><EstimatorIcon name={icon} size={18} /></span>
+          <span><strong>{label}</strong><small>{detail}</small></span>
+          <EstimatorIcon name="right" size={16} className="admin-tool-arrow" />
+        </Link>
+      </li>)}</ul>
+    </section>
+  </div>;
 }
 
 export function AdminAudit() {

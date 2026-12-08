@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { quotationCaption, quotationDocument } from "./customer-quotation.js";
+import { quotationCaption, quotationDocument, quotationFilename } from "./customer-quotation.js";
 import { createWasmsNext } from "./wasmsnext.js";
 
 function retryDelay(error, fallback = 60) {
@@ -55,7 +55,7 @@ export async function processQuotation(job, { jobs, settings, loadBranding, fetc
     const canRetry = await jobs.checkpoint(job, phase, binding);
     if (!canRetry) return finish({ status: "unknown", lastError: "idempotency_window_closed" });
     if (phase === "upload") {
-      const response = await gateway.uploadQuotation(job.pdf, `${job.reference}.pdf`, `${job.enquiryId}:quotation-upload`);
+      const response = await gateway.uploadQuotation(job.pdf, quotationFilename, `${job.enquiryId}:quotation-upload`);
       if (response.mime_type !== "application/pdf" || typeof response.media_path !== "string" || !response.media_path || response.media_path.length > 2048) {
         return finish({ status, delay: 60, lastError: "upload_unconfirmed" });
       }
@@ -77,11 +77,11 @@ export async function processQuotation(job, { jobs, settings, loadBranding, fetc
   }
 }
 
-export async function runCustomerQuotations(dependencies) {
+export async function runCustomerQuotations(dependencies, enquiryId) {
   const deadline = Date.now() + 20_000;
   let processed = 0;
   while (processed < 8 && Date.now() < deadline) {
-    const job = await dependencies.jobs.claim();
+    const job = await dependencies.jobs.claim(enquiryId);
     if (!job || !await processQuotation(job, dependencies)) break;
     processed += 1;
   }

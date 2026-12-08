@@ -53,16 +53,17 @@ export function quotationRepository(getDb = database) {
         });
       } catch (error) { if (!unavailable(error)) throw error; }
     },
-    async claim() {
+    async claim(enquiryId = null) {
       try {
         const { rows: [job] } = await read(`WITH next AS (
-          SELECT "enquiryId" FROM ${jobs} WHERE "nextAttemptAt" <= now() ORDER BY "nextAttemptAt"
+          SELECT "enquiryId" FROM ${jobs} WHERE "nextAttemptAt" <= now()
+            AND ($2::uuid IS NULL OR "enquiryId"=$2) ORDER BY "nextAttemptAt"
           LIMIT 1 FOR UPDATE SKIP LOCKED
         ), claimed AS (
           UPDATE ${jobs} q SET lease=$1,"nextAttemptAt"=now()+interval '2 minutes'
           FROM next WHERE q."enquiryId"=next."enquiryId" RETURNING q.*
         ) SELECT c.*,e."customerName",e."whatsappNumber",e.locality,e.demo,e.snapshot
-          FROM claimed c JOIN ${leads} e ON e.id=c."enquiryId"`, [randomUUID()]);
+          FROM claimed c JOIN ${leads} e ON e.id=c."enquiryId"`, [randomUUID(), enquiryId]);
         return job;
       } catch (error) { if (!unavailable(error)) throw error; }
     },

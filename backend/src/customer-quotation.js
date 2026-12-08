@@ -41,6 +41,7 @@ function personalize(message, replacements) {
 }
 
 export const quotationTitle = "Your interior quotation";
+export const quotationFilename = "3Delevate_quotation.pdf";
 export const quotationIntroduction = "Here is an indicative budget for your selected interior scope and finishes.";
 export const quotationServiceDescription = service => [service.material, service.finish, ...(service.includedServices ?? [])].filter(Boolean).join(" · ");
 
@@ -106,9 +107,9 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
     rule(y);
   }
   const logo = branding.logo && Buffer.from(branding.logo, "base64");
-  if (logo) doc.image(logo, left, 31, { fit: [35, 36], valign: "center" });
-  const brandX = logo ? left + 44 : left;
-  const brandHeight = boundedText(branding.companyName, brandX, 35, 235, 40, { font: "bold", size: 13 });
+  const logoHeight = 48;
+  if (logo) doc.image(logo, left, 30, { fit: [146, logoHeight], valign: "center" });
+  const brandHeight = logo ? logoHeight : boundedText(branding.companyName, left, 35, 235, 40, { font: "bold", size: 13 });
   const companyContact = [branding.address, [branding.phone, branding.email].filter(Boolean).join("  |  "), branding.website].filter(Boolean).join("\n");
   const companyContactHeight = boundedText(companyContact, 300, 32, right - 300, 54, { size: 8, align: "right", color: soft });
   y = 38 + Math.max(42, brandHeight, companyContactHeight);
@@ -205,7 +206,8 @@ export function quotationDocument({ reference, createdAt, customerName, whatsapp
     y += noteHeight(note);
   }
   rule(778);
-  boundedText(branding.companyName, left, 787, 240, 16, { font: "serif", size: 12 });
+  if (logo) doc.image(logo, left, 784, { fit: [105, 27], valign: "center" });
+  else boundedText(branding.companyName, left, 787, 240, 16, { font: "serif", size: 12 });
   const footerSize = Math.min(8, 8 * 270 / type("plain", 8).widthOfString(reference));
   text(reference, right - 275, 789, 275, { align: "right", color: soft, size: footerSize });
   doc.end();

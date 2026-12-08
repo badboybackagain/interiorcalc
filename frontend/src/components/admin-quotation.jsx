@@ -84,7 +84,7 @@ export function AdminQuotation() {
             <p className="admin-field-help">Use {"{name}"} and {"{company}"} in the greeting and WhatsApp caption.</p>
             <label className="admin-website-check"><input type="checkbox" checked={record.deliveryEnabled}
               onChange={event => set("deliveryEnabled", event.target.checked)} /> Automatically deliver quotations to verified WhatsApp numbers</label>
-            <p className="admin-field-help">Requires a configured WhatsApp integration and a running quotation worker. During local testing, new sample estimates are sent with a development test label.</p>
+            <p className="admin-field-help">Requires a configured WhatsApp integration. Production starts processing each new verified quotation automatically. Local testing uses the quotation worker and labels sample estimates as development tests.</p>
           </fieldset>
         </fieldset>
         <div className="admin-actions">
