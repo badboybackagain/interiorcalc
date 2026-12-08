@@ -9,9 +9,11 @@ import { getWebsite } from "@/lib/website-server";
 
 function Brand({ brand, logoVersion, footer = false }) {
   return <span className={footer ? "site-brand site-brand--footer" : "site-brand"}>
-    {logoVersion ? <Image className="site-brand-logo" src={`/site-logo?v=${logoVersion}`} alt="" width={80} height={48} unoptimized />
-      : <span className="site-mark"><EstimatorIcon name="brand" size={footer ? 24 : 22} /></span>}
-    <span className="site-brand-copy"><span>{brand.name}</span><small>{brand.tagline}</small></span>
+    {logoVersion ? <Image className="site-brand-logo" src={`/site-logo?v=${logoVersion}`} alt="" width={144} height={48} unoptimized />
+      : <>
+        <span className="site-mark"><EstimatorIcon name="brand" size={footer ? 24 : 22} /></span>
+        <span className="site-brand-copy"><span>{brand.name}</span><small>{brand.tagline}</small></span>
+      </>}
   </span>;
 }
 
@@ -34,7 +36,7 @@ function SiteFooter({ brand, footer, logoVersion, hasFaq }) {
   return <footer className="site-footer scroll-reveal">
     <div className="shell footer-main scroll-reveal">
       <div className="footer-intro">
-        <Link className="site-brand-link" href="/calculator"><Brand brand={brand} logoVersion={logoVersion} footer /></Link>
+        <Link className="site-brand-link" href="/calculator" aria-label={brand.name + " home"}><Brand brand={brand} logoVersion={logoVersion} footer /></Link>
         {footer.description && <p>{footer.description}</p>}
         <h2>{footer.title}</h2>
         <EstimatorJumpLink className="footer-cta">{links.cta} <EstimatorIcon name="right" size={16} /></EstimatorJumpLink>

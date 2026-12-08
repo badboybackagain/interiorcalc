@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { audit } from "./admin-audit.js";
-import { quotationDocument, quotationIntroduction, quotationServiceDescription, quotationTitle } from "./customer-quotation.js";
+import { quotationDocument, quotationFilename, quotationIntroduction, quotationServiceDescription, quotationTitle } from "./customer-quotation.js";
 import { quotationTemplate } from "./quotation-settings.js";
 import { httpError } from "./repository.js";
 
@@ -55,7 +55,7 @@ function initialDocument(source) {
 }
 
 function file(reference, pdf) {
-  return { reference, filename: `${reference}.pdf`, pdf: pdf.toString("base64") };
+  return { reference, filename: quotationFilename, pdf: pdf.toString("base64") };
 }
 
 async function sourceFor(quotations, id) {

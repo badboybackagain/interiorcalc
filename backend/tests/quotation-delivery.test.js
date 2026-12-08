@@ -21,6 +21,7 @@ test("uploads the PDF privately and sends its durable handle with stable request
   expect(uploaded).toMatchObject({ status: "uploaded", mediaPath: "files/quotation.pdf" });
   const upload = fetchImpl.mock.calls[0][1];
   expect(upload.body.get("file").type).toBe("application/pdf");
+  expect(upload.body.get("file").name).toBe("3Delevate_quotation.pdf");
   expect(upload.headers["Content-Type"]).toBeUndefined();
   expect(upload.headers["Idempotency-Key"]).toBe(`${id}:quotation-upload`);
   const queued = await processQuotation({ ...job, mediaPath: uploaded.mediaPath }, deps);

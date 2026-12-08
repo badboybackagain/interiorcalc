@@ -15,6 +15,7 @@ import { bhkPreviewSchema, emptyQuery, previewBhk, propertyTypes } from "./bhk-e
 import { authentication } from "./auth.js";
 import { contactNotice, submitEnquiry } from "./enquiries.js";
 import { enquiryRepository } from "./enquiry-repository.js";
+import { quotationFilename } from "./customer-quotation.js";
 import { publicEstimatorGuide, publicEstimatorOptions } from "./interior-estimator.js";
 import { websiteImage, websiteImages, websiteSettingKeys, websiteView } from "./website-settings.js";
 import { createLeadWebhook, runEnquiryDeliveries, verifyDeliveryWorker } from "./lead-webhook.js";
@@ -176,7 +177,7 @@ export function createApp({
     const quotation = await quotations.get(id, null, true, true);
     res.set("Cache-Control", "private, no-store");
     if (!quotation?.ready) throw httpError(404, "Quotation PDF is unavailable");
-    res.set("Content-Disposition", `${mode.download ? "attachment" : "inline"}; filename="${quotation.reference}.pdf"`);
+    res.set("Content-Disposition", `${mode.download ? "attachment" : "inline"}; filename="${quotationFilename}"`);
     res.type("application/pdf").send(quotation.pdf);
   });
   api.use("/otp", (_req, res, next) => {

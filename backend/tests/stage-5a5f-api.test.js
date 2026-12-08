@@ -91,7 +91,7 @@ test("the owner receives status only and PDF downloads require the designated ad
   await owner.get(path + "/pdf?download=1").expect(404);
   const file = await request(app).get(`/api/v1/admin/enquiries/${id}/quotation/pdf?download=1`)
     .set("Authorization", "Bearer admin-fixture").expect(200).expect("Content-Type", /application\/pdf/)
-    .expect("Content-Disposition", 'attachment; filename="EST-FIXTURE.pdf"').expect("Cache-Control", "private, no-store");
+    .expect("Content-Disposition", 'attachment; filename="3Delevate_quotation.pdf"').expect("Cache-Control", "private, no-store");
   expect(file.headers["content-length"]).toBe(String(fakePdf.length));
 });
 
