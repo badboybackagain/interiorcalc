@@ -160,7 +160,8 @@ describe.skipIf(!url)("Isolated PostgreSQL integration", () => {
     });
     const jobs = quotationRepository(() => db);
     const fakeGateway = vi.fn();
-    await runCustomerQuotations({ jobs, settings: { credentials: fakeGateway }, loadBranding: async () => ({ deliveryEnabled: false }) });
+    expect(await jobs.claim(randomUUID())).toBeUndefined();
+    await runCustomerQuotations({ jobs, settings: { credentials: fakeGateway }, loadBranding: async () => ({ deliveryEnabled: false }) }, data.enquiryId);
     expect(fakeGateway).not.toHaveBeenCalled();
     await request(app).get(path + "/pdf").set("Cookie", otpCookie).expect(404);
     const pdf = await request(app).get(`/api/v1/admin/enquiries/${data.enquiryId}/quotation/pdf`)

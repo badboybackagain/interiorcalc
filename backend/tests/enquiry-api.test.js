@@ -3,6 +3,7 @@ import { expect, test, vi } from "vitest";
 import { createApp } from "../src/app.js";
 import { httpError } from "../src/repository.js";
 import { issueEstimatorSession } from "../src/estimator-session.js";
+import { fixedPricesKey } from "../src/fixed-estimator-prices.js";
 
 const key = "c206dbe8-89f6-4fbe-8d50-11bf45cc181a";
 const leadId = "e8140735-4d7b-4d29-840b-c77ee8311545";
@@ -72,6 +73,26 @@ test("a failed save, an incomplete estimate and an unprotected hosted signup rev
   const hosted = createApp({ cfg: { ...cfg, localApi: false, firewallConfigured: true }, logger, identity, repo, enquiries });
   await send(hosted).expect(503);
   expect(save).toHaveBeenCalledTimes(1);
+});
+
+test("a newly committed hosted enquiry starts only its own quotation without waiting for a scheduler", async () => {
+  let stored;
+  const enquiries = { findSubmission: async () => stored,
+    save: async entry => ({ created: true, row: stored = { ...entry, id: leadId } }) };
+  const claim = vi.fn(async () => null);
+  const deferQuotation = vi.fn();
+  const fixedSelection = { ...selection, roomIds: ["suggested-kitchen"], items: [{ id: "option:suggested-kitchen-cabinets", quantity: 1 }] };
+  const pricing = { estimatePricing: async (_keys, _date, select) => ({ template: select({
+    [fixedPricesKey]: { revision: 1, active: true, prices: { "1-bhk/essential/pune": { "option:suggested-kitchen-cabinets": "10000" } } },
+  }), offers: [], rates: [] }) };
+  const app = createApp({ cfg: { ...cfg, localApi: false, allowDemo: false, deployment: true, enquiryFirewallConfigured: true },
+    logger, identity, repo: pricing, enquiries, otp, quotations: { claim }, deferQuotation });
+  await send(app, { ...body, selection: fixedSelection }).expect(201);
+  expect(deferQuotation).toHaveBeenCalledOnce();
+  await deferQuotation.mock.calls[0][0];
+  expect(claim).toHaveBeenCalledExactlyOnceWith(leadId);
+  await send(app, { ...body, selection: fixedSelection }).expect(200);
+  expect(deferQuotation).toHaveBeenCalledOnce();
 });
 
 test("enquiry management requires the designated Super Admin and has no public lookup", async () => {

@@ -1,4 +1,5 @@
 import express from "express";
+import { waitUntil } from "@vercel/functions";
 import cors from "cors";
 import helmet from "helmet";
 import { randomUUID } from "node:crypto";
@@ -49,11 +50,13 @@ export function createApp({
   cfg = config(), repo = postgresRepository(cfg), identity = authentication(cfg),
   now = () => new Date(), logger = console, pricing = pricingService(cfg), management = adminManagement(cfg),
   enquiries = enquiryRepository(cfg), webhook = createLeadWebhook(cfg), otp: otpService, whatsappSettings: settingsService,
-  quotations = quotationRepository(),
+  quotations = quotationRepository(), deferQuotation = waitUntil,
 } = {}) {
   const whatsappSettings = settingsService ?? createWhatsAppSettings({ management, encryptionKey: cfg.whatsappSettingsEncryptionKey });
   const otp = otpService ?? createWhatsAppOtp({ repository: whatsappOtpRepository(cfg), settings: whatsappSettings,
     encryptionKey: cfg.whatsappSettingsEncryptionKey });
+  const quotationDependencies = { jobs: quotations, settings: whatsappSettings,
+    loadBranding: () => loadQuotationSettings(management.read), allowLocalDemoTest: cfg.localApi && !cfg.deployment };
   const estimatorSession = req => readEstimatorSession(cookieValue(req, otpCookie), cfg.whatsappSettingsEncryptionKey);
   const requireEstimatorSession = req => {
     const session = estimatorSession(req);
@@ -147,6 +150,11 @@ export function createApp({
     const session = estimatorSession(req);
     const { data, created } = await submitEnquiry({ body: rejectFilledTrap(req.body, logger), submissionKey: req.get("Idempotency-Key"),
       sessionHash: session ? otp.sessionHash(session) : null }, { enquiries, repo, webhook, options: pricingOptions(), otp });
+    if (created && cfg.deployment && !data.estimate.demo) {
+      deferQuotation(runCustomerQuotations(quotationDependencies, data.enquiryId).catch(() => {
+        logger.error({ id: res.get("X-Request-Id"), code: "customer_quotation_processing_failed" });
+      }));
+    }
     send(res, data, created ? 201 : 200);
   });
   api.get("/enquiries/:id/quotation", async (req, res) => {
@@ -216,8 +224,7 @@ export function createApp({
     res.set("Cache-Control", "no-store");
     verifyDeliveryWorker(req.get("authorization"), req.method === "GET" ? cfg.cronSecret : cfg.quotationWorkerSecret);
     emptyQuery.parse(req.query);
-    send(res, await runCustomerQuotations({ jobs: quotations, settings: whatsappSettings,
-      loadBranding: () => loadQuotationSettings(management.read), allowLocalDemoTest: cfg.localApi && !cfg.deployment }));
+    send(res, await runCustomerQuotations(quotationDependencies));
   };
   api.post("/internal/customer-quotations/run", runQuotations);
   api.get("/internal/customer-quotations/run", runQuotations);

@@ -1,5 +1,5 @@
 import { expect, test, vi } from "vitest";
-import { processQuotation } from "../src/quotation-delivery.js";
+import { processQuotation, runCustomerQuotations } from "../src/quotation-delivery.js";
 import { sampleQuotation } from "../src/quotation-sample.js";
 
 const id = "e8140735-4d7b-4d29-840b-c77ee8311545";
@@ -48,6 +48,28 @@ test("WhatsApp uploads the generated PDF from the captured default and uses its 
   expect(JSON.parse(fetchImpl.mock.calls[1][1].body)).toMatchObject({
     to: job.whatsappNumber, media_path: "files/updated.pdf", body: expect.stringContaining("saved proposal from Saved Studio"),
   });
+});
+
+test("the new-enquiry runner generates and sends a PDF using native WASMSNext endpoints", async () => {
+  let job = { ...fixture(), pdf: null };
+  const fetchImpl = vi.fn(async url => url.endsWith("/whatsapp/media")
+    ? Response.json({ media_path: "files/quotation.pdf", mime_type: "application/pdf" }, { status: 201 })
+    : Response.json({ data: { id: 71, reference: job.reference, status: "queued" } }, { status: 202 }));
+  const deps = rig(fetchImpl);
+  deps.render = vi.fn(async () => Buffer.from("%PDF-1.4 new quotation"));
+  deps.jobs.claim = vi.fn(async enquiryId => enquiryId === id && !job.messageId ? job : null);
+  deps.jobs.finish.mockImplementation(async (_job, next) => {
+    job = { ...job, ...next };
+    return true;
+  });
+  expect(await runCustomerQuotations(deps, id)).toEqual({ processed: 3 });
+  expect(deps.render).toHaveBeenCalledOnce();
+  expect(deps.jobs.claim.mock.calls).toEqual([[id], [id], [id], [id]]);
+  expect(fetchImpl.mock.calls.map(([url]) => url)).toEqual([
+    "https://wasmsnext.nirosha.org/api/v1/whatsapp/media",
+    "https://wasmsnext.nirosha.org/api/v1/messages/whatsapp",
+  ]);
+  expect(job).toMatchObject({ status: "accepted", messageId: 71 });
 });
 
 test("a rate limit defers the worker and the replay deadline stops ambiguous sends", async () => {

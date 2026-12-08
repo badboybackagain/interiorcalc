@@ -77,11 +77,11 @@ export async function processQuotation(job, { jobs, settings, loadBranding, fetc
   }
 }
 
-export async function runCustomerQuotations(dependencies) {
+export async function runCustomerQuotations(dependencies, enquiryId) {
   const deadline = Date.now() + 20_000;
   let processed = 0;
   while (processed < 8 && Date.now() < deadline) {
-    const job = await dependencies.jobs.claim();
+    const job = await dependencies.jobs.claim(enquiryId);
     if (!job || !await processQuotation(job, dependencies)) break;
     processed += 1;
   }
